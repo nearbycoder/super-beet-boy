@@ -1,0 +1,21 @@
+# Unity generated directories & large local builds
+Builds/
+assets/previews/marketing_site_preview.html
+SuperBeetBoyUnity/Library/
+SuperBeetBoyUnity/Temp/
+SuperBeetBoyUnity/Obj/
+SuperBeetBoyUnity/Build/
+SuperBeetBoyUnity/Builds/
+SuperBeetBoyUnity/Logs/
+SuperBeetBoyUnity/UserSettings/
+SuperBeetBoyUnity/MemoryCaptures/
+SuperBeetBoyUnity/Recordings/
+SuperBeetBoyUnity/*.csproj
+SuperBeetBoyUnity/*.sln
+SuperBeetBoyUnity/*.userprefs
+SuperBeetBoyUnity/*.pidb
+SuperBeetBoyUnity/*.booproj
+SuperBeetBoyUnity/.vs/
+SuperBeetBoyUnity/.idea/
+.DS_Store
+*.log

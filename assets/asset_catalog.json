@@ -1,0 +1,132 @@
+{
+  "project": "Super Beet Boy",
+  "artStyle": {
+    "summary": "Retro-inspired Super Mario World meets Metroidvania with crisp High-Definition 2D rendered assets",
+    "details": "Vibrant SNES-inspired saturated palette, bold clean dark-plum/espresso ink outlines, hand-painted cel-shading with warm top-left key light and glossy rim highlights, chunky readable platformer silhouettes, native RGBA alpha transparency, uniform sliceable sprite sheet grids."
+  },
+  "hero": [
+    {
+      "id": "super_beet_boy_base",
+      "name": "Super Beet Boy (Base)",
+      "file": "assets/hero/super_beet_boy_base_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "run_1", "run_2", "run_3", "jump", "fall", "wall_slide_crouch", "victory"]
+    },
+    {
+      "id": "power_01_vine_whip",
+      "name": "Briar Whip Beet",
+      "power": "Vine Whip & Grapple",
+      "unlocksGate": "Bramble & Chasm Vine-Hook Gates",
+      "file": "assets/hero/power_01_vine_whip_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "whip_windup", "whip_strike", "grapple_swing", "run", "jump", "vine_guard", "victory"]
+    },
+    {
+      "id": "power_02_crimson_dash",
+      "name": "Comet Juice Dash Beet",
+      "power": "Crimson Air Dash & Ground Slam",
+      "unlocksGate": "Cracked Crystal & Brick Barrier Gates",
+      "file": "assets/hero/power_02_crimson_dash_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "dash_charge", "dash_streak", "air_dash", "ground_slam_drop", "ground_slam_impact", "run", "victory"]
+    },
+    {
+      "id": "power_03_chili_flame",
+      "name": "Chili Flame Beet",
+      "power": "Fireball Toss & Heat Aura",
+      "unlocksGate": "Frozen Ice Gates & Shadow Braziers",
+      "file": "assets/hero/power_03_chili_flame_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "run", "fireball_windup", "fireball_throw", "flame_jump", "flame_spin", "heat_shield", "victory"]
+    },
+    {
+      "id": "power_04_dewdrop_bubble",
+      "name": "Dewdrop Aqua Beet",
+      "power": "Underwater Breathing & Hydro Jet",
+      "unlocksGate": "Flooded Abyssal & Bubble Current Gates",
+      "file": "assets/hero/power_04_dewdrop_bubble_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "swim_1", "swim_2", "hydro_jet", "bubble_float", "water_walk", "bubble_shield", "victory"]
+    },
+    {
+      "id": "power_05_acorn_drill",
+      "name": "Iron-Acorn Drill Beet",
+      "power": "Corkscrew Burrow & Rock Drill",
+      "unlocksGate": "Hardpan Soil & Iron-Root Gates",
+      "file": "assets/hero/power_05_acorn_drill_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "drill_spin_1", "drill_spin_2", "burrow_down", "erupt_up", "armored_run", "shield_tuck", "victory"]
+    },
+    {
+      "id": "power_06_maple_cape",
+      "name": "Golden Maple Cape Beet",
+      "power": "Maple Cape Glide, Dive & Spin",
+      "unlocksGate": "High Sky Chasm & Updraft Gates",
+      "file": "assets/hero/power_06_maple_cape_sheet.png",
+      "grid": "4x2",
+      "frames": ["idle", "cape_run", "cape_takeoff", "cape_glide", "cape_dive", "cape_spin_attack", "cape_float", "victory"]
+    }
+  ],
+  "items": [
+    {
+      "id": "items_powers_gates",
+      "name": "Power-Ups, Metroidvania Gates, Blocks & Collectibles",
+      "file": "assets/items/items_powers_gates_sheet.png",
+      "grid": "4x4"
+    }
+  ],
+  "enemies": [
+    { "id": "01_grumpy_turnip", "name": "Turnip Stomper", "world": 1, "file": "assets/enemies/01_grumpy_turnip.png" },
+    { "id": "02_shell_radish", "name": "Koopa Radish", "world": 1, "file": "assets/enemies/02_shell_radish.png" },
+    { "id": "03_snap_pea_hopper", "name": "Snap-Pea Hopper", "world": 1, "file": "assets/enemies/03_snap_pea_hopper.png" },
+    { "id": "04_chomper_flytrap", "name": "Chomper Flytrap", "world": 3, "file": "assets/enemies/04_chomper_flytrap.png" },
+    { "id": "05_acorn_bomber", "name": "Acorn Bomber", "world": 3, "file": "assets/enemies/05_acorn_bomber.png" },
+    { "id": "06_cloud_dandelion", "name": "Puffitu Cloud", "world": 16, "file": "assets/enemies/06_cloud_dandelion.png" },
+    { "id": "07_spiky_artichoke", "name": "Artichoke Spiny", "world": 2, "file": "assets/enemies/07_spiky_artichoke.png" },
+    { "id": "08_ghost_onion", "name": "Boo-nion", "world": 12, "file": "assets/enemies/08_ghost_onion.png" },
+    { "id": "09_lava_pepper", "name": "Magma Jalapeno", "world": 10, "file": "assets/enemies/09_lava_pepper.png" },
+    { "id": "10_frost_broccoli", "name": "Glacier Broccoling", "world": 9, "file": "assets/enemies/10_frost_broccoli.png" },
+    { "id": "11_mushroom_bouncer", "name": "Toadstool Thumper", "world": 4, "file": "assets/enemies/11_mushroom_bouncer.png" },
+    { "id": "12_honey_hornet", "name": "Nectar Hornet", "world": 5, "file": "assets/enemies/12_honey_hornet.png" },
+    { "id": "13_cactus_bandit", "name": "Prickle Bandito", "world": 6, "file": "assets/enemies/13_cactus_bandit.png" },
+    { "id": "14_coral_crab", "name": "Reef Snapper", "world": 7, "file": "assets/enemies/14_coral_crab.png" },
+    { "id": "15_puffer_melon", "name": "Puffer Melon", "world": 8, "file": "assets/enemies/15_puffer_melon.png" },
+    { "id": "16_clockwork_beetle", "name": "Brass Cog-Beetle", "world": 13, "file": "assets/enemies/16_clockwork_beetle.png" },
+    { "id": "17_crystal_bat", "name": "Amethyst Fruit-Bat", "world": 14, "file": "assets/enemies/17_crystal_bat.png" },
+    { "id": "18_slime_squash", "name": "Ooze Pumpkin", "world": 11, "file": "assets/enemies/18_slime_squash.png" },
+    { "id": "19_bone_carrot", "name": "Dry-Root Skeleton", "world": 19, "file": "assets/enemies/19_bone_carrot.png" },
+    { "id": "20_stone_thwomp_gourd", "name": "Grimstone Gourd", "world": 19, "file": "assets/enemies/20_stone_thwomp_gourd.png" },
+    { "id": "21_magi_eggplant", "name": "Magi-Aubergine", "world": 20, "file": "assets/enemies/21_magi_eggplant.png" },
+    { "id": "22_charger_corn", "name": "Chargin' Cob", "world": 15, "file": "assets/enemies/22_charger_corn.png" },
+    { "id": "23_thunder_lemon", "name": "Volt Citron", "world": 17, "file": "assets/enemies/23_thunder_lemon.png" },
+    { "id": "24_shadow_truffle", "name": "Umbra Truffle", "world": 12, "file": "assets/enemies/24_shadow_truffle.png" },
+    { "id": "25_molten_mole", "name": "Cinder Mole", "world": 2, "file": "assets/enemies/25_molten_mole.png" },
+    { "id": "26_sky_pelican", "name": "Gale Albatross", "world": 16, "file": "assets/enemies/26_sky_pelican.png" },
+    { "id": "27_candy_gummy_slime", "name": "Jellyberry Blob", "world": 18, "file": "assets/enemies/27_candy_gummy_slime.png" },
+    { "id": "28_clock_ghost_lantern", "name": "Wisp Lantern", "world": 12, "file": "assets/enemies/28_clock_ghost_lantern.png" },
+    { "id": "29_iron_rutabaga_knight", "name": "Rutabaga Sentinel", "world": 20, "file": "assets/enemies/29_iron_rutabaga_knight.png" },
+    { "id": "30_star_sprout_mimic", "name": "Cosmic Starfruit", "world": 20, "file": "assets/enemies/30_star_sprout_mimic.png" }
+  ],
+  "worlds": [
+    { "id": "world_01_sunlit_garden", "name": "World 1: Sunlit Garden Plains", "file": "assets/worlds/world_01_sunlit_garden.png" },
+    { "id": "world_02_root_burrow_caverns", "name": "World 2: Root Burrow Caverns", "file": "assets/worlds/world_02_root_burrow_caverns.png" },
+    { "id": "world_03_bramble_thicket", "name": "World 3: Bramble Thicket Woods", "file": "assets/worlds/world_03_bramble_thicket.png" },
+    { "id": "world_04_fungal_grotto", "name": "World 4: Bioluminescent Fungal Grotto", "file": "assets/worlds/world_04_fungal_grotto.png" },
+    { "id": "world_05_amber_honeycomb_hive", "name": "World 5: Amber Honeycomb Hive", "file": "assets/worlds/world_05_amber_honeycomb_hive.png" },
+    { "id": "world_06_sunkissed_dunes", "name": "World 6: Sunkissed Spice Dunes", "file": "assets/worlds/world_06_sunkissed_dunes.png" },
+    { "id": "world_07_coral_tidepools", "name": "World 7: Coral Tidepool Lagoon", "file": "assets/worlds/world_07_coral_tidepools.png" },
+    { "id": "world_08_sunken_greenhouse", "name": "World 8: Abyssal Sunken Greenhouse", "file": "assets/worlds/world_08_sunken_greenhouse.png" },
+    { "id": "world_09_frostmint_peaks", "name": "World 9: Frostmint Glacier Peaks", "file": "assets/worlds/world_09_frostmint_peaks.png" },
+    { "id": "world_10_chili_caldera", "name": "World 10: Chili Caldera Volcano", "file": "assets/worlds/world_10_chili_caldera.png" },
+    { "id": "world_11_ooze_marsh", "name": "World 11: Bogberry Ooze Marsh", "file": "assets/worlds/world_11_ooze_marsh.png" },
+    { "id": "world_12_pumpkin_manor", "name": "World 12: Haunted Pumpkin Manor", "file": "assets/worlds/world_12_pumpkin_manor.png" },
+    { "id": "world_13_clockwork_conservatory", "name": "World 13: Clockwork Conservatory", "file": "assets/worlds/world_13_clockwork_conservatory.png" },
+    { "id": "world_14_amethyst_mines", "name": "World 14: Amethyst Crystal Mines", "file": "assets/worlds/world_14_amethyst_mines.png" },
+    { "id": "world_15_autumn_canopy", "name": "World 15: Golden Maple Canopy", "file": "assets/worlds/world_15_autumn_canopy.png" },
+    { "id": "world_16_cloudtop_orchard", "name": "World 16: Cloudtop Sky Orchard", "file": "assets/worlds/world_16_cloudtop_orchard.png" },
+    { "id": "world_17_storm_spire", "name": "World 17: Thunder-Citron Spire", "file": "assets/worlds/world_17_storm_spire.png" },
+    { "id": "world_18_sugar_bakery_valley", "name": "World 18: Sugarberry Orchard Valley", "file": "assets/worlds/world_18_sugar_bakery_valley.png" },
+    { "id": "world_19_ancient_root_ruins", "name": "World 19: Ancient Root Temple Ruins", "file": "assets/worlds/world_19_ancient_root_ruins.png" },
+    { "id": "world_20_starlight_citadel", "name": "World 20: Starlight Citadel", "file": "assets/worlds/world_20_starlight_citadel.png" }
+  ]
+}

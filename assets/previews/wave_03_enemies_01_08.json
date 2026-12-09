@@ -1,0 +1,62 @@
+{
+  "title": "Wave 3 — Enemies #01–#08 (16-Frame 4×4 HD Sprite Sheets)",
+  "subtitle": "8 unique enemies · 128 animation frames · 1024×1024 native RGBA transparency · Row 1 dedicated 4-frame living idle loop on every enemy.",
+  "items": [
+    {
+      "title": "#01 Turnip Stomper (16f)",
+      "desc": "World 1 · Grumpy turnip bruiser — Idle, Waddle, Charge/Headbutt, Squish/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/01_grumpy_turnip.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Waddle", "Charge", "Defeat"]
+    },
+    {
+      "title": "#02 Koopa Radish (16f)",
+      "desc": "World 1 · Watermelon-gourd shelled radish — Idle, Strut, Shell Spin, Peek/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/02_shell_radish.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Strut", "Shell", "KO"]
+    },
+    {
+      "title": "#03 Snap-Pea Hopper (16f)",
+      "desc": "World 1 · Spring-tailed trio pea pod — Idle, Hop, Pea Spit, Shield/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/03_snap_pea_hopper.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Hop", "Spit", "KO"]
+    },
+    {
+      "title": "#04 Chomper Flytrap (16f)",
+      "desc": "World 3 · Spotted Venus flytrap — Sway Idle, Emerge, Snap/Spit, Doze/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/04_chomper_flytrap.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Emerge", "Chomp", "KO"]
+    },
+    {
+      "title": "#05 Acorn Bomber (16f)",
+      "desc": "World 3 · Oak-cap bomber knight — Idle, March, Bomb Toss, Guard/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/05_acorn_bomber.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "March", "Bomb", "KO"]
+    },
+    {
+      "title": "#06 Puffitu Cloud (16f)",
+      "desc": "World 16 · Dandelion imp on smiling cloud — Float Idle, Swoop, Burr Drop, Gust/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/06_cloud_dandelion.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Swoop", "Drop", "KO"]
+    },
+    {
+      "title": "#07 Artichoke Spiny (16f)",
+      "desc": "World 2 · Armored spiky artichoke — Idle, Crawl, Thornball Roll, Flipped/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/07_spiky_artichoke.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Crawl", "Roll", "KO"]
+    },
+    {
+      "title": "#08 Boo-nion (16f)",
+      "desc": "World 12 · Shy translucent ghost-onion — Hover Idle, Stalk, Shy/Scare, Phase/Poof",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/08_ghost_onion.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Stalk", "Boo!", "Phase"]
+    }
+  ]
+}

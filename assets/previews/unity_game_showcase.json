@@ -1,0 +1,42 @@
+{
+  "title": "Super Beet Boy (Unity 6) — Live Rendered In-Game Showcase (10 Passes Complete)",
+  "subtitle": "Real 1280×720 Metal renders captured directly from Unity 6000.3.29f1 across all 5 Story Acts · 13/13 Automated EditMode & PlayMode Tests Passing · 0KB GC delta · 3.9ms world reload.",
+  "items": [
+    {
+      "title": "World 1: Sunlit Garden Plains (Act I — Base Hero)",
+      "desc": "Seamless SMW checkered soil, mushroom spring, Turnip Stomper, Koopa Radish, Vine Gate with Relic Emblem & Warp Pipe",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/previews/unity_shots/shot_01_sunlit_garden.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 4: Bioluminescent Fungal Grotto (Act I — Briar Whip)",
+      "desc": "Luminous cyan-purple mushroom terrain, Toadstool Thumper boxer, Amethyst Fruit-Bat, bouncy caps & jellyfish flora",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/previews/unity_shots/shot_02_fungal_grotto.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 10: Chili Caldera Volcano (Act III — Chili Flame)",
+      "desc": "Magma-veined basalt, fiery braziers, Cinder Mole, Artichoke Spiny, lava bridge & Chili Flame Beet fireball pose",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/previews/unity_shots/shot_03_chili_caldera.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 12: Haunted Pumpkin Manor (Act III — Comet Dash)",
+      "desc": "SMW Ghost House floorboards, sneaking-eyes portraits, Boo-nion, Umbra Truffle ninja & Comet Juice Dash streaking",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/previews/unity_shots/shot_04_pumpkin_manor.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 16: Cloudtop Sky Orchard (Act IV — Golden Maple Cape)",
+      "desc": "Cloud-marble sky terrain, Puffitu Cloud, Gale Albatross, rainbow bridge, Winged Sky Gate & Maple Cape glide",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/previews/unity_shots/shot_05_cloudtop_orchard.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 20: Starlight Citadel Finale (Act V — Boss Arena)",
+      "desc": "Royal red-carpet obsidian castle, nebula stained glass, Starlight Medallion, Save Crystal & Iron Rutabaga Sentinel Boss",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/previews/unity_shots/shot_06_starlight_citadel.png",
+      "kind": "tileset"
+    }
+  ]
+}

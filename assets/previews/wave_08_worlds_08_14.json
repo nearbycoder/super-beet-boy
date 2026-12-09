@@ -1,0 +1,48 @@
+{
+  "title": "Wave 8 — Worlds 8–14 Modular Tilesets & Props (18 Assets Each)",
+  "subtitle": "7 unique biomes · 126 modular tiles, hazards, gates & props · 1344×756 native RGBA transparency · 14/20 worlds complete.",
+  "items": [
+    {
+      "title": "World 8: Abyssal Sunken Greenhouse",
+      "desc": "Underwater Victorian brass & glass ruins, bubble-geyser spring, Flooded Abyss Gate & sea anemones",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_08_sunken_greenhouse.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 9: Frostmint Glacier Peaks",
+      "desc": "Snowy glacier ice blocks, frozen mint spring, icicle hazards, Frozen Ice Gate & snowman props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_09_frostmint_peaks.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 10: Chili Caldera Volcano",
+      "desc": "Volcanic basalt & glowing magma veins, iron-grate bridge, lava spikes, Magma Gate & braziers",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_10_chili_caldera.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 11: Bogberry Ooze Marsh",
+      "desc": "Twilight swamp earth & neon ooze, lily-pad spring, acid hazards, Swamp Gate & witch cauldron",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_11_ooze_marsh.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 12: Haunted Pumpkin Manor",
+      "desc": "SMW Ghost House floorboards, iron railing, Boo-Box block, Jack-o'-Lantern Gate & candelabra",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_12_pumpkin_manor.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 13: Clockwork Conservatory",
+      "desc": "Riveted brass & copper gear blocks, piston spring, saw-cogs, Clockwork Vault Gate & botanical clock",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_13_clockwork_conservatory.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 14: Amethyst Crystal Mines",
+      "desc": "Glowing amethyst geode stone, minecart tracks, prism spring, Cracked Crystal Gate & gem cart",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_14_amethyst_mines.png",
+      "kind": "tileset"
+    }
+  ]
+}

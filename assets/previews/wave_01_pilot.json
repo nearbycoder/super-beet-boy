@@ -1,0 +1,28 @@
+{
+  "title": "Wave 1 — Art Direction Pilot (Hero, Enemy #01, World 1)",
+  "subtitle": "All 3 sheets verified 1344×756 RGBA with native Nano Banana 3 transparency (68–71% alpha=0). Toggle backdrops to inspect edge quality.",
+  "items": [
+    {
+      "title": "Super Beet Boy — Base Sprite Sheet (4×2)",
+      "desc": "Idle, 3-frame Run Cycle, Jump Rising, Fall, Crouch/Skid-Brake, Victory",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/super_beet_boy_base_sheet.png",
+      "kind": "sprite_4x2",
+      "cols": 4,
+      "rows": 2
+    },
+    {
+      "title": "Enemy #01: Turnip Stomper (4×2)",
+      "desc": "Idle, Waddle Walk 1–3, Charge Telegraph, Headbutt Lunge, Pancake Squish, Tumbling KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/01_grumpy_turnip.png",
+      "kind": "sprite_4x2",
+      "cols": 4,
+      "rows": 2
+    },
+    {
+      "title": "World 1: Sunlit Garden Plains — Modular Tileset & Props (16 Assets)",
+      "desc": "Ground corners/center/fill/island/slope, wooden bridge, mushroom spring, vine trellis, brambles, beet ?-block, locked Vine Gate, SMW hill, berry bush, signpost, checkpoint flag",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_01_sunlit_garden.png",
+      "kind": "tileset"
+    }
+  ]
+}

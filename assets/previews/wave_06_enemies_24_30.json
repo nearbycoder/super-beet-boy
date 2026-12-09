@@ -1,0 +1,55 @@
+{
+  "title": "Wave 6 — Final Enemies #24–#30 (ALL 30 Unique Enemies Complete!)",
+  "subtitle": "7 final enemies · 112 frames · All 30/30 enemies verified 1024×1024 native RGBA (480 total enemy frames with 4-frame living idles).",
+  "items": [
+    {
+      "title": "#24 Umbra Truffle (16f)",
+      "desc": "World 12 · Shadow truffle ninja — Stealth Idle, Sprint, Shuriken/Slash, Decoy/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/24_shadow_truffle.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Sprint", "Ninja", "Decoy"]
+    },
+    {
+      "title": "#25 Cinder Mole (16f)",
+      "desc": "World 2 · Hard-hat mining mole — Sniff Idle, Scamper, Dirt-Burst/Rock, Dig/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/25_molten_mole.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Run", "Burst", "KO"]
+    },
+    {
+      "title": "#26 Gale Albatross (16f)",
+      "desc": "World 16 · Aviator sky-pirate seabird — Hover Idle, Soar, Dive/Gust, Tailspin/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/26_sky_pelican.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Soar", "Dive", "KO"]
+    },
+    {
+      "title": "#27 Jellyberry Blob (16f)",
+      "desc": "World 18 · Translucent gummy berry cube — Jiggle Idle, Hop, Star/Slam, Pad/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/27_candy_gummy_slime.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Hop", "Slam", "KO"]
+    },
+    {
+      "title": "#28 Wisp Lantern (16f)",
+      "desc": "World 12 · Haunted brass lantern spirit — Swing Idle, Float, Blue Fireball, Dim/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/28_clock_ghost_lantern.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Float", "Wisp", "KO"]
+    },
+    {
+      "title": "#29 Rutabaga Sentinel (16f)",
+      "desc": "World 20 · Armored castle mini-boss knight — Guard Idle, March, Halberd/Bash, Reveal/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/29_iron_rutabaga_knight.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "March", "Cleave", "KO"]
+    },
+    {
+      "title": "#30 Cosmic Starfruit (16f)",
+      "desc": "World 20 · Celestial UFO starfruit — Orbit Idle, Glide, Star-Ring/Beam, Prism/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/30_star_sprout_mimic.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Glide", "Beam", "KO"]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Wave 2 — Super Beet Boy Complete 16-Frame Roster & Metroidvania Items",
+  "subtitle": "8 sheets · 1024×1024 RGBA · 100% native transparency · Every hero form includes a 4-frame breathing/blinking idle loop + 12 action frames.",
+  "items": [
+    {
+      "title": "Super Beet Boy — Base Form (4×4 · 16f)",
+      "desc": "Idle loop, Run, Jump/Apex/Fall, Wall-Slide/Crouch/Hurt/Victory",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/super_beet_boy_base_16f_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Run", "Jump", "Action"]
+    },
+    {
+      "title": "Power 1: Briar Whip Beet (4×4 · 16f)",
+      "desc": "Vine Whip & Grapple — unlocks Bramble & Chasm Gates",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_01_vine_whip_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Run", "Whip", "Grapple"]
+    },
+    {
+      "title": "Power 2: Comet Juice Dash (4×4 · 16f)",
+      "desc": "Air Dash & Ground Slam — smashes Crystal/Brick Gates",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_02_crimson_dash_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Sprint", "Dash", "Slam"]
+    },
+    {
+      "title": "Power 3: Chili Flame Beet (4×4 · 16f)",
+      "desc": "Fireball Toss & Heat Aura — melts Ice Gates & lights Braziers",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_03_chili_flame_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Run", "Fireball", "Aura"]
+    },
+    {
+      "title": "Power 4: Dewdrop Aqua Beet (4×4 · 16f)",
+      "desc": "Underwater Swim & Hydro-Jet — crosses Flooded Gates",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_04_dewdrop_bubble_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Swim", "Hydro", "Bubble"]
+    },
+    {
+      "title": "Power 5: Iron-Acorn Drill (4×4 · 16f)",
+      "desc": "Corkscrew Drill & Burrow — tunnels Iron-Root Gates",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_05_acorn_drill_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "March", "Drill", "Burrow"]
+    },
+    {
+      "title": "Power 6: Golden Maple Cape (4×4 · 16f)",
+      "desc": "SMW Cape Glide, Dive & Spin — clears Sky Chasm Gates",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_06_maple_cape_sheet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Sprint", "Flight", "Spin"]
+    },
+    {
+      "title": "Power Relics, Keys, HUD & Blocks (4×4)",
+      "desc": "All 6 Power Relics, Root Key, Star Medallion, Coin, Heart, Gem, 1-Up, ?-Block, Brick, Warp Pipe, Save Crystal",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/items/items_powers_gates_sheet.png",
+      "kind": "tileset"
+    }
+  ]
+}

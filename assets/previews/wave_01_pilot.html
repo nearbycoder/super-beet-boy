@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wave 1 — Art Direction Pilot (Hero, Enemy #01, World 1)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toolbar-meta {
+    font-size: 13px;
+    color: var(--muted-foreground, #666);
+  }
+  .bg-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    border: 1px solid var(--border, #ccc);
+    background: var(--card, #fff);
+    color: var(--foreground, #111);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill.active {
+    background: var(--primary, #4f46e5);
+    color: var(--primary-foreground, #fff);
+    border-color: var(--primary, #4f46e5);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .grid.two-col {
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  }
+  .asset-card {
+    background: var(--card, #fff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 12px);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .asset-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .asset-sub {
+    font-size: 12px;
+    color: var(--muted-foreground, #666);
+    margin-top: 2px;
+  }
+  .badge {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--secondary, #f3f4f6);
+    color: var(--secondary-foreground, #374151);
+    white-space: nowrap;
+  }
+  .stage {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border, #e5e7eb);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+  }
+  .bg-checker {
+    background-color: #d8dce3;
+    background-image:
+      linear-gradient(45deg, #b8bec9 25%, transparent 25%),
+      linear-gradient(-45deg, #b8bec9 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #b8bec9 75%),
+      linear-gradient(-45deg, transparent 75%, #b8bec9 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .bg-sky {
+    background: linear-gradient(180deg, #4db8ff 0%, #9ce0ff 72%, #c9f2ff 100%);
+  }
+  .bg-cavern {
+    background: linear-gradient(180deg, #1b1730 0%, #2c214a 100%);
+  }
+  .anim-strip {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .anim-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #e5e7eb);
+    gap: 4px;
+  }
+  .anim-box canvas {
+    width: 96px;
+    height: 96px;
+    display: block;
+  }
+  .anim-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #111;
+    background: rgba(255,255,255,0.82);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="toolbar-meta">All 3 sheets verified 1344×756 RGBA with native Nano Banana 3 transparency (68–71% alpha=0). Toggle backdrops to inspect edge quality.</div>
+      <div class="bg-pills">
+        <button class="pill active" onclick="setBg('bg-checker', this)">Alpha Checker</button>
+        <button class="pill" onclick="setBg('bg-sky', this)">SMW Sky</button>
+        <button class="pill" onclick="setBg('bg-cavern', this)">Dark Cavern</button>
+      </div>
+    </div>
+    <div class="grid ">
+      
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">Super Beet Boy — Base Sprite Sheet (4×2)</div>
+              <div class="asset-sub">Idle, 3-frame Run Cycle, Jump Rising, Fall, Crouch/Skid-Brake, Victory</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 70.7% alpha=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/hero/super_beet_boy_base_sheet.png" alt="Super Beet Boy — Base Sprite Sheet (4×2)" loading="eager" />
+          </div>
+          
+            <div class="anim-strip">
+              <div class="anim-box bg-checker">
+                <canvas class="sprite-anim" data-src="/Users/nearby/.t3/projects/super-beet-boy/assets/hero/super_beet_boy_base_sheet.png" data-cols="4" data-rows="2" data-frames="0,1,2,3" width="120" height="120"></canvas>
+                <span class="anim-label">Walk / Run</span>
+              </div>
+              <div class="anim-box bg-checker">
+                <canvas class="sprite-anim" data-src="/Users/nearby/.t3/projects/super-beet-boy/assets/hero/super_beet_boy_base_sheet.png" data-cols="4" data-rows="2" data-frames="4,5,6,7" width="120" height="120"></canvas>
+                <span class="anim-label">Actions</span>
+              </div>
+            </div>
+            
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">Enemy #01: Turnip Stomper (4×2)</div>
+              <div class="asset-sub">Idle, Waddle Walk 1–3, Charge Telegraph, Headbutt Lunge, Pancake Squish, Tumbling KO</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 68.6% alpha=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/01_grumpy_turnip.png" alt="Enemy #01: Turnip Stomper (4×2)" loading="eager" />
+          </div>
+          
+            <div class="anim-strip">
+              <div class="anim-box bg-checker">
+                <canvas class="sprite-anim" data-src="/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/01_grumpy_turnip.png" data-cols="4" data-rows="2" data-frames="0,1,2,3" width="120" height="120"></canvas>
+                <span class="anim-label">Walk / Run</span>
+              </div>
+              <div class="anim-box bg-checker">
+                <canvas class="sprite-anim" data-src="/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/01_grumpy_turnip.png" data-cols="4" data-rows="2" data-frames="4,5,6,7" width="120" height="120"></canvas>
+                <span class="anim-label">Actions</span>
+              </div>
+            </div>
+            
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 1: Sunlit Garden Plains — Modular Tileset &amp; Props (16 Assets)</div>
+              <div class="asset-sub">Ground corners/center/fill/island/slope, wooden bridge, mushroom spring, vine trellis, brambles, beet ?-block, locked Vine Gate, SMW hill, berry bush, signpost, checkpoint flag</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 70.8% alpha=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_01_sunlit_garden.png" alt="World 1: Sunlit Garden Plains — Modular Tileset &amp; Props (16 Assets)" loading="eager" />
+          </div>
+          
+        </div>
+        
+    </div>
+  </div>
+<script>
+  function setBg(cls, btn) {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.stage, .anim-box').forEach(el => {
+      el.classList.remove('bg-checker', 'bg-sky', 'bg-cavern');
+      el.classList.add(cls);
+    });
+  }
+  document.querySelectorAll('canvas.sprite-anim').forEach(canvas => {
+    const ctx = canvas.getContext('2d');
+    const cols = parseInt(canvas.dataset.cols, 10);
+    const rows = parseInt(canvas.dataset.rows, 10);
+    const frames = canvas.dataset.frames.split(',').map(n => parseInt(n, 10));
+    // Grab already-inlined sibling img src from same card so inlined data URIs work cleanly
+    const card = canvas.closest('.asset-card');
+    const sheetImg = card ? card.querySelector('.stage img') : null;
+    if (!sheetImg) return;
+    let tick = 0;
+    function draw() {
+      if (!sheetImg.complete || !sheetImg.naturalWidth) return;
+      const cw = sheetImg.naturalWidth / cols;
+      const ch = sheetImg.naturalHeight / rows;
+      const f = frames[tick % frames.length];
+      const col = f % cols;
+      const row = Math.floor(f / cols);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const scale = Math.min(canvas.width / cw, canvas.height / ch);
+      const dw = cw * scale;
+      const dh = ch * scale;
+      ctx.drawImage(sheetImg, col * cw, row * ch, cw, ch, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      tick++;
+    }
+    sheetImg.addEventListener('load', draw);
+    draw();
+    setInterval(draw, 220);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1343 @@
+{
+  "project": "Super Beet Boy",
+  "version": "1.0.0",
+  "artStyle": {
+    "summary": "Retro-inspired Super Mario World meets Metroidvania with crisp High-Definition 2D rendered assets",
+    "details": "Vibrant SNES-inspired saturated palette, bold clean dark-plum/espresso ink outlines, hand-painted cel-shading with warm top-left key light and glossy rim highlights, chunky readable platformer silhouettes, native RGBA alpha transparency, uniform sliceable sprite sheet grids."
+  },
+  "summary": {
+    "heroSheets": 7,
+    "heroPilotSheets": 1,
+    "itemSheets": 1,
+    "enemySheets": 30,
+    "worldSheets": 20,
+    "totalPngSheets": 59,
+    "totalHeroFrames": 112,
+    "totalEnemyFrames": 480,
+    "totalItemIcons": 16,
+    "totalWorldAssets": 358,
+    "totalSpritesAndTiles": 966
+  },
+  "hero": [
+    {
+      "id": "super_beet_boy_base_16f",
+      "name": "Super Beet Boy (Base 16f)",
+      "power": "Core Movement",
+      "unlocksGate": null,
+      "rowAnimations": [
+        "idle",
+        "run",
+        "jump_air",
+        "action_reaction"
+      ],
+      "file": "assets/hero/super_beet_boy_base_16f_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 70.14,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "power_01_vine_whip",
+      "name": "Briar Whip Beet",
+      "power": "Vine Whip & Grapple",
+      "unlocksGate": "Bramble & Chasm Vine-Hook Gates",
+      "rowAnimations": [
+        "idle",
+        "run",
+        "vine_whip",
+        "grapple_guard"
+      ],
+      "file": "assets/hero/power_01_vine_whip_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 61.77,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "power_02_crimson_dash",
+      "name": "Comet Juice Dash Beet",
+      "power": "Crimson Air Dash & Ground Slam",
+      "unlocksGate": "Cracked Crystal & Brick Barrier Gates",
+      "rowAnimations": [
+        "idle",
+        "sprint",
+        "comet_dash",
+        "ground_slam"
+      ],
+      "file": "assets/hero/power_02_crimson_dash_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 60.28,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "power_03_chili_flame",
+      "name": "Chili Flame Beet",
+      "power": "Fireball Toss & Heat Aura",
+      "unlocksGate": "Frozen Ice Gates & Shadow Braziers",
+      "rowAnimations": [
+        "idle",
+        "run",
+        "fireball",
+        "flame_aura"
+      ],
+      "file": "assets/hero/power_03_chili_flame_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 62.84,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "power_04_dewdrop_bubble",
+      "name": "Dewdrop Aqua Beet",
+      "power": "Underwater Swim & Hydro Jet",
+      "unlocksGate": "Flooded Abyssal & Bubble Current Gates",
+      "rowAnimations": [
+        "idle",
+        "swim",
+        "hydro_jet",
+        "bubble_traversal"
+      ],
+      "file": "assets/hero/power_04_dewdrop_bubble_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 57.48,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "power_05_acorn_drill",
+      "name": "Iron-Acorn Drill Beet",
+      "power": "Corkscrew Drill & Burrow",
+      "unlocksGate": "Hardpan Soil & Iron-Root Gates",
+      "rowAnimations": [
+        "idle",
+        "march",
+        "drill_charge",
+        "burrow_guard"
+      ],
+      "file": "assets/hero/power_05_acorn_drill_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 66.09,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "power_06_maple_cape",
+      "name": "Golden Maple Cape Beet",
+      "power": "Maple Cape Glide, Dive & Spin",
+      "unlocksGate": "High Sky Chasm & Updraft Gates",
+      "rowAnimations": [
+        "idle",
+        "sprint",
+        "cape_flight",
+        "cape_spin_float"
+      ],
+      "file": "assets/hero/power_06_maple_cape_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.21,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "items_powers_gates",
+      "name": "Power Relics, Keys, HUD & Interactive Blocks",
+      "items": [
+        "briar_whip_relic",
+        "comet_juice_core",
+        "chili_flame_relic",
+        "aqua_dewdrop_pearl",
+        "iron_acorn_drill_relic",
+        "golden_maple_feather",
+        "ancient_root_key",
+        "starlight_medallion",
+        "golden_beet_coin",
+        "crimson_heart_berry",
+        "super_seed_gem",
+        "one_up_sprout_jar",
+        "question_block",
+        "mossy_brick_block",
+        "emerald_warp_pipe",
+        "save_shrine_crystal"
+      ],
+      "file": "assets/items/items_powers_gates_sheet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 60.88,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "01_grumpy_turnip",
+      "name": "Turnip Stomper",
+      "homeWorld": 1,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/01_grumpy_turnip.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.74,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "02_shell_radish",
+      "name": "Koopa Radish",
+      "homeWorld": 1,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/02_shell_radish.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 67.42,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "03_snap_pea_hopper",
+      "name": "Snap-Pea Hopper",
+      "homeWorld": 1,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/03_snap_pea_hopper.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 79.85,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "04_chomper_flytrap",
+      "name": "Chomper Flytrap",
+      "homeWorld": 3,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/04_chomper_flytrap.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 71.09,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "05_acorn_bomber",
+      "name": "Acorn Bomber",
+      "homeWorld": 3,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/05_acorn_bomber.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 64.7,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "06_cloud_dandelion",
+      "name": "Puffitu Cloud",
+      "homeWorld": 16,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/06_cloud_dandelion.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.22,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "07_spiky_artichoke",
+      "name": "Artichoke Spiny",
+      "homeWorld": 2,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/07_spiky_artichoke.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 61.18,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "08_ghost_onion",
+      "name": "Boo-nion",
+      "homeWorld": 12,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/08_ghost_onion.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 53.54,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "09_lava_pepper",
+      "name": "Magma Jalapeno",
+      "homeWorld": 10,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/09_lava_pepper.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.66,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "10_frost_broccoli",
+      "name": "Glacier Broccoling",
+      "homeWorld": 9,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/10_frost_broccoli.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 55.3,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "11_mushroom_bouncer",
+      "name": "Toadstool Thumper",
+      "homeWorld": 4,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/11_mushroom_bouncer.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 62.54,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "12_honey_hornet",
+      "name": "Nectar Hornet",
+      "homeWorld": 5,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/12_honey_hornet.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 71.54,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "13_cactus_bandit",
+      "name": "Prickle Bandito",
+      "homeWorld": 6,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/13_cactus_bandit.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 68.76,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "14_coral_crab",
+      "name": "Reef Snapper",
+      "homeWorld": 7,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/14_coral_crab.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 71.56,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "15_puffer_melon",
+      "name": "Puffer Melon",
+      "homeWorld": 8,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/15_puffer_melon.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 70.89,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "16_clockwork_beetle",
+      "name": "Brass Cog-Beetle",
+      "homeWorld": 13,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/16_clockwork_beetle.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 66.31,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "17_crystal_bat",
+      "name": "Amethyst Fruit-Bat",
+      "homeWorld": 14,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/17_crystal_bat.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 72.78,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "18_slime_squash",
+      "name": "Ooze Pumpkin",
+      "homeWorld": 11,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/18_slime_squash.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.8,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "19_bone_carrot",
+      "name": "Dry-Root Skeleton",
+      "homeWorld": 19,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/19_bone_carrot.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 71.88,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "20_stone_thwomp_gourd",
+      "name": "Grimstone Gourd",
+      "homeWorld": 19,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/20_stone_thwomp_gourd.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 58.78,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "21_magi_eggplant",
+      "name": "Magi-Aubergine",
+      "homeWorld": 20,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/21_magi_eggplant.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 63.26,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "22_charger_corn",
+      "name": "Chargin' Cob",
+      "homeWorld": 15,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/22_charger_corn.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 67.16,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "23_thunder_lemon",
+      "name": "Volt Citron",
+      "homeWorld": 17,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/23_thunder_lemon.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 61.66,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "24_shadow_truffle",
+      "name": "Umbra Truffle",
+      "homeWorld": 12,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/24_shadow_truffle.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 69.7,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "25_molten_mole",
+      "name": "Cinder Mole",
+      "homeWorld": 2,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/25_molten_mole.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 63.93,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "26_sky_pelican",
+      "name": "Gale Albatross",
+      "homeWorld": 16,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/26_sky_pelican.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 69.02,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "27_candy_gummy_slime",
+      "name": "Jellyberry Blob",
+      "homeWorld": 18,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/27_candy_gummy_slime.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.76,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "28_clock_ghost_lantern",
+      "name": "Wisp Lantern",
+      "homeWorld": 12,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/28_clock_ghost_lantern.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.22,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "29_iron_rutabaga_knight",
+      "name": "Rutabaga Sentinel",
+      "homeWorld": 20,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/29_iron_rutabaga_knight.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 64.36,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    },
+    {
+      "id": "30_star_sprout_mimic",
+      "name": "Cosmic Starfruit",
+      "homeWorld": 20,
+      "rowAnimations": [
+        "idle_loop_4f",
+        "movement_patrol_4f",
+        "signature_attack_4f",
+        "reaction_defeat_4f"
+      ],
+      "file": "assets/enemies/30_star_sprout_mimic.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaZeroPct": 54.69,
+      "grid": {
+        "cols": 4,
+        "rows": 4,
+        "cellWidth": 256,
+        "cellHeight": 256
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "id": "world_01_sunlit_garden",
+      "worldNumber": 1,
+      "name": "World 1: Sunlit Garden Plains",
+      "assetCount": 16,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_01_sunlit_garden.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 70.76,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_02_root_burrow_caverns",
+      "worldNumber": 2,
+      "name": "World 2: Root Burrow Caverns",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_02_root_burrow_caverns.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 61.32,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_03_bramble_thicket",
+      "worldNumber": 3,
+      "name": "World 3: Bramble Thicket Woods",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_03_bramble_thicket.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 64.45,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_04_fungal_grotto",
+      "worldNumber": 4,
+      "name": "World 4: Bioluminescent Fungal Grotto",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_04_fungal_grotto.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 55.76,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_05_amber_honeycomb_hive",
+      "worldNumber": 5,
+      "name": "World 5: Amber Honeycomb Hive",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_05_amber_honeycomb_hive.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.64,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_06_sunkissed_dunes",
+      "worldNumber": 6,
+      "name": "World 6: Sunkissed Spice Dunes",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_06_sunkissed_dunes.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 67.52,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_07_coral_tidepools",
+      "worldNumber": 7,
+      "name": "World 7: Coral Tidepool Lagoon",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_07_coral_tidepools.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.13,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_08_sunken_greenhouse",
+      "worldNumber": 8,
+      "name": "World 8: Abyssal Sunken Greenhouse",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_08_sunken_greenhouse.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 64.41,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_09_frostmint_peaks",
+      "worldNumber": 9,
+      "name": "World 9: Frostmint Glacier Peaks",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_09_frostmint_peaks.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 64.56,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_10_chili_caldera",
+      "worldNumber": 10,
+      "name": "World 10: Chili Caldera Volcano",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_10_chili_caldera.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 63.05,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_11_ooze_marsh",
+      "worldNumber": 11,
+      "name": "World 11: Bogberry Ooze Marsh",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_11_ooze_marsh.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 67.64,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_12_pumpkin_manor",
+      "worldNumber": 12,
+      "name": "World 12: Haunted Pumpkin Manor",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_12_pumpkin_manor.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 65.18,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_13_clockwork_conservatory",
+      "worldNumber": 13,
+      "name": "World 13: Clockwork Conservatory",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_13_clockwork_conservatory.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 63.85,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_14_amethyst_mines",
+      "worldNumber": 14,
+      "name": "World 14: Amethyst Crystal Mines",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_14_amethyst_mines.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 56.55,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_15_autumn_canopy",
+      "worldNumber": 15,
+      "name": "World 15: Golden Maple Canopy",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_15_autumn_canopy.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 63.85,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_16_cloudtop_orchard",
+      "worldNumber": 16,
+      "name": "World 16: Cloudtop Sky Orchard",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_16_cloudtop_orchard.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 63.7,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_17_storm_spire",
+      "worldNumber": 17,
+      "name": "World 17: Thunder-Citron Spire",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_17_storm_spire.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 69.39,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_18_sugar_bakery_valley",
+      "worldNumber": 18,
+      "name": "World 18: Sugarberry Orchard Valley",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_18_sugar_bakery_valley.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 61.98,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_19_ancient_root_ruins",
+      "worldNumber": 19,
+      "name": "World 19: Ancient Root Temple Ruins",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_19_ancient_root_ruins.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 64.19,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    },
+    {
+      "id": "world_20_starlight_citadel",
+      "worldNumber": 20,
+      "name": "World 20: Starlight Citadel",
+      "assetCount": 18,
+      "rowLayout": [
+        "terrain_tiles_6 (top_left, top_center, top_right, deep_fill, floating_island, slope_45)",
+        "interactive_6 (bridge, spring_pad, semi_solid_platform, hazard_spikes, secret_block, locked_metroidvania_gate)",
+        "props_and_decor (landmarks, flora, signpost, checkpoint, accents)"
+      ],
+      "file": "assets/worlds/world_20_starlight_citadel.png",
+      "width": 1344,
+      "height": 756,
+      "mode": "RGBA",
+      "alphaZeroPct": 60.8,
+      "grid": {
+        "cols": 6,
+        "rows": 3,
+        "cellWidth": 224,
+        "cellHeight": 252
+      }
+    }
+  ],
+  "heroPilot": {
+    "id": "super_beet_boy_base_8f_pilot",
+    "name": "Super Beet Boy (Base 8f Pilot)",
+    "power": "Core Movement (Pilot)",
+    "rowAnimations": [
+      "idle_run",
+      "actions"
+    ],
+    "file": "assets/hero/super_beet_boy_base_sheet.png",
+    "width": 1344,
+    "height": 756,
+    "mode": "RGBA",
+    "alphaZeroPct": 70.72,
+    "grid": {
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 336,
+      "cellHeight": 378
+    }
+  }
+}

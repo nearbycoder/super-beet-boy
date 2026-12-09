@@ -1,0 +1,42 @@
+{
+  "title": "Wave 9 — Final Worlds 15–20 Modular Tilesets & Props (ALL 20 Worlds Complete!)",
+  "subtitle": "6 final worlds · 108 modular tiles, hazards, gates & props · All 20/20 worlds verified 1344×756 native RGBA (358 world assets total).",
+  "items": [
+    {
+      "title": "World 15: Golden Maple Canopy",
+      "desc": "Autumn maple-leaf bark tiles, wind updraft pad, chestnut spikes, Canopy Gale-Gate & harvest props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_15_autumn_canopy.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 16: Cloudtop Sky Orchard",
+      "desc": "Fluffy cloud-marble tiles, smiling cloud island, rainbow bridge, Sky-Chasm Gate & golden-peach tree",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_16_cloudtop_orchard.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 17: Thunder-Citron Spire",
+      "desc": "Storm-slate & copper tiles, electro-coil bounce pad, Tesla Spire, Plasma Gate & lemon-volt vat",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_17_storm_spire.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 18: Sugarberry Orchard Valley",
+      "desc": "Frosted waffle cliffs, cupcake island, macaron ledge, Candy-Orchard Gate & lollipop tree",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_18_sugar_bakery_valley.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 19: Ancient Root Temple Ruins",
+      "desc": "Mossy Mayan sandstone tiles, jade rune island, temple traps, Ancient Temple Gate & Beet-Deity totem",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_19_ancient_root_ruins.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 20: Starlight Citadel (Finale)",
+      "desc": "Royal obsidian & gold astral stone, starlight bridge, stained-glass nebula window & Final Boss Citadel Gate",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_20_starlight_citadel.png",
+      "kind": "tileset"
+    }
+  ]
+}

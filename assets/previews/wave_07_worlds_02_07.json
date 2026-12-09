@@ -1,0 +1,42 @@
+{
+  "title": "Wave 7 — Worlds 2–7 Modular Tilesets & Props (18 Assets Each)",
+  "subtitle": "6 unique biomes · 108 modular tiles, hazards, gates & props · 1344×756 native RGBA transparency · 7/20 worlds complete.",
+  "items": [
+    {
+      "title": "World 2: Root Burrow Caverns",
+      "desc": "Glowing root-vein clay terrain, mine bridge, radish spring, stalagmites, Iron-Root Gate & miner props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_02_root_burrow_caverns.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 3: Bramble Thicket Woods",
+      "desc": "Mossy bark tiles, vine bridge, rosebud grapple-hook, purple brambles, Bramble Gate & owl-tree props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_03_bramble_thicket.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 4: Bioluminescent Fungal Grotto",
+      "desc": "Glowing cyan/magenta mushroom tiles, bouncy caps, spore hazards, Fungal Gate & luminous flora",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_04_fungal_grotto.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 5: Amber Honeycomb Hive",
+      "desc": "Dripping golden beeswax tiles, pollen spring, stinger spikes, Royal Wax Gate & honey-pot props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_05_amber_honeycomb_hive.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 6: Sunkissed Spice Dunes",
+      "desc": "Golden sand & terracotta blocks, desert drum spring, cacti spikes, Sun-Temple Gate & palm/obelisk props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_06_sunkissed_dunes.png",
+      "kind": "tileset"
+    },
+    {
+      "title": "World 7: Coral Tidepool Lagoon",
+      "desc": "Coastal sand & coral terrain, driftwood dock, clam pearl spring, sea urchins, Coral Gate & reef props",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/worlds/world_07_coral_tidepools.png",
+      "kind": "tileset"
+    }
+  ]
+}

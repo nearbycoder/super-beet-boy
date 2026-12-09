@@ -1,0 +1,55 @@
+{
+  "title": "Wave 5 — Enemies #17–#23 (16-Frame 4×4 HD Sprite Sheets)",
+  "subtitle": "7 unique enemies · 112 animation frames · 1024×1024 native RGBA transparency · 23/30 enemies complete.",
+  "items": [
+    {
+      "title": "#17 Amethyst Fruit-Bat (16f)",
+      "desc": "World 14 · Crystal cave bat — Hang/Hover Idle, Flight, Sonic/Dive, Geode/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/17_crystal_bat.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Fly", "Sonic", "KO"]
+    },
+    {
+      "title": "#18 Ooze Pumpkin (16f)",
+      "desc": "World 11 · Translucent acid jelly squash — Bubble Idle, Hop, Acid/Puddle, Split/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/18_slime_squash.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Bounce", "Acid", "Split"]
+    },
+    {
+      "title": "#19 Dry-Root Skeleton (16f)",
+      "desc": "World 19 · Rattling skeletal carrot — Idle, March, Bone Toss, Crumble & Rebuild",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/19_bone_carrot.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "March", "Bone", "Rebuild"]
+    },
+    {
+      "title": "#20 Grimstone Gourd (16f)",
+      "desc": "World 19 · Ancient stone Thwomp pumpkin — Hover, Rumble, Meteor Slam, Rise/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/20_stone_thwomp_gourd.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Hover", "Rumble", "Slam", "Rise"]
+    },
+    {
+      "title": "#21 Magi-Aubergine (16f)",
+      "desc": "World 20 · Eggplant wizard — Float Idle, Broom Flight, Magic Shapes, Warp/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/21_magi_eggplant.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Broom", "Spell", "Warp"]
+    },
+    {
+      "title": "#22 Chargin' Cob (16f)",
+      "desc": "World 15 · Sweet-corn football linebacker — Hype Idle, Charge, Popcorn Pitch, Popped KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/22_charger_corn.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Charge", "Pitch", "KO"]
+    },
+    {
+      "title": "#23 Volt Citron (16f)",
+      "desc": "World 17 · Electric storm lemon sprite — Spark Idle, Zip, Lightning/Nova, Sour KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/23_thunder_lemon.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Zip", "Zap", "KO"]
+    }
+  ]
+}

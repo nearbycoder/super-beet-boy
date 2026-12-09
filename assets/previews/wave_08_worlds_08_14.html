@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wave 8 — Worlds 8–14 Modular Tilesets &amp; Props (18 Assets Each)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toolbar-meta {
+    font-size: 12px;
+    color: var(--muted-foreground, #666);
+  }
+  .bg-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    border: 1px solid var(--border, #ccc);
+    background: var(--card, #fff);
+    color: var(--foreground, #111);
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill.active {
+    background: var(--primary, #4f46e5);
+    color: var(--primary-foreground, #fff);
+    border-color: var(--primary, #4f46e5);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .grid.two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 560px) {
+    .grid.two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+  .asset-card {
+    background: var(--card, #fff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 12px);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .asset-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .asset-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #666);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .badge {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--secondary, #f3f4f6);
+    color: var(--secondary-foreground, #374151);
+    white-space: nowrap;
+  }
+  .stage {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border, #e5e7eb);
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .bg-checker {
+    background-color: #d8dce3;
+    background-image:
+      linear-gradient(45deg, #b8bec9 25%, transparent 25%),
+      linear-gradient(-45deg, #b8bec9 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #b8bec9 75%),
+      linear-gradient(-45deg, transparent 75%, #b8bec9 75%);
+    background-size: 14px 14px;
+    background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+  }
+  .bg-sky {
+    background: linear-gradient(180deg, #4db8ff 0%, #9ce0ff 72%, #c9f2ff 100%);
+  }
+  .bg-cavern {
+    background: linear-gradient(180deg, #1b1730 0%, #2c214a 100%);
+  }
+  .anim-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .anim-strip.two-anim {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .anim-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px solid var(--border, #e5e7eb);
+    gap: 2px;
+  }
+  .anim-box canvas {
+    width: 56px;
+    height: 56px;
+    display: block;
+  }
+  .anim-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #111;
+    background: rgba(255,255,255,0.88);
+    padding: 1px 4px;
+    border-radius: 4px;
+    text-align: center;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="toolbar-meta">7 unique biomes · 126 modular tiles, hazards, gates &amp; props · 1344×756 native RGBA transparency · 14/20 worlds complete.</div>
+      <div class="bg-pills">
+        <button class="pill active" onclick="setBg('bg-checker', this)">Alpha Checker</button>
+        <button class="pill" onclick="setBg('bg-sky', this)">SMW Sky</button>
+        <button class="pill" onclick="setBg('bg-cavern', this)">Dark Cavern</button>
+      </div>
+    </div>
+    <div class="grid two-col">
+      
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 8: Abyssal Sunken Greenhouse</div>
+              <div class="asset-sub">Underwater Victorian brass &amp; glass ruins, bubble-geyser spring, Flooded Abyss Gate &amp; sea anemones</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 64.4% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_08_sunken_greenhouse.webp" alt="World 8: Abyssal Sunken Greenhouse" loading="eager" />
+          </div>
+          
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 9: Frostmint Glacier Peaks</div>
+              <div class="asset-sub">Snowy glacier ice blocks, frozen mint spring, icicle hazards, Frozen Ice Gate &amp; snowman props</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 64.6% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_09_frostmint_peaks.webp" alt="World 9: Frostmint Glacier Peaks" loading="eager" />
+          </div>
+          
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 10: Chili Caldera Volcano</div>
+              <div class="asset-sub">Volcanic basalt &amp; glowing magma veins, iron-grate bridge, lava spikes, Magma Gate &amp; braziers</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 63.1% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_10_chili_caldera.webp" alt="World 10: Chili Caldera Volcano" loading="eager" />
+          </div>
+          
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 11: Bogberry Ooze Marsh</div>
+              <div class="asset-sub">Twilight swamp earth &amp; neon ooze, lily-pad spring, acid hazards, Swamp Gate &amp; witch cauldron</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 67.6% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_11_ooze_marsh.webp" alt="World 11: Bogberry Ooze Marsh" loading="eager" />
+          </div>
+          
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 12: Haunted Pumpkin Manor</div>
+              <div class="asset-sub">SMW Ghost House floorboards, iron railing, Boo-Box block, Jack-o&#x27;-Lantern Gate &amp; candelabra</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 65.2% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_12_pumpkin_manor.webp" alt="World 12: Haunted Pumpkin Manor" loading="eager" />
+          </div>
+          
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 13: Clockwork Conservatory</div>
+              <div class="asset-sub">Riveted brass &amp; copper gear blocks, piston spring, saw-cogs, Clockwork Vault Gate &amp; botanical clock</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 63.9% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_13_clockwork_conservatory.webp" alt="World 13: Clockwork Conservatory" loading="eager" />
+          </div>
+          
+        </div>
+        
+        <div class="asset-card">
+          <div class="card-head">
+            <div>
+              <div class="asset-title">World 14: Amethyst Crystal Mines</div>
+              <div class="asset-sub">Glowing amethyst geode stone, minecart tracks, prism spring, Cracked Crystal Gate &amp; gem cart</div>
+            </div>
+            <span class="badge">1344×756 · RGBA · 56.6% α=0</span>
+          </div>
+          <div class="stage bg-checker">
+            <img src="/Users/nearby/.t3/projects/super-beet-boy/assets/previews/thumbs/worlds__world_14_amethyst_mines.webp" alt="World 14: Amethyst Crystal Mines" loading="eager" />
+          </div>
+          
+        </div>
+        
+    </div>
+  </div>
+<script>
+  function setBg(cls, btn) {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.stage, .anim-box').forEach(el => {
+      el.classList.remove('bg-checker', 'bg-sky', 'bg-cavern');
+      el.classList.add(cls);
+    });
+  }
+  document.querySelectorAll('canvas.sprite-anim').forEach(canvas => {
+    const ctx = canvas.getContext('2d');
+    const cols = parseInt(canvas.dataset.cols, 10);
+    const rows = parseInt(canvas.dataset.rows, 10);
+    const frames = canvas.dataset.frames.split(',').map(n => parseInt(n, 10));
+    const card = canvas.closest('.asset-card');
+    const sheetImg = card ? card.querySelector('.stage img') : null;
+    if (!sheetImg) return;
+    let tick = 0;
+    function draw() {
+      if (!sheetImg.complete || !sheetImg.naturalWidth) return;
+      const cw = sheetImg.naturalWidth / cols;
+      const ch = sheetImg.naturalHeight / rows;
+      const f = frames[tick % frames.length];
+      const col = f % cols;
+      const row = Math.floor(f / cols);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const scale = Math.min(canvas.width / cw, canvas.height / ch);
+      const dw = cw * scale;
+      const dh = ch * scale;
+      ctx.drawImage(sheetImg, col * cw, row * ch, cw, ch, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      tick++;
+    }
+    sheetImg.addEventListener('load', draw);
+    draw();
+    setInterval(draw, 220);
+  });
+</script>
+</body>
+</html>

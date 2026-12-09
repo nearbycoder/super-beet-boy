@@ -1,0 +1,62 @@
+{
+  "title": "Wave 4 — Enemies #09–#16 (16-Frame 4×4 HD Sprite Sheets)",
+  "subtitle": "8 unique biome enemies · 128 animation frames · 1024×1024 native RGBA transparency · Dedicated 4-frame living idle loop on every sheet.",
+  "items": [
+    {
+      "title": "#09 Magma Jalapeño (16f)",
+      "desc": "World 10 · Volcanic pepper elemental — Sizzle Idle, Hop, Flame Blast, Extinguished KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/09_lava_pepper.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Hop", "Flame", "KO"]
+    },
+    {
+      "title": "#10 Glacier Broccoling (16f)",
+      "desc": "World 9 · Snow-capped ice golem — Frost Idle, Stomp, Breath/Slam, Ice-Cube/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/10_frost_broccoli.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Walk", "Frost", "KO"]
+    },
+    {
+      "title": "#11 Toadstool Thumper (16f)",
+      "desc": "World 4 · Boxing mushroom brute — Bounce Idle, Patrol, Haymaker/Thump, Cap-Tuck/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/11_mushroom_bouncer.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Walk", "Punch", "KO"]
+    },
+    {
+      "title": "#12 Nectar Hornet (16f)",
+      "desc": "World 5 · Bee knight with honey lance — Hover Idle, Fly, Dive/Honey, Guard/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/12_honey_hornet.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Fly", "Lance", "KO"]
+    },
+    {
+      "title": "#13 Prickle Bandito (16f)",
+      "desc": "World 6 · Sombrero cactus outlaw — Standoff Idle, Stride, Needles/Hat Toss, Pot/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/13_cactus_bandit.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Walk", "Draw", "KO"]
+    },
+    {
+      "title": "#14 Reef Snapper (16f)",
+      "desc": "World 7 · Conch-shell hermit crab — Tide Idle, Scuttle, Mega Claw/Bubbles, Shell/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/14_coral_crab.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Scuttle", "Snap", "KO"]
+    },
+    {
+      "title": "#15 Puffer Melon (16f)",
+      "desc": "World 8 · Watermelon pufferfish — Swim Idle, Patrol, Spiky Inflate/Pop, Deflate/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/15_puffer_melon.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Swim", "Puff", "KO"]
+    },
+    {
+      "title": "#16 Brass Cog-Beetle (16f)",
+      "desc": "World 13 · Steampunk wind-up scarab — Tick Idle, Scuttle, Spark Dash/Zap, Dome/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/16_clockwork_beetle.png",
+      "kind": "sprite_4x4",
+      "rowLabels": ["Idle", "Walk", "Spark", "KO"]
+    }
+  ]
+}

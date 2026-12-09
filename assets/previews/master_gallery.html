@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Super Beet Boy — Complete HD Retro-2D Asset Library (59 Sheets · 966+ Assets)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; font-family: system-ui, -apple-system, sans-serif; background: #12111a; color: #f3f4f6; }
+  header { max-width: 1440px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { margin: 0; font-size: 22px; }
+  .meta { color: #9ca3af; font-size: 13px; margin-top: 4px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { border: 1px solid #374151; background: #1f1e2c; color: #f3f4f6; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  button.active { background: #e11d48; border-color: #e11d48; color: #fff; }
+  .grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+  .card { background: #1a1926; border: 1px solid #2d2b40; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .card.hidden { display: none; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .t { font-weight: 700; font-size: 14px; }
+  .s { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+  .b { font-family: ui-monospace, monospace; font-size: 10px; background: #262538; color: #cbd5e1; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+  .stage { border-radius: 8px; overflow: hidden; padding: 8px; border: 1px solid #2d2b40; }
+  .stage img { width: 100%; height: auto; display: block; }
+  .bg-checker {
+    background-color: #d8dce3;
+    background-image: linear-gradient(45deg, #b8bec9 25%, transparent 25%), linear-gradient(-45deg, #b8bec9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #b8bec9 75%), linear-gradient(-45deg, transparent 75%, #b8bec9 75%);
+    background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .bg-sky { background: linear-gradient(180deg, #4db8ff 0%, #9ce0ff 72%, #c9f2ff 100%); }
+  .bg-cavern { background: linear-gradient(180deg, #1b1730 0%, #2c214a 100%); }
+  .anim-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .anim-row canvas { width: 100%; aspect-ratio: 1; border-radius: 6px; border: 1px solid #2d2b40; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Super Beet Boy — Complete HD Retro-2D Asset Library</h1>
+    <div class="meta">59 Native RGBA Transparent PNG Sheets · 7 Hero Forms (112 frames) · 16 Items/Blocks · 30 Unique Enemies (480 frames) · 20 Unique Worlds (358 tiles &amp; props)</div>
+  </div>
+  <div class="controls">
+    <button class="cat active" onclick="filterCat('all', this)">All (58)</button>
+    <button class="cat" onclick="filterCat('hero', this)">Hero &amp; Items (8)</button>
+    <button class="cat" onclick="filterCat('enemies', this)">Enemies (30)</button>
+    <button class="cat" onclick="filterCat('worlds', this)">Worlds (20)</button>
+    <button class="bg active" onclick="setBg('bg-checker', this)">Alpha Checker</button>
+    <button class="bg" onclick="setBg('bg-sky', this)">SMW Sky</button>
+    <button class="bg" onclick="setBg('bg-cavern', this)">Dark Cavern</button>
+  </div>
+</header>
+<main class="grid">
+  
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Super Beet Boy (Base 16f)</div><div class="s">Core Movement</div></div>
+            <span class="b">1024×1024 · 16f · 70.14% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/super_beet_boy_base_16f_sheet.png" alt="Super Beet Boy (Base 16f)" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Briar Whip Beet</div><div class="s">Vine Whip &amp; Grapple · Unlocks: Bramble &amp; Chasm Vine-Hook Gates</div></div>
+            <span class="b">1024×1024 · 16f · 61.77% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/power_01_vine_whip_sheet.png" alt="Briar Whip Beet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Comet Juice Dash Beet</div><div class="s">Crimson Air Dash &amp; Ground Slam · Unlocks: Cracked Crystal &amp; Brick Barrier Gates</div></div>
+            <span class="b">1024×1024 · 16f · 60.28% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/power_02_crimson_dash_sheet.png" alt="Comet Juice Dash Beet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Chili Flame Beet</div><div class="s">Fireball Toss &amp; Heat Aura · Unlocks: Frozen Ice Gates &amp; Shadow Braziers</div></div>
+            <span class="b">1024×1024 · 16f · 62.84% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/power_03_chili_flame_sheet.png" alt="Chili Flame Beet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Dewdrop Aqua Beet</div><div class="s">Underwater Swim &amp; Hydro Jet · Unlocks: Flooded Abyssal &amp; Bubble Current Gates</div></div>
+            <span class="b">1024×1024 · 16f · 57.48% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/power_04_dewdrop_bubble_sheet.png" alt="Dewdrop Aqua Beet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Iron-Acorn Drill Beet</div><div class="s">Corkscrew Drill &amp; Burrow · Unlocks: Hardpan Soil &amp; Iron-Root Gates</div></div>
+            <span class="b">1024×1024 · 16f · 66.09% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/power_05_acorn_drill_sheet.png" alt="Iron-Acorn Drill Beet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Golden Maple Cape Beet</div><div class="s">Maple Cape Glide, Dive &amp; Spin · Unlocks: High Sky Chasm &amp; Updraft Gates</div></div>
+            <span class="b">1024×1024 · 16f · 65.21% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/hero/power_06_maple_cape_sheet.png" alt="Golden Maple Cape Beet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="hero">
+          <div class="head">
+            <div><div class="t">Power Relics, Keys, HUD &amp; Interactive Blocks</div><div class="s">16 Power Relics, Keys, Collectibles &amp; Interactive World Blocks</div></div>
+            <span class="b">1024×1024 · 16 icons · 60.88% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/items/items_powers_gates_sheet.png" alt="Power Relics, Keys, HUD &amp; Interactive Blocks" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#01 Turnip Stomper</div><div class="s">Home World 1 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 65.74% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/01_grumpy_turnip.png" alt="#01 Turnip Stomper" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#02 Koopa Radish</div><div class="s">Home World 1 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 67.42% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/02_shell_radish.png" alt="#02 Koopa Radish" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#03 Snap-Pea Hopper</div><div class="s">Home World 1 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 79.85% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/03_snap_pea_hopper.png" alt="#03 Snap-Pea Hopper" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#04 Chomper Flytrap</div><div class="s">Home World 3 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 71.09% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/04_chomper_flytrap.png" alt="#04 Chomper Flytrap" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#05 Acorn Bomber</div><div class="s">Home World 3 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 64.7% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/05_acorn_bomber.png" alt="#05 Acorn Bomber" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#06 Puffitu Cloud</div><div class="s">Home World 16 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 65.22% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/06_cloud_dandelion.png" alt="#06 Puffitu Cloud" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#07 Artichoke Spiny</div><div class="s">Home World 2 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 61.18% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/07_spiky_artichoke.png" alt="#07 Artichoke Spiny" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#08 Boo-nion</div><div class="s">Home World 12 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 53.54% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/08_ghost_onion.png" alt="#08 Boo-nion" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#09 Magma Jalapeno</div><div class="s">Home World 10 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 65.66% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/09_lava_pepper.png" alt="#09 Magma Jalapeno" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#10 Glacier Broccoling</div><div class="s">Home World 9 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 55.3% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/10_frost_broccoli.png" alt="#10 Glacier Broccoling" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#11 Toadstool Thumper</div><div class="s">Home World 4 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 62.54% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/11_mushroom_bouncer.png" alt="#11 Toadstool Thumper" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#12 Nectar Hornet</div><div class="s">Home World 5 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 71.54% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/12_honey_hornet.png" alt="#12 Nectar Hornet" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#13 Prickle Bandito</div><div class="s">Home World 6 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 68.76% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/13_cactus_bandit.png" alt="#13 Prickle Bandito" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#14 Reef Snapper</div><div class="s">Home World 7 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 71.56% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/14_coral_crab.png" alt="#14 Reef Snapper" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#15 Puffer Melon</div><div class="s">Home World 8 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 70.89% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/15_puffer_melon.png" alt="#15 Puffer Melon" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#16 Brass Cog-Beetle</div><div class="s">Home World 13 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 66.31% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/16_clockwork_beetle.png" alt="#16 Brass Cog-Beetle" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#17 Amethyst Fruit-Bat</div><div class="s">Home World 14 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 72.78% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/17_crystal_bat.png" alt="#17 Amethyst Fruit-Bat" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#18 Ooze Pumpkin</div><div class="s">Home World 11 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 65.8% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/18_slime_squash.png" alt="#18 Ooze Pumpkin" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#19 Dry-Root Skeleton</div><div class="s">Home World 19 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 71.88% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/19_bone_carrot.png" alt="#19 Dry-Root Skeleton" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#20 Grimstone Gourd</div><div class="s">Home World 19 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 58.78% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/20_stone_thwomp_gourd.png" alt="#20 Grimstone Gourd" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#21 Magi-Aubergine</div><div class="s">Home World 20 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 63.26% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/21_magi_eggplant.png" alt="#21 Magi-Aubergine" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#22 Chargin&#x27; Cob</div><div class="s">Home World 15 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 67.16% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/22_charger_corn.png" alt="#22 Chargin&#x27; Cob" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#23 Volt Citron</div><div class="s">Home World 17 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 61.66% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/23_thunder_lemon.png" alt="#23 Volt Citron" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#24 Umbra Truffle</div><div class="s">Home World 12 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 69.7% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/24_shadow_truffle.png" alt="#24 Umbra Truffle" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#25 Cinder Mole</div><div class="s">Home World 2 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 63.93% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/25_molten_mole.png" alt="#25 Cinder Mole" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#26 Gale Albatross</div><div class="s">Home World 16 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 69.02% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/26_sky_pelican.png" alt="#26 Gale Albatross" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#27 Jellyberry Blob</div><div class="s">Home World 18 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 65.76% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/27_candy_gummy_slime.png" alt="#27 Jellyberry Blob" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#28 Wisp Lantern</div><div class="s">Home World 12 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 65.22% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/28_clock_ghost_lantern.png" alt="#28 Wisp Lantern" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#29 Rutabaga Sentinel</div><div class="s">Home World 20 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 64.36% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/29_iron_rutabaga_knight.png" alt="#29 Rutabaga Sentinel" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="enemies">
+          <div class="head">
+            <div><div class="t">#30 Cosmic Starfruit</div><div class="s">Home World 20 · 4-Frame Living Idle + Move + Attack + KO</div></div>
+            <span class="b">1024×1024 · 16f · 54.69% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/enemies/30_star_sprout_mimic.png" alt="#30 Cosmic Starfruit" loading="lazy" /></div>
+          
+            <div class="anim-row">
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="0,1,2,3" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="4,5,6,7" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="8,9,10,11" width="84" height="84"></canvas>
+              <canvas class="anim" data-cols="4" data-rows="4" data-frames="12,13,14,15" width="84" height="84"></canvas>
+            </div>
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 1: Sunlit Garden Plains</div><div class="s">16 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 70.76% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_01_sunlit_garden.png" alt="World 1: Sunlit Garden Plains" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 2: Root Burrow Caverns</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 61.32% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_02_root_burrow_caverns.png" alt="World 2: Root Burrow Caverns" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 3: Bramble Thicket Woods</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 64.45% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_03_bramble_thicket.png" alt="World 3: Bramble Thicket Woods" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 4: Bioluminescent Fungal Grotto</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 55.76% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_04_fungal_grotto.png" alt="World 4: Bioluminescent Fungal Grotto" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 5: Amber Honeycomb Hive</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 65.64% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_05_amber_honeycomb_hive.png" alt="World 5: Amber Honeycomb Hive" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 6: Sunkissed Spice Dunes</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 67.52% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_06_sunkissed_dunes.png" alt="World 6: Sunkissed Spice Dunes" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 7: Coral Tidepool Lagoon</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 65.13% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_07_coral_tidepools.png" alt="World 7: Coral Tidepool Lagoon" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 8: Abyssal Sunken Greenhouse</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 64.41% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_08_sunken_greenhouse.png" alt="World 8: Abyssal Sunken Greenhouse" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 9: Frostmint Glacier Peaks</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 64.56% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_09_frostmint_peaks.png" alt="World 9: Frostmint Glacier Peaks" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 10: Chili Caldera Volcano</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 63.05% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_10_chili_caldera.png" alt="World 10: Chili Caldera Volcano" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 11: Bogberry Ooze Marsh</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 67.64% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_11_ooze_marsh.png" alt="World 11: Bogberry Ooze Marsh" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 12: Haunted Pumpkin Manor</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 65.18% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_12_pumpkin_manor.png" alt="World 12: Haunted Pumpkin Manor" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 13: Clockwork Conservatory</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 63.85% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_13_clockwork_conservatory.png" alt="World 13: Clockwork Conservatory" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 14: Amethyst Crystal Mines</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 56.55% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_14_amethyst_mines.png" alt="World 14: Amethyst Crystal Mines" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 15: Golden Maple Canopy</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 63.85% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_15_autumn_canopy.png" alt="World 15: Golden Maple Canopy" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 16: Cloudtop Sky Orchard</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 63.7% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_16_cloudtop_orchard.png" alt="World 16: Cloudtop Sky Orchard" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 17: Thunder-Citron Spire</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 69.39% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_17_storm_spire.png" alt="World 17: Thunder-Citron Spire" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 18: Sugarberry Orchard Valley</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 61.98% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_18_sugar_bakery_valley.png" alt="World 18: Sugarberry Orchard Valley" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 19: Ancient Root Temple Ruins</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 64.19% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_19_ancient_root_ruins.png" alt="World 19: Ancient Root Temple Ruins" loading="lazy" /></div>
+          
+        </div>
+        <div class="card" data-cat="worlds">
+          <div class="head">
+            <div><div class="t">World 20: Starlight Citadel</div><div class="s">18 Modular Tiles, Platforms, Hazards, Gate &amp; Props</div></div>
+            <span class="b">1344×756 · 60.8% α=0</span>
+          </div>
+          <div class="stage bg-checker"><img src="../../assets/worlds/world_20_starlight_citadel.png" alt="World 20: Starlight Citadel" loading="lazy" /></div>
+          
+        </div>
+</main>
+<script>
+  function filterCat(cat, btn) {
+    document.querySelectorAll('button.cat').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(c => c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat));
+  }
+  function setBg(cls, btn) {
+    document.querySelectorAll('button.bg').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.stage, .anim-row canvas').forEach(el => {
+      el.classList.remove('bg-checker', 'bg-sky', 'bg-cavern');
+      el.classList.add(cls);
+    });
+  }
+  document.querySelectorAll('canvas.anim').forEach(c => {
+    c.classList.add('bg-checker');
+    const ctx = c.getContext('2d');
+    const cols = +c.dataset.cols, rows = +c.dataset.rows;
+    const frames = c.dataset.frames.split(',').map(Number);
+    const img = c.closest('.card').querySelector('.stage img');
+    let t = 0;
+    const draw = () => {
+      if (!img.complete || !img.naturalWidth) return;
+      const cw = img.naturalWidth / cols, ch = img.naturalHeight / rows;
+      const f = frames[t++ % frames.length];
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, (f % cols) * cw, Math.floor(f / cols) * ch, cw, ch, 0, 0, c.width, c.height);
+    };
+    img.addEventListener('load', draw);
+    setInterval(draw, 220);
+  });
+</script>
+</body>
+</html>
