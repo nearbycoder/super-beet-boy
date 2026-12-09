@@ -102,8 +102,9 @@ namespace SuperBeetBoy
             }
         }
 
-        public void ConfigureForWorld(WorldDefinition world)
+        public void ConfigureForWorld(WorldInfo world)
         {
+            WorldPalette.Entry pal = WorldPalette.Get(world.index);
             // Cached 3-stop vertical sky gradient (zero Texture2D churn on repeat visits!)
             if (_cachedSkySprites[world.index] == null)
             {
@@ -113,8 +114,8 @@ namespace SuperBeetBoy
                 {
                     float u = y / 63f;
                     Color c = u < 0.48f
-                        ? Color.Lerp(world.skyHorizon, world.skyMid, u / 0.48f)
-                        : Color.Lerp(world.skyMid, world.skyTop, (u - 0.48f) / 0.52f);
+                        ? Color.Lerp(pal.skyHorizon, pal.skyMid, u / 0.48f)
+                        : Color.Lerp(pal.skyMid, pal.skyTop, (u - 0.48f) / 0.52f);
                     gradTex.SetPixel(0, y, c);
                     gradTex.SetPixel(1, y, c);
                 }
@@ -124,8 +125,8 @@ namespace SuperBeetBoy
             _skySr.sprite = _cachedSkySprites[world.index];
 
             // Configure celestial body mood
-            bool darkSky = (world.skyTop.r + world.skyTop.g + world.skyTop.b) < 0.55f;
-            if (world.worldNumber == 20)
+            bool darkSky = (pal.skyTop.r + pal.skyTop.g + pal.skyTop.b) < 0.55f;
+            if (world.index == 19)
             {
                 _celestialSr.color = new Color(0.95f, 0.72f, 1f, 0.92f);
                 _celestialHaloSr.color = new Color(0.68f, 0.28f, 0.95f, 0.36f);
@@ -146,13 +147,13 @@ namespace SuperBeetBoy
             {
                 if (darkSky)
                 {
-                    float s = 0.14f + ((i * 7 + world.layoutSeed) % 3) * 0.08f;
+                    float s = 0.14f + ((i * 7 + (world.index * 7 + 3)) % 3) * 0.08f;
                     _skyAccents[i].localScale = new Vector3(s, s, 1f);
                     _skyAccentSrs[i].color = new Color(1f, 0.98f, 0.85f, 0.72f);
                 }
                 else
                 {
-                    float w = 3.2f + ((i * 5 + world.layoutSeed) % 4) * 1.1f;
+                    float w = 3.2f + ((i * 5 + (world.index * 7 + 3)) % 4) * 1.1f;
                     float h = 1.4f + ((i * 3) % 3) * 0.35f;
                     _skyAccents[i].localScale = new Vector3(w, h, 1f);
                     _skyAccentSrs[i].color = new Color(1f, 1f, 1f, 0.36f);
@@ -168,7 +169,7 @@ namespace SuperBeetBoy
             {
                 GameObject ridge = new GameObject($"ParallaxRidge_{layer}");
                 ridge.transform.SetParent(transform, false);
-                Color tint = Color.Lerp(world.hillTint, world.skyHorizon, layer == 0 ? 0.42f : 0.14f);
+                Color tint = Color.Lerp(pal.hill, pal.skyHorizon, layer == 0 ? 0.42f : 0.14f);
                 tint.a = layer == 0 ? 0.55f : 0.78f;
 
                 int bumps = 14;
@@ -180,8 +181,8 @@ namespace SuperBeetBoy
                     msr.sprite = _assets.SoftCircleSprite;
                     msr.color = tint;
                     msr.sortingOrder = layer == 0 ? -80 : -60;
-                    float w = (layer == 0 ? 12.5f : 8.5f) + ((b * 17 + world.layoutSeed) % 5);
-                    float h = (layer == 0 ? 8.5f : 6.0f) + ((b * 13 + world.layoutSeed) % 4);
+                    float w = (layer == 0 ? 12.5f : 8.5f) + ((b * 17 + (world.index * 7 + 3)) % 5);
+                    float h = (layer == 0 ? 8.5f : 6.0f) + ((b * 13 + (world.index * 7 + 3)) % 4);
                     mound.transform.localPosition = new Vector3(b * 6.5f - 10f, (layer == 0 ? 1.8f : 0.4f), 0f);
                     mound.transform.localScale = new Vector3(w, h, 1f);
                 }
@@ -191,7 +192,7 @@ namespace SuperBeetBoy
             ConfigureWeatherMotes(world);
         }
 
-        private void ConfigureWeatherMotes(WorldDefinition world)
+        private void ConfigureWeatherMotes(WorldInfo world)
         {
             Color c;
             Vector2 vel;

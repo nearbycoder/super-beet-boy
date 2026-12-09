@@ -1,162 +1,98 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
 namespace SuperBeetBoy
 {
-    [Serializable]
-    public class SaveData
-    {
-        public int currentWorldIndex;
-        public int lastShrineWorldIndex;
-        public float shrineX = 4f;
-        public float shrineY = 3f;
-        public int unlockedPowersMask = 1; // bit 0 = Base always unlocked
-        public int equippedPower = 0;
-        public bool hasRootKey;
-        public bool bossDefeated;
-        public bool seenOpeningIntro;
-        public int highestActSeen = 1;
-        public int health = 6;
-        public int maxHealth = 6;
-        public int lives = 5;
-        public int coins;
-        public int gems;
-        public int score;
-        public float playTimeSeconds;
-        public List<int> discoveredWorlds = new List<int> { 0 };
-        public List<int> collectedMedallions = new List<int>();
-        public List<string> openedGates = new List<string>();
-        public List<string> collectedOneTimeIds = new List<string>();
-
-        public bool HasPower(PowerType power)
-        {
-            return (unlockedPowersMask & (1 << (int)power)) != 0;
-        }
-
-        public void UnlockPower(PowerType power)
-        {
-            unlockedPowersMask |= (1 << (int)power);
-        }
-
-        public int UnlockedPowerCount()
-        {
-            int count = 0;
-            for (int i = 1; i <= 6; i++)
-            {
-                if ((unlockedPowersMask & (1 << i)) != 0) count++;
-            }
-            return count;
-        }
-
-        public bool CanOpenGate(GateType gate)
-        {
-            if (gate == GateType.None) return true;
-            if (gate == GateType.FinalCitadelGate) return hasRootKey || UnlockedPowerCount() >= 6;
-            return HasPower(WorldDatabase.RequiredPowerForGate(gate));
-        }
-
-        public bool IsGateOpened(string gateId) => openedGates.Contains(gateId);
-        public void MarkGateOpened(string gateId)
-        {
-            if (!openedGates.Contains(gateId)) openedGates.Add(gateId);
-        }
-
-        public bool HasMedallion(int worldIndex) => collectedMedallions.Contains(worldIndex);
-        public void CollectMedallion(int worldIndex)
-        {
-            if (!collectedMedallions.Contains(worldIndex)) collectedMedallions.Add(worldIndex);
-        }
-
-        public void MarkWorldDiscovered(int worldIndex)
-        {
-            if (!discoveredWorlds.Contains(worldIndex)) discoveredWorlds.Add(worldIndex);
-        }
-    }
-
+    /// <summary>
+    /// Persists <see cref="GameProgress"/> as JSON. Uses a file on desktop and PlayerPrefs on WebGL
+    /// (IndexedDB-backed, survives reloads without needing FS.syncfs).
+    /// </summary>
     public static class SaveSystem
     {
-        private const string FileName = "super_beet_boy_save.json";
-        private const string WebPrefsKey = "SuperBeetBoy_SaveJson_v1";
+        private const string FileName = "superbeetboy_save_v2.json";
+        private const string PrefsKey = "sbb_save_v2";
 
         public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
 
-        public static bool HasSaveFile()
-        {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            return PlayerPrefs.HasKey(WebPrefsKey);
-#else
-            return File.Exists(SavePath);
-#endif
-        }
+        private static bool UsePrefs => Application.platform == RuntimePlatform.WebGLPlayer;
 
-        public static void Save(SaveData data)
+        public static bool HasSave()
         {
             try
             {
-                string json = JsonUtility.ToJson(data, true);
-#if UNITY_WEBGL && !UNITY_EDITOR
-                PlayerPrefs.SetString(WebPrefsKey, json);
-                PlayerPrefs.Save();
-#else
-                File.WriteAllText(SavePath, json);
-#endif
+                return UsePrefs ? PlayerPrefs.HasKey(PrefsKey) : File.Exists(SavePath);
             }
-            catch (Exception ex)
+            catch (Exception) { return false; }
+        }
+
+        public static void Save(GameProgress progress)
+        {
+            if (progress == null) return;
+            try
             {
-                Debug.LogWarning($"[SaveSystem] Could not write save: {ex.Message}");
+                string json = JsonUtility.ToJson(progress);
+                if (UsePrefs)
+                {
+                    PlayerPrefs.SetString(PrefsKey, json);
+                    PlayerPrefs.Save();
+                }
+                else
+                {
+                    string tmp = SavePath + ".tmp";
+                    File.WriteAllText(tmp, json);
+                    if (File.Exists(SavePath)) File.Delete(SavePath);
+                    File.Move(tmp, SavePath);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[SaveSystem] save failed: " + e.Message);
             }
         }
 
-        public static SaveData LoadOrNew()
+        public static GameProgress Load()
         {
             try
             {
                 string json = null;
-#if UNITY_WEBGL && !UNITY_EDITOR
-                if (PlayerPrefs.HasKey(WebPrefsKey))
-                    json = PlayerPrefs.GetString(WebPrefsKey);
-#else
-                if (File.Exists(SavePath))
-                    json = File.ReadAllText(SavePath);
-#endif
+                if (UsePrefs) { if (PlayerPrefs.HasKey(PrefsKey)) json = PlayerPrefs.GetString(PrefsKey); }
+                else if (File.Exists(SavePath)) json = File.ReadAllText(SavePath);
                 if (!string.IsNullOrEmpty(json))
                 {
-                    SaveData loaded = JsonUtility.FromJson<SaveData>(json);
-                    if (loaded != null)
-                    {
-                        loaded.unlockedPowersMask |= 1;
-                        if (loaded.discoveredWorlds == null) loaded.discoveredWorlds = new List<int> { 0 };
-                        if (loaded.collectedMedallions == null) loaded.collectedMedallions = new List<int>();
-                        if (loaded.openedGates == null) loaded.openedGates = new List<string>();
-                        if (loaded.collectedOneTimeIds == null) loaded.collectedOneTimeIds = new List<string>();
-                        return loaded;
-                    }
+                    GameProgress p = JsonUtility.FromJson<GameProgress>(json);
+                    if (p != null && p.version == 2) { Sanitize(p); return p; }
                 }
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
-                Debug.LogWarning($"[SaveSystem] Could not load save: {ex.Message}");
+                Debug.LogWarning("[SaveSystem] load failed, starting fresh: " + e.Message);
             }
-            return new SaveData();
+            return null;
         }
 
-        public static void DeleteSave()
+        private static void Sanitize(GameProgress p)
+        {
+            if (p.openedGates == null) p.openedGates = new System.Collections.Generic.List<string>();
+            if (p.readSigns == null) p.readSigns = new System.Collections.Generic.List<string>();
+            if (p.heartContainers == null) p.heartContainers = new System.Collections.Generic.List<string>();
+            p.currentWorld = Mathf.Clamp(p.currentWorld, 0, WorldCatalog.WorldCount - 1);
+            p.checkpointWorld = Mathf.Clamp(p.checkpointWorld, 0, WorldCatalog.WorldCount - 1);
+            p.unlockedPowersMask |= 1;
+            p.discoveredWorldsMask |= 1;
+            p.maxHearts = Mathf.Clamp(p.maxHearts, 3, GameSession.MaxHeartCap);
+            p.hearts = Mathf.Clamp(p.hearts, 1, p.maxHearts);
+            if (!p.HasPower((PowerType)p.equippedPower)) p.equippedPower = 0;
+        }
+
+        public static void Delete()
         {
             try
             {
-#if UNITY_WEBGL && !UNITY_EDITOR
-                PlayerPrefs.DeleteKey(WebPrefsKey);
-                PlayerPrefs.Save();
-#else
-                if (File.Exists(SavePath)) File.Delete(SavePath);
-#endif
+                if (UsePrefs) PlayerPrefs.DeleteKey(PrefsKey);
+                else if (File.Exists(SavePath)) File.Delete(SavePath);
             }
-            catch (Exception ex)
-            {
-                Debug.LogWarning($"[SaveSystem] DeleteSave warning: {ex.Message}");
-            }
+            catch (Exception) { }
         }
     }
 }

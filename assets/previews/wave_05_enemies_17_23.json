@@ -25,8 +25,8 @@
     },
     {
       "title": "#20 Grimstone Gourd (16f)",
-      "desc": "World 19 · Ancient stone Thwomp pumpkin — Hover, Rumble, Meteor Slam, Rise/KO",
-      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/20_stone_thwomp_gourd.png",
+      "desc": "World 19 · Ancient stone Crusher pumpkin — Hover, Rumble, Meteor Slam, Rise/KO",
+      "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/20_grimstone_gourd.png",
       "kind": "sprite_4x4",
       "rowLabels": ["Hover", "Rumble", "Slam", "Rise"]
     },

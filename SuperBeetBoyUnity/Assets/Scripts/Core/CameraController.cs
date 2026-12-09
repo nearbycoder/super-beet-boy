@@ -10,7 +10,9 @@ namespace SuperBeetBoy
     {
         private Camera _cam;
         private Transform _target;
-        private PlayerController _player;
+        private System.Func<float> _facing;
+        private bool _arena;
+        private float _arenaMin, _arenaMax;
 
         private float _minX = 0f;
         private float _maxX = 80f;
@@ -32,10 +34,18 @@ namespace SuperBeetBoy
             _cam.farClipPlane = 50f;
         }
 
-        public void SetTarget(Transform target, PlayerController player)
+        public void SetTarget(Transform target, System.Func<float> facing)
         {
             _target = target;
-            _player = player;
+            _facing = facing;
+        }
+
+        /// <summary>While a boss arena is locked, frame the whole arena instead of following the hero.</summary>
+        public void SetArena(bool locked, float minX, float maxX)
+        {
+            _arena = locked && minX >= 0f && maxX > minX;
+            _arenaMin = minX;
+            _arenaMax = maxX;
         }
 
         public void SetBounds(float minX, float maxX, float minY, float maxY)
@@ -64,11 +74,18 @@ namespace SuperBeetBoy
             if (_target == null || _cam == null) return;
 
             float dt = Time.deltaTime;
-            float facing = _player != null ? _player.FacingDir : 1f;
+            float facing = _facing != null ? _facing() : 1f;
             float desiredLook = facing * 2.1f;
             _lookAheadX = Mathf.MoveTowards(_lookAheadX, desiredLook, dt * 6.5f);
 
             Vector3 targetPos = new Vector3(_target.position.x + _lookAheadX, _target.position.y + 1.35f, -10f);
+            if (_arena)
+            {
+                float halfW = _cam.orthographicSize * Mathf.Max(1f, _cam.aspect);
+                float mid = (_arenaMin + _arenaMax) * 0.5f;
+                float span = (_arenaMax - _arenaMin) * 0.5f - halfW;
+                targetPos.x = span > 0f ? Mathf.Clamp(_target.position.x, mid - span, mid + span) : mid;
+            }
             Vector3 clamped = ComputeClampedTarget(targetPos);
 
             Vector3 pos = Vector3.SmoothDamp(transform.position, clamped, ref _smoothVel, 0.14f, 45f, dt);

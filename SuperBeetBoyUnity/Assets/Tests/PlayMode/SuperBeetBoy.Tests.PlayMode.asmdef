@@ -5,7 +5,8 @@
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
     "SuperBeetBoy.Runtime",
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "SuperBeetBoy.Sim"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

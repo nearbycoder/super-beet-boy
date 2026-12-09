@@ -2,7 +2,7 @@
   "project": "Super Beet Boy",
   "version": "1.0.0",
   "artStyle": {
-    "summary": "Retro-inspired Super Mario World meets Metroidvania with crisp High-Definition 2D rendered assets",
+    "summary": "Retro 16-bit platformer meets Metroidvania with crisp High-Definition 2D rendered assets",
     "details": "Vibrant SNES-inspired saturated palette, bold clean dark-plum/espresso ink outlines, hand-painted cel-shading with warm top-left key light and glossy rim highlights, chunky readable platformer silhouettes, native RGBA alpha transparency, uniform sliceable sprite sheet grids."
   },
   "summary": {
@@ -241,7 +241,7 @@
     },
     {
       "id": "02_shell_radish",
-      "name": "Koopa Radish",
+      "name": "Shellback Radish",
       "homeWorld": 1,
       "rowAnimations": [
         "idle_loop_4f",
@@ -329,7 +329,7 @@
     },
     {
       "id": "06_cloud_dandelion",
-      "name": "Puffitu Cloud",
+      "name": "Puff Dandelion",
       "homeWorld": 16,
       "rowAnimations": [
         "idle_loop_4f",
@@ -351,7 +351,7 @@
     },
     {
       "id": "07_spiky_artichoke",
-      "name": "Artichoke Spiny",
+      "name": "Artichoke Prickler",
       "homeWorld": 2,
       "rowAnimations": [
         "idle_loop_4f",
@@ -373,7 +373,7 @@
     },
     {
       "id": "08_ghost_onion",
-      "name": "Boo-nion",
+      "name": "Peekaboo Onions",
       "homeWorld": 12,
       "rowAnimations": [
         "idle_loop_4f",
@@ -636,7 +636,7 @@
       }
     },
     {
-      "id": "20_stone_thwomp_gourd",
+      "id": "20_grimstone_gourd",
       "name": "Grimstone Gourd",
       "homeWorld": 19,
       "rowAnimations": [
@@ -645,7 +645,7 @@
         "signature_attack_4f",
         "reaction_defeat_4f"
       ],
-      "file": "assets/enemies/20_stone_thwomp_gourd.png",
+      "file": "assets/enemies/20_grimstone_gourd.png",
       "width": 1024,
       "height": 1024,
       "mode": "RGBA",

@@ -255,7 +255,7 @@ def build_html(title: str, subtitle: str, items: list, out_path: Path):
       <div class="toolbar-meta">{html.escape(subtitle)}</div>
       <div class="bg-pills">
         <button class="pill active" onclick="setBg('bg-checker', this)">Alpha Checker</button>
-        <button class="pill" onclick="setBg('bg-sky', this)">SMW Sky</button>
+        <button class="pill" onclick="setBg('bg-sky', this)">16-bit Sky</button>
         <button class="pill" onclick="setBg('bg-cavern', this)">Dark Cavern</button>
       </div>
     </div>

@@ -2,7 +2,8 @@
   "name": "SuperBeetBoy.Runtime",
   "rootNamespace": "SuperBeetBoy",
   "references": [
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "SuperBeetBoy.Sim"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

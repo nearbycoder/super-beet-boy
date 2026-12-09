@@ -45,7 +45,7 @@ namespace SuperBeetBoy
             "GameArt/Enemies/17_crystal_bat",
             "GameArt/Enemies/18_slime_squash",
             "GameArt/Enemies/19_bone_carrot",
-            "GameArt/Enemies/20_stone_thwomp_gourd",
+            "GameArt/Enemies/20_grimstone_gourd",
             "GameArt/Enemies/21_magi_eggplant",
             "GameArt/Enemies/22_charger_corn",
             "GameArt/Enemies/23_thunder_lemon",
@@ -307,6 +307,58 @@ namespace SuperBeetBoy
             tex.Apply();
             tex.filterMode = FilterMode.Bilinear;
             return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+
+        /// <summary>
+        /// Loads every sheet <paramref name="world"/> needs up front (so nothing hitches mid-level) and releases the
+        /// world and enemy sheets it does not use. Hero, item and procedural sprites always stay resident.
+        /// Returns the number of sheets released.
+        /// </summary>
+        public int FocusWorld(WorldSim world)
+        {
+            bool[] keepEnemy = new bool[_enemySheets.Length];
+            keepEnemy[1] = true; // kicked shells use the shell-radish frames
+            for (int i = 0; i < world.enemyCount; i++)
+            {
+                int d = world.enemies[i].def;
+                if (d >= 0 && d < keepEnemy.Length) keepEnemy[d] = true;
+            }
+            if (world.hasBoss && world.boss.sprite >= 0 && world.boss.sprite < keepEnemy.Length) keepEnemy[world.boss.sprite] = true;
+
+            int released = 0;
+            for (int i = 0; i < _enemySheets.Length; i++)
+            {
+                if (keepEnemy[i]) GetEnemySprites(i);
+                else if (_enemySheets[i] != null) { ReleaseSheet(_enemySheets[i]); _enemySheets[i] = null; released++; }
+            }
+            int wi = world.info.index;
+            for (int i = 0; i < _worldSheets.Length; i++)
+            {
+                if (i == wi) GetWorldSprites(i);
+                else if (_worldSheets[i] != null) { ReleaseSheet(_worldSheets[i]); _worldSheets[i] = null; released++; }
+            }
+            return released;
+        }
+
+        /// <summary>Number of sheet textures currently resident (for the perf HUD / benchmarks).</summary>
+        public int ResidentSheetCount
+        {
+            get
+            {
+                int n = 1; // items
+                foreach (Sprite[] s in _heroSheets) if (s != null) n++;
+                foreach (Sprite[] s in _enemySheets) if (s != null) n++;
+                foreach (Sprite[] s in _worldSheets) if (s != null) n++;
+                return n;
+            }
+        }
+
+        private static void ReleaseSheet(Sprite[] sheet)
+        {
+            if (sheet == null || sheet.Length == 0) return;
+            Texture2D tex = sheet[0] != null ? sheet[0].texture : null;
+            foreach (Sprite s in sheet) if (s != null) UnityEngine.Object.Destroy(s);
+            if (tex != null) Resources.UnloadAsset(tex);
         }
 
         public static int TotalExpectedAssets =>

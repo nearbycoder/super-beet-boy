@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -46,7 +47,7 @@ namespace SuperBeetBoy.Editor
     /// - Creates & registers Assets/Scenes/MainGame.unity
     /// - Configures PlayerSettings (Super Beet Boy, 16:9 HD window, 60fps, Classic+Both Input)
     /// - Builds standalone macOS SuperBeetBoy.app
-    /// - Captures live rendered gameplay screenshots across multiple worlds for visual QA!
+    /// - Captures rendered gameplay screenshots (the bot plays into each world first) for visual QA
     /// </summary>
     public static class ProjectSetupAndBuild
     {
@@ -125,13 +126,21 @@ namespace SuperBeetBoy.Editor
             // Reimport GameArt textures so the WebGL compressed override is guaranteed applied
             AssetDatabase.ImportAsset("Assets/Resources/GameArt", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
 
-            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
-            PlayerSettings.WebGL.decompressionFallback = true; // Required for GitHub Pages static hosting!
+            // Stage 4 (build size): SBB_WEBGL_OPT=0 reproduces the pre-optimisation settings for before/after numbers.
+            bool optimise = System.Environment.GetEnvironmentVariable("SBB_WEBGL_OPT") != "0";
+            NamedBuildTarget web = NamedBuildTarget.WebGL;
+            PlayerSettings.WebGL.compressionFormat = optimise ? WebGLCompressionFormat.Brotli : WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true; // Required for GitHub Pages static hosting (no Content-Encoding headers)
             PlayerSettings.WebGL.dataCaching = true;
             PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
             PlayerSettings.WebGL.nameFilesAsHashes = false;
+            PlayerSettings.SetManagedStrippingLevel(web, optimise ? ManagedStrippingLevel.Medium : ManagedStrippingLevel.Low);
+            PlayerSettings.SetIl2CppCodeGeneration(web, optimise ? Il2CppCodeGeneration.OptimizeSize : Il2CppCodeGeneration.OptimizeSpeed);
+            PlayerSettings.stripEngineCode = true;
+            PlayerSettings.stripUnusedMeshComponents = optimise;
 
-            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../docs/play"));
+            string outEnv = System.Environment.GetEnvironmentVariable("SBB_WEBGL_OUT");
+            string outDir = string.IsNullOrEmpty(outEnv) ? Path.GetFullPath(Path.Combine(Application.dataPath, "../../docs/play")) : Path.GetFullPath(outEnv);
             if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
             Directory.CreateDirectory(outDir);
 
@@ -159,13 +168,10 @@ namespace SuperBeetBoy.Editor
         {
             string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../assets/previews/unity_shots"));
             Directory.CreateDirectory(outDir);
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            // Build a clean live render scene in Editor to capture crisp 1280x720 screenshots of key worlds!
-            Scene tempScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             AssetRegistry assets = new AssetRegistry();
             assets.PreloadCore();
-            WorldBuilder builder = new WorldBuilder(assets);
-            SaveData previewSave = new SaveData();
 
             GameObject camGo = new GameObject("CaptureCam");
             Camera cam = camGo.AddComponent<Camera>();
@@ -175,43 +181,49 @@ namespace SuperBeetBoy.Editor
             cam.farClipPlane = 50f;
             cam.clearFlags = CameraClearFlags.SolidColor;
 
-            GameObject bgGo = new GameObject("CaptureBackdrop");
-            ParallaxBackdrop backdrop = bgGo.AddComponent<ParallaxBackdrop>();
+            ParallaxBackdrop backdrop = new GameObject("CaptureBackdrop").AddComponent<ParallaxBackdrop>();
             backdrop.Initialize(assets, cam);
+            VfxPool vfx = new GameObject("Vfx").AddComponent<VfxPool>();
+            vfx.Initialize(assets, 8);
 
-            // Showcase 6 iconic worlds spanning all 5 Story Acts + different Hero Power Forms!
-            var shots = new (int worldIdx, string filename, PowerType heroPower, float camX, float heroX, float heroY, int heroFrame)[]
-            {
-                (0,  "shot_01_sunlit_garden.png",     PowerType.Base,        15f, 11.5f, 3.02f, 5),
-                (3,  "shot_02_fungal_grotto.png",     PowerType.BriarWhip,   16f, 12.8f, 3.02f, 10),
-                (9,  "shot_03_chili_caldera.png",     PowerType.ChiliFlame,  17f, 13.5f, 4.02f, 10),
-                (11, "shot_04_pumpkin_manor.png",     PowerType.CometDash,   16f, 13.2f, 4.10f, 10),
-                (15, "shot_05_cloudtop_orchard.png",  PowerType.MapleCape,   17f, 13.2f, 5.20f, 9),
-                (19, "shot_06_starlight_citadel.png", PowerType.AcornDrill,  59f, 55.2f, 3.02f, 15)
-            };
-
+            // (world index, frames of bot play before the shot)
+            var shots = new (int world, int frames)[] { (0, 420), (2, 900), (3, 2200), (6, 700), (9, 900), (11, 1200), (13, 800), (15, 1500), (16, 900), (19, 2600) };
             RenderTexture rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
             Texture2D tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
 
-            foreach (var s in shots)
+            foreach (var shot in shots)
             {
-                WorldDefinition wd = WorldDatabase.Worlds[s.worldIdx];
-                cam.backgroundColor = wd.skyMid;
-                BuiltWorldResult built = builder.BuildWorld(wd, previewSave);
-                backdrop.ConfigureForWorld(wd);
+                GameProgress pr = ProgressBefore(shot.world);
+                GameSession session = new GameSession(GameManager.LoadLevelText, pr);
+                session.LoadWorld(shot.world, false, false);
+                if (session.world.level.width < 4) continue; // level not authored yet
+                SuperBeetBoy.Bot.BotPilot bot = new SuperBeetBoy.Bot.BotPilot(session, SuperBeetBoy.Bot.BotMode.Expert, 7) { completionist = false };
+                bot.AfterStep();
+                for (int f = 0; f < shot.frames && session.world.info.index == shot.world; f++)
+                {
+                    session.Step(bot.NextInput());
+                    bot.AfterStep();
+                }
 
-                // Place Super Beet Boy cleanly grounded (or mid-soar in Cloudtop!) inside the scene!
-                GameObject hero = new GameObject("HeroShowcase");
-                hero.transform.SetParent(built.root.transform, false);
-                hero.transform.position = new Vector3(s.heroX, s.heroY, 0f);
-                SpriteRenderer hsr = hero.AddComponent<SpriteRenderer>();
-                Sprite[] hSheet = assets.GetHeroSprites(s.heroPower);
-                hsr.sprite = hSheet[s.heroFrame];
-                hsr.sortingOrder = 30;
+                GameObject root = new GameObject("ShotRoot");
+                LevelView level = new GameObject("Level").AddComponent<LevelView>();
+                level.transform.SetParent(root.transform, false);
+                level.Initialize(assets);
+                EntityViews ents = new GameObject("Entities").AddComponent<EntityViews>();
+                ents.transform.SetParent(root.transform, false);
+                ents.Initialize(assets, vfx);
 
-                cam.transform.position = new Vector3(s.camX, 6.2f, -10f);
-                // Force backdrop positioning immediately
-                bgGo.SendMessage("LateUpdate", SendMessageOptions.DontRequireReceiver);
+                WorldSim w = session.world;
+                level.Build(w);
+                level.Sync(w, 1f);
+                ents.Sync(w, 0f, 1f / 60f, 1f);
+                backdrop.ConfigureForWorld(w.info);
+                cam.backgroundColor = WorldPalette.Get(w.info.index).skyMid;
+                float halfW = cam.orthographicSize * 16f / 9f;
+                float cx = Mathf.Clamp(w.p.x + 2f, halfW, Mathf.Max(halfW, w.width - halfW));
+                float cy = Mathf.Clamp(w.p.y + 1.4f, cam.orthographicSize, Mathf.Max(cam.orthographicSize, w.height - cam.orthographicSize));
+                cam.transform.position = new Vector3(cx, cy, -10f);
+                backdrop.SendMessage("LateUpdate", SendMessageOptions.DontRequireReceiver);
 
                 cam.targetTexture = rt;
                 cam.Render();
@@ -220,19 +232,31 @@ namespace SuperBeetBoy.Editor
                 tex.Apply();
                 cam.targetTexture = null;
                 RenderTexture.active = null;
-
-                byte[] png = tex.EncodeToPNG();
-                string fullPath = Path.Combine(outDir, s.filename);
-                File.WriteAllBytes(fullPath, png);
-                Debug.Log($"[SuperBeetBoy] Captured live Unity render: {fullPath}");
-
-                Object.DestroyImmediate(built.root);
+                string path = Path.Combine(outDir, $"shot_w{shot.world + 1:00}.png");
+                File.WriteAllBytes(path, tex.EncodeToPNG());
+                Debug.Log($"[SuperBeetBoy] Captured {path} (hero at {w.p.x:F1},{w.p.y:F1})");
+                Object.DestroyImmediate(root);
             }
 
             Object.DestroyImmediate(tex);
             rt.Release();
             Object.DestroyImmediate(rt);
-            EditorSceneManager.OpenScene(MainScenePath, OpenSceneMode.Single);
+            if (File.Exists(MainScenePath)) EditorSceneManager.OpenScene(MainScenePath, OpenSceneMode.Single);
+        }
+
+        /// <summary>Progress a player would plausibly have on first arriving at a world.</summary>
+        public static GameProgress ProgressBefore(int world)
+        {
+            GameProgress pr = new GameProgress();
+            for (int i = 0; i < world; i++)
+            {
+                WorldInfo w = WorldCatalog.Worlds[i];
+                if (w.relic != PowerType.Base) pr.UnlockPower(w.relic);
+                if (w.bossId > 0) pr.DefeatBoss(w.bossId);
+                if (w.grantsRootKey) pr.hasRootKey = true;
+                pr.Discover(i);
+            }
+            return pr;
         }
     }
 }

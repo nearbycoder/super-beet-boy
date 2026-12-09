@@ -1,25 +1,102 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Super Beet Boy — The Blight of the Starlight Citadel
+# Super Beet Boy: The Wither Court
 
-**Live Showcase Website:** [https://nearbycoder.github.io/super-beet-boy/](https://nearbycoder.github.io/super-beet-boy/)
+**Play in your browser:** [nearbycoder.github.io/super-beet-boy/play/](https://nearbycoder.github.io/super-beet-boy/play/) · **Showcase site:** [nearbycoder.github.io/super-beet-boy](https://nearbycoder.github.io/super-beet-boy/)
 
-A retro **Super Mario World × Metroidvania** HD 2D platformer built in **Unity 6 (`6000.3.29f1`)** using all **58 native-RGBA HD sprite sheets** (7 Hero 16-frame forms, 16 Items/Relics/Blocks, 30 Unique 16-frame Enemies, and 20 Unique Worlds), with full **Keyboard**, **Gamepad (Xbox / PlayStation / Switch Pro)**, and **Multi-Touch** virtual controls.
+Super Beet Boy is an original HD-pixel 2D platformer with a Metroidvania structure, built in **Unity 6 (`6000.3.29f1`)**. It has 20 hand-built worlds, 6 relic powers that open new kinds of doors, 5 bosses, 19 hidden Starlight Medallions, and a fast-travel world map. It supports keyboard, gamepad and multi-touch.
 
-## How to Play
-- **Play Immediately in Your Browser (WebGL):** Visit [https://nearbycoder.github.io/super-beet-boy/#play-now](https://nearbycoder.github.io/super-beet-boy/#play-now) (or full-tab at [https://nearbycoder.github.io/super-beet-boy/play/](https://nearbycoder.github.io/super-beet-boy/play/)).
-- **Play Locally (macOS Standalone Build):** Double-click or run `open Builds/SuperBeetBoy.app`.
-- **Open in Unity Editor:** Open `SuperBeetBoyUnity/` in Unity Hub (`6000.3.29f1`), open `Assets/Scenes/MainGame.unity`, and press **Play**.
+> Last night the Wither Court crept down from the Starlight Citadel and stole the Harvest Crown. Without its starlight the gardens are greying. Run east, little root, gather the scattered starlight, and take the Crown back.
+
+## Play
+- **Browser (WebGL):** <https://nearbycoder.github.io/super-beet-boy/play/>
+- **macOS:** `open Builds/SuperBeetBoy.app`
+- **Unity editor:** open `SuperBeetBoyUnity/` in Unity Hub (`6000.3.29f1`), open `Assets/Scenes/MainGame.unity` and press Play.
 
 ## Controls
-- **Move:** `A / D` or `Left / Right` Arrows (`Shift` to Sprint)
-- **Jump / Wall-Jump / Swim / Maple Cape Glide:** `Space`, `Z`, or `K` (hold `Down + Jump` on one-way platforms to drop through)
-- **Active Power Action:** `J`, `X`, or `Left Click` (`Down + Action` in midair with Comet Dash for Meteor Ground Slam)
-- **Switch Elemental Powers:** `1–6`, `0` (Base), or `Q / E`
-- **20-World Metroidvania Map & Fast Travel:** `M` or `Tab`
-- **Pause:** `Esc` or `P`
+| | Keyboard | Gamepad |
+|---|---|---|
+| Move / aim | `A` `D` / arrows (`S` + Jump drops through platforms) | Left stick / D-pad |
+| Jump (hold for higher; hold in the air to glide with the Cape) | `Space` / `Z` / `K` | A / Cross |
+| Use the equipped relic | `J` / `X` | X / Square, B / Circle |
+| Walk (you sprint by default) | hold `Shift` | hold Y / Triangle |
+| Switch relic | `Q` / `E`, or `1`–`6` (`0` = none) | LB / RB |
+| World map and fast travel | `M` / `Tab` | View / Select |
+| Pause | `Esc` / `P` | Menu / Start |
+| Autopilot (the bot plays for you) | `F8` | |
+| Performance overlay | `F3` | |
 
-## Highlights
-- **5-Act Storyline** (*The Blight of the Starlight Citadel*) with Elder Sprout intro, Act transitions, Relic awakenings, 20 world signposts, 3-phase Starlight Citadel Boss Battle (*Iron Rutabaga Sentinel* → *Magi-Aubergine* → *Cosmic Starfruit*), and Victory Ending.
-- **6 Active Metroidvania Powers:** *Briar Whip* (vine lash & grapple swing), *Comet Juice Dash* (air-dash & meteor ground slam), *Chili Flame* (SMW bouncing fireballs), *Dewdrop Aqua* (360° hydro-jet swim & bubble shield), *Iron-Acorn Drill* (rock drill & shell guard), and *Golden Maple Cape* (SMW glide, dive-swoop & spin deflect).
-- **All 30 Unique Enemies & All 20 Interconnected Worlds** verified via automated Unity EditMode & PlayMode tests (`13/13` passing, zero compiler warnings, `0 KB` steady-state GC delta).
+Touch controls show up automatically on phones and tablets.
+
+## The game
+- **20 worlds in 5 acts**, from the Sunlit Garden Plains to the Starlight Citadel. Each world is built around one gimmick: crumbling burrows, mushroom springs, sinking sand, deep dives, ice, lava, haunted halls, clockwork lifts, crystal dash gaps, an updraft tower, jelly trampolines, and a temple that tests every relic.
+- **6 relics, each a new verb and a new key:**
+
+  | Relic | Where | What it does |
+  |---|---|---|
+  | **Briar Whip** | W3 | Lashes enemies, zips to hooks, clears thorns and vine gates |
+  | **Acorn Drill** | W5 | Bores through cracked rock and Iron-Root gates; dives straight down |
+  | **Dewdrop Aqua** | W7 | Swim to the deep, fire bubbles, open flooded gates |
+  | **Chili Flame** | W10 | Fireballs that melt ice gates |
+  | **Comet Dash** | W13 | Invulnerable air dash through crystal |
+  | **Maple Cape** | W15 | Glide, and ride updrafts high |
+
+  The **Ancient Root Key** from W19 opens the Citadel and the medallion vaults.
+- **5 bosses:** Thicket Titan, Tidecrusher Snapper, Phantom Shallot, Stormwing Albatross, and the three-phase **Wither Court** (Rutabaga Sentinel → Magi-Aubergine → Cosmic Starfruit).
+- **Backtracking that pays off:** 19 Starlight Medallions sit behind doors you can only open with later relics, and every 4 you collect grows a new heart. The world map shows what you've found and fast-travels to any discovered world.
+- **Art:** 58 HD sprite sheets with 16-frame heroes and enemies, autotiled terrain, parallax skies, per-world palettes and weather, a lantern vignette in dark worlds, hit-stop, screen shake and particles.
+
+## How it's built
+- **Deterministic simulation** (`Assets/Scripts/Sim`, no Unity references). It runs fixed 60 Hz physics with coyote time, jump buffering, one-way platforms, movers, crumbles, water, updrafts and boss AI. Struct arrays and copy-on-write tiles make it cheap to clone, which is what the bot needs.
+- **Presentation layer** (`Assets/Scripts/World`, `Core`, `UI`). It renders the sim with chunked tile meshes that rebuild only dirty chunks, and pooled sprite renderers driven by sim events.
+- **Levels** are plain text (`Assets/Resources/Levels/wNN.txt`), generated by Python scripts in `scripts/levels/` using `scripts/levelkit.py`. `python3 scripts/render_level.py w07` renders a preview.
+
+## The playtest bot
+A built-in bot plays the whole game. It uses a nav field (Dijkstra over reachable cells) to guide a weighted A* search over cloned simulations, with 5-frame action macros. It plays in two modes:
+- **Expert:** frame-perfect. It proves every relic, gate, medallion and boss can be reached and beaten.
+- **Casual:** shorter lookahead, sloppy timing and slower reactions. It approximates a real player, so damage, falls and deaths show where the game gets unfair.
+
+```bash
+scripts/simcli.sh play --mode both --report perf/funreport   # full game, both bots -> perf/funreport.md
+scripts/simcli.sh world 7 --mode casual --seed 3             # one world
+scripts/simcli.sh check                                       # validate all 20 levels
+```
+
+**Latest full playthrough:**
+- Expert clears the game in 1016 s of game time with every relic, every boss and all 19 medallions.
+- Casual clears it in 851 s with **0 deaths**.
+- 96% of play time is "engaged": enemies, hazards, platforming or pickups in play.
+- The average world fun score is 97/100.
+
+Full table: [`perf/funreport.md`](perf/funreport.md).
+
+In the game, the same bot runs the title-screen attract mode, and `F8` hands the controller to it.
+
+## Performance
+The optimization work came in five measured stages. Details and raw data are in [`perf/OPTIMIZATION.md`](perf/OPTIMIZATION.md).
+
+| Stage | Result |
+|---|---|
+| 1. Time-sliced bot planning | Worst frame with the bot driving: 598 ms → **14 ms** in Unity; 138 ms → 20 ms headless |
+| 2. Allocation pooling | GC per frame with the bot driving: 221 KB → 103 KB; Mono heap 45 → 30 MB; presentation ~0.03 ms per frame |
+| 3. Texture residency | Resident sprite sheets: up to 58 → 12–17 (only the current world's) |
+| 4. Startup and size | Boot 173 ms → 28 ms; WebGL download 19.5 MB → **13.5 MB** (wasm −49%) |
+| 5. Gameplay quality | Physics exploits fixed, W1/W3/W4/W16 retuned; bots clear 100% with 0 Casual deaths |
+
+## Tests
+```bash
+U=/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/MacOS/Unity
+$U -batchmode -projectPath SuperBeetBoyUnity -runTests -testPlatform EditMode -testResults editmode.xml
+$U -batchmode -projectPath SuperBeetBoyUnity -runTests -testPlatform PlayMode -testResults playmode.xml
+scripts/unitycheck.sh      # fast compile check of the runtime scripts without opening Unity
+scripts/simbench.sh label  # sim and bot benchmark -> perf/simbench_label.json
+```
+Results: EditMode 5/5 and PlayMode 4/4 pass. The PlayMode `PerfBenchmark` writes `perf/bench_*.json`.
+
+## Builds
+`Super Beet Boy → Build macOS` / `Build WebGL` in the editor menu, or headless:
+```bash
+$U -batchmode -quit -projectPath SuperBeetBoyUnity -executeMethod SuperBeetBoy.Editor.ProjectSetupAndBuild.BuildWebGL   # -> docs/play
+$U -batchmode -quit -projectPath SuperBeetBoyUnity -executeMethod SuperBeetBoy.Editor.ProjectSetupAndBuild.BuildMacOS   # -> Builds/
+python3 scripts/build_site.py   # refresh the showcase site (docs/) from the catalog, levels, screenshots and fun report
+```

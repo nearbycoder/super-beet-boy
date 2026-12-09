@@ -209,7 +209,7 @@ def main():
     <button class="cat" onclick="filterCat('enemies', this)">Enemies (30)</button>
     <button class="cat" onclick="filterCat('worlds', this)">Worlds (20)</button>
     <button class="bg active" onclick="setBg('bg-checker', this)">Alpha Checker</button>
-    <button class="bg" onclick="setBg('bg-sky', this)">SMW Sky</button>
+    <button class="bg" onclick="setBg('bg-sky', this)">16-bit Sky</button>
     <button class="bg" onclick="setBg('bg-cavern', this)">Dark Cavern</button>
   </div>
 </header>

@@ -46,7 +46,7 @@
     },
     {
       "title": "Power 6: Golden Maple Cape (4×4 · 16f)",
-      "desc": "SMW Cape Glide, Dive & Spin — clears Sky Chasm Gates",
+      "desc": "16-bit Cape Glide, Dive & Spin — clears Sky Chasm Gates",
       "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/hero/power_06_maple_cape_sheet.png",
       "kind": "sprite_4x4",
       "rowLabels": ["Idle", "Sprint", "Flight", "Spin"]

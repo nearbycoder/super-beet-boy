@@ -1,0 +1,610 @@
+{
+  "hero": {
+    "super_beet_boy_base_16f": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.645,
+      "colliderHeightRatio": 0.816,
+      "pivotY": 0.0312
+    },
+    "power_01_vine_whip": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.811,
+      "colliderHeightRatio": 0.855,
+      "pivotY": 0.0312
+    },
+    "power_02_crimson_dash": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.691,
+      "colliderHeightRatio": 0.857,
+      "pivotY": 0.0312
+    },
+    "power_03_chili_flame": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.729,
+      "colliderHeightRatio": 0.875,
+      "pivotY": 0.0312
+    },
+    "power_04_dewdrop_bubble": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.74,
+      "colliderHeightRatio": 0.863,
+      "pivotY": 0.0312
+    },
+    "power_05_acorn_drill": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.715,
+      "colliderHeightRatio": 0.869,
+      "pivotY": 0.0312
+    },
+    "power_06_maple_cape": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.799,
+      "colliderHeightRatio": 0.826,
+      "pivotY": 0.0312
+    }
+  },
+  "items": {
+    "items_powers_gates": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.697,
+      "colliderHeightRatio": 0.748,
+      "pivotY": 0.5
+    }
+  },
+  "enemies": {
+    "01_grumpy_turnip": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.674,
+      "colliderHeightRatio": 0.859,
+      "pivotY": 0.0312
+    },
+    "02_shell_radish": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.619,
+      "colliderHeightRatio": 0.875,
+      "pivotY": 0.0312
+    },
+    "03_snap_pea_hopper": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.404,
+      "colliderHeightRatio": 0.807,
+      "pivotY": 0.0312
+    },
+    "04_chomper_flytrap": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.652,
+      "colliderHeightRatio": 0.773,
+      "pivotY": 0.0312
+    },
+    "05_acorn_bomber": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.719,
+      "colliderHeightRatio": 0.83,
+      "pivotY": 0.0312
+    },
+    "06_cloud_dandelion": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.723,
+      "colliderHeightRatio": 0.805,
+      "pivotY": 0.5
+    },
+    "07_spiky_artichoke": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.787,
+      "colliderHeightRatio": 0.678,
+      "pivotY": 0.0312
+    },
+    "08_ghost_onion": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.732,
+      "colliderHeightRatio": 0.816,
+      "pivotY": 0.5
+    },
+    "09_lava_pepper": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.615,
+      "colliderHeightRatio": 0.791,
+      "pivotY": 0.0312
+    },
+    "10_frost_broccoli": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.732,
+      "colliderHeightRatio": 0.85,
+      "pivotY": 0.0312
+    },
+    "11_mushroom_bouncer": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.672,
+      "colliderHeightRatio": 0.842,
+      "pivotY": 0.0312
+    },
+    "12_honey_hornet": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.812,
+      "colliderHeightRatio": 0.713,
+      "pivotY": 0.5
+    },
+    "13_cactus_bandit": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.609,
+      "colliderHeightRatio": 0.863,
+      "pivotY": 0.0312
+    },
+    "14_coral_crab": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.764,
+      "colliderHeightRatio": 0.594,
+      "pivotY": 0.0312
+    },
+    "15_puffer_melon": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.805,
+      "colliderHeightRatio": 0.521,
+      "pivotY": 0.5
+    },
+    "16_clockwork_beetle": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.797,
+      "colliderHeightRatio": 0.768,
+      "pivotY": 0.0312
+    },
+    "17_crystal_bat": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.742,
+      "colliderHeightRatio": 0.707,
+      "pivotY": 0.5
+    },
+    "18_slime_squash": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.758,
+      "colliderHeightRatio": 0.703,
+      "pivotY": 0.0312
+    },
+    "19_bone_carrot": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.703,
+      "colliderHeightRatio": 0.91,
+      "pivotY": 0.0312
+    },
+    "20_grimstone_gourd": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.701,
+      "colliderHeightRatio": 0.738,
+      "pivotY": 0.5
+    },
+    "21_magi_eggplant": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.789,
+      "colliderHeightRatio": 0.797,
+      "pivotY": 0.5
+    },
+    "22_charger_corn": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.764,
+      "colliderHeightRatio": 0.791,
+      "pivotY": 0.0312
+    },
+    "23_thunder_lemon": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.713,
+      "colliderHeightRatio": 0.732,
+      "pivotY": 0.5
+    },
+    "24_shadow_truffle": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.689,
+      "colliderHeightRatio": 0.695,
+      "pivotY": 0.0312
+    },
+    "25_molten_mole": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.699,
+      "colliderHeightRatio": 0.779,
+      "pivotY": 0.0312
+    },
+    "26_sky_pelican": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.848,
+      "colliderHeightRatio": 0.654,
+      "pivotY": 0.5
+    },
+    "27_candy_gummy_slime": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.676,
+      "colliderHeightRatio": 0.688,
+      "pivotY": 0.0312
+    },
+    "28_clock_ghost_lantern": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.57,
+      "colliderHeightRatio": 0.826,
+      "pivotY": 0.5
+    },
+    "29_iron_rutabaga_knight": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": false,
+      "colliderWidthRatio": 0.838,
+      "colliderHeightRatio": 0.875,
+      "pivotY": 0.0312
+    },
+    "30_star_sprout_mimic": {
+      "width": 1024,
+      "height": 1024,
+      "cols": 4,
+      "rows": 4,
+      "isFlying": true,
+      "colliderWidthRatio": 0.799,
+      "colliderHeightRatio": 0.701,
+      "pivotY": 0.5
+    }
+  },
+  "worlds": {
+    "world_01_sunlit_garden": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        4
+      ]
+    },
+    "world_02_root_burrow_caverns": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_03_bramble_thicket": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_04_fungal_grotto": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_05_amber_honeycomb_hive": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_06_sunkissed_dunes": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_07_coral_tidepools": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_08_sunken_greenhouse": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_09_frostmint_peaks": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_10_chili_caldera": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_11_ooze_marsh": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_12_pumpkin_manor": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_13_clockwork_conservatory": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_14_amethyst_mines": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_15_autumn_canopy": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_16_cloudtop_orchard": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_17_storm_spire": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_18_sugar_bakery_valley": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_19_ancient_root_ruins": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    },
+    "world_20_starlight_citadel": {
+      "width": 1536,
+      "height": 768,
+      "cols": 6,
+      "rows": 3,
+      "sourceRowCounts": [
+        6,
+        6,
+        6
+      ]
+    }
+  }
+}

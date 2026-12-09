@@ -22,7 +22,7 @@ FLYING_ENEMIES = {
     "12_honey_hornet",
     "15_puffer_melon",
     "17_crystal_bat",
-    "20_stone_thwomp_gourd",
+    "20_grimstone_gourd",
     "21_magi_eggplant",
     "23_thunder_lemon",
     "26_sky_pelican",
@@ -273,10 +273,8 @@ def main():
             p, OUT_ROOT / "Worlds" / f"{key}.png", world_idx=idx
         )
 
-    (OUT_ROOT / "sprite_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
-    (OUT_ROOT / "manifest.json").write_text(
-        Path("assets/manifest.json").read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    # Metrics are a build-time report only: keep them out of Resources so they don't ship in the player.
+    Path("assets/sprite_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(
         f"Prepared Unity GameArt: {len(metrics['hero'])} hero, "
         f"{len(metrics['items'])} items, {len(metrics['enemies'])} enemies, "

@@ -1,7 +1,7 @@
 {
   "project": "Super Beet Boy",
   "artStyle": {
-    "summary": "Retro-inspired Super Mario World meets Metroidvania with crisp High-Definition 2D rendered assets",
+    "summary": "Retro 16-bit platformer meets Metroidvania with crisp High-Definition 2D rendered assets",
     "details": "Vibrant SNES-inspired saturated palette, bold clean dark-plum/espresso ink outlines, hand-painted cel-shading with warm top-left key light and glossy rim highlights, chunky readable platformer silhouettes, native RGBA alpha transparency, uniform sliceable sprite sheet grids."
   },
   "hero": [
@@ -77,13 +77,13 @@
   ],
   "enemies": [
     { "id": "01_grumpy_turnip", "name": "Turnip Stomper", "world": 1, "file": "assets/enemies/01_grumpy_turnip.png" },
-    { "id": "02_shell_radish", "name": "Koopa Radish", "world": 1, "file": "assets/enemies/02_shell_radish.png" },
+    { "id": "02_shell_radish", "name": "Shellback Radish", "world": 1, "file": "assets/enemies/02_shell_radish.png" },
     { "id": "03_snap_pea_hopper", "name": "Snap-Pea Hopper", "world": 1, "file": "assets/enemies/03_snap_pea_hopper.png" },
     { "id": "04_chomper_flytrap", "name": "Chomper Flytrap", "world": 3, "file": "assets/enemies/04_chomper_flytrap.png" },
     { "id": "05_acorn_bomber", "name": "Acorn Bomber", "world": 3, "file": "assets/enemies/05_acorn_bomber.png" },
-    { "id": "06_cloud_dandelion", "name": "Puffitu Cloud", "world": 16, "file": "assets/enemies/06_cloud_dandelion.png" },
-    { "id": "07_spiky_artichoke", "name": "Artichoke Spiny", "world": 2, "file": "assets/enemies/07_spiky_artichoke.png" },
-    { "id": "08_ghost_onion", "name": "Boo-nion", "world": 12, "file": "assets/enemies/08_ghost_onion.png" },
+    { "id": "06_cloud_dandelion", "name": "Puff Dandelion", "world": 16, "file": "assets/enemies/06_cloud_dandelion.png" },
+    { "id": "07_spiky_artichoke", "name": "Artichoke Prickler", "world": 2, "file": "assets/enemies/07_spiky_artichoke.png" },
+    { "id": "08_ghost_onion", "name": "Peekaboo Onions", "world": 12, "file": "assets/enemies/08_ghost_onion.png" },
     { "id": "09_lava_pepper", "name": "Magma Jalapeno", "world": 10, "file": "assets/enemies/09_lava_pepper.png" },
     { "id": "10_frost_broccoli", "name": "Glacier Broccoling", "world": 9, "file": "assets/enemies/10_frost_broccoli.png" },
     { "id": "11_mushroom_bouncer", "name": "Toadstool Thumper", "world": 4, "file": "assets/enemies/11_mushroom_bouncer.png" },
@@ -95,7 +95,7 @@
     { "id": "17_crystal_bat", "name": "Amethyst Fruit-Bat", "world": 14, "file": "assets/enemies/17_crystal_bat.png" },
     { "id": "18_slime_squash", "name": "Ooze Pumpkin", "world": 11, "file": "assets/enemies/18_slime_squash.png" },
     { "id": "19_bone_carrot", "name": "Dry-Root Skeleton", "world": 19, "file": "assets/enemies/19_bone_carrot.png" },
-    { "id": "20_stone_thwomp_gourd", "name": "Grimstone Gourd", "world": 19, "file": "assets/enemies/20_stone_thwomp_gourd.png" },
+    { "id": "20_grimstone_gourd", "name": "Grimstone Gourd", "world": 19, "file": "assets/enemies/20_grimstone_gourd.png" },
     { "id": "21_magi_eggplant", "name": "Magi-Aubergine", "world": 20, "file": "assets/enemies/21_magi_eggplant.png" },
     { "id": "22_charger_corn", "name": "Chargin' Cob", "world": 15, "file": "assets/enemies/22_charger_corn.png" },
     { "id": "23_thunder_lemon", "name": "Volt Citron", "world": 17, "file": "assets/enemies/23_thunder_lemon.png" },

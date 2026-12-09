@@ -218,7 +218,7 @@ namespace SuperBeetBoy
             bool padJumpDown = Input.GetKeyDown(KeyCode.JoystickButton0);
             bool padJumpHeld = Input.GetKey(KeyCode.JoystickButton0);
             bool padActionDown = Input.GetKeyDown(KeyCode.JoystickButton2) || Input.GetKeyDown(KeyCode.JoystickButton1);
-            bool padSprintHeld = Input.GetKey(KeyCode.JoystickButton3) || Input.GetKey(KeyCode.JoystickButton5);
+            bool padSprintHeld = Input.GetKey(KeyCode.JoystickButton3); // Y = walk (RB is next power)
             bool padPrevPower = Input.GetKeyDown(KeyCode.JoystickButton4);
             bool padNextPower = Input.GetKeyDown(KeyCode.JoystickButton5);
             bool padMapDown = Input.GetKeyDown(KeyCode.JoystickButton6) || Input.GetKeyDown(KeyCode.JoystickButton8);

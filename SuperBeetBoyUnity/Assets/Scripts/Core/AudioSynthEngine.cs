@@ -60,7 +60,6 @@ namespace SuperBeetBoy
             _sfxSource.volume = _sfxVolume;
 
             BuildAllSfx();
-            BuildAllMusic();
         }
 
         public void SetMuted(bool muted)
@@ -82,7 +81,8 @@ namespace SuperBeetBoy
         {
             if (_musicSource == null || mood == _currentMood) return;
             _currentMood = mood;
-            if (_musicClips.TryGetValue(mood, out AudioClip clip) && clip != null)
+            AudioClip clip = GetMusicClip(mood);
+            if (clip != null)
             {
                 _musicSource.clip = clip;
                 _musicSource.loop = mood != BiomeMusicMood.VictoryFanfare;
@@ -126,45 +126,45 @@ namespace SuperBeetBoy
             _sfxClips[SfxType.DialogueBlip] = MakeSweep("sfx_blip", 0.045f, 540f, 620f, 0.18f, false);
         }
 
-        private void BuildAllMusic()
+        private struct MusicRecipe
         {
-            // Catchy 8-bar retro SNES-style loops with lead + warm bass harmony
-            _musicClips[BiomeMusicMood.GardenCheer] = BuildMelodyLoop("bgm_garden", 136f,
-                new[] { 60, 64, 67, 72, 71, 67, 64, 67, 65, 69, 72, 74, 72, 69, 67, 64 },
-                new[] { 48, 48, 55, 55, 53, 53, 55, 55 });
+            public string name; public float bpm; public int[] lead, bass;
+            public MusicRecipe(string n, float b, int[] l, int[] ba) { name = n; bpm = b; lead = l; bass = ba; }
+        }
 
-            _musicClips[BiomeMusicMood.CavernGroove] = BuildMelodyLoop("bgm_cavern", 112f,
-                new[] { 57, 60, 64, 62, 60, 57, 55, 57, 60, 64, 67, 64, 62, 60, 57, 52 },
-                new[] { 45, 45, 48, 48, 43, 43, 45, 45 });
+        // Catchy 8-bar retro loops with lead + warm bass harmony. Synthesised on first use (Stage 4: boot cost),
+        // so the title screen only pays for the loops it actually plays.
+        private static readonly Dictionary<BiomeMusicMood, MusicRecipe> MusicRecipes = new Dictionary<BiomeMusicMood, MusicRecipe>
+        {
+            { BiomeMusicMood.GardenCheer, new MusicRecipe("bgm_garden", 136f, new[] { 60, 64, 67, 72, 71, 67, 64, 67, 65, 69, 72, 74, 72, 69, 67, 64 }, new[] { 48, 48, 55, 55, 53, 53, 55, 55 }) },
+            { BiomeMusicMood.CavernGroove, new MusicRecipe("bgm_cavern", 112f, new[] { 57, 60, 64, 62, 60, 57, 55, 57, 60, 64, 67, 64, 62, 60, 57, 52 }, new[] { 45, 45, 48, 48, 43, 43, 45, 45 }) },
+            { BiomeMusicMood.AquaticWaltz, new MusicRecipe("bgm_aquatic", 98f, new[] { 64, 67, 71, 74, 71, 67, 69, 72, 76, 74, 71, 67, 64, 67, 69, 64 }, new[] { 52, 55, 57, 55, 48, 52, 55, 52 }) },
+            { BiomeMusicMood.HauntedManor, new MusicRecipe("bgm_haunted", 104f, new[] { 62, 65, 68, 65, 62, 61, 64, 67, 69, 68, 65, 62, 61, 64, 62, 57 }, new[] { 50, 49, 50, 45, 46, 45, 49, 50 }) },
+            { BiomeMusicMood.VolcanoDrive, new MusicRecipe("bgm_volcano", 148f, new[] { 52, 55, 58, 57, 55, 52, 58, 60, 62, 60, 58, 55, 57, 55, 52, 50 }, new[] { 40, 40, 43, 43, 45, 43, 42, 40 }) },
+            { BiomeMusicMood.SkySoar, new MusicRecipe("bgm_sky", 128f, new[] { 67, 71, 74, 79, 76, 74, 71, 74, 72, 76, 79, 81, 79, 76, 74, 71 }, new[] { 55, 55, 52, 52, 48, 48, 50, 55 }) },
+            { BiomeMusicMood.CitadelBoss, new MusicRecipe("bgm_boss", 162f, new[] { 57, 60, 63, 64, 63, 60, 65, 64, 62, 60, 59, 62, 64, 67, 69, 64 }, new[] { 45, 45, 44, 44, 43, 43, 41, 40 }) },
+            { BiomeMusicMood.VictoryFanfare, new MusicRecipe("bgm_victory", 132f, new[] { 60, 64, 67, 72, 76, 79, 76, 72, 74, 77, 81, 84, 79, 76, 72, 72 }, new[] { 48, 52, 55, 55, 53, 57, 55, 48 }) },
+        };
 
-            _musicClips[BiomeMusicMood.AquaticWaltz] = BuildMelodyLoop("bgm_aquatic", 98f,
-                new[] { 64, 67, 71, 74, 71, 67, 69, 72, 76, 74, 71, 67, 64, 67, 69, 64 },
-                new[] { 52, 55, 57, 55, 48, 52, 55, 52 });
+        private AudioClip GetMusicClip(BiomeMusicMood mood)
+        {
+            if (_musicClips.TryGetValue(mood, out AudioClip clip) && clip != null) return clip;
+            if (!MusicRecipes.TryGetValue(mood, out MusicRecipe r)) return null;
+            clip = BuildMelodyLoop(r.name, r.bpm, r.lead, r.bass);
+            _musicClips[mood] = clip;
+            return clip;
+        }
 
-            _musicClips[BiomeMusicMood.HauntedManor] = BuildMelodyLoop("bgm_haunted", 104f,
-                new[] { 62, 65, 68, 65, 62, 61, 64, 67, 69, 68, 65, 62, 61, 64, 62, 57 },
-                new[] { 50, 49, 50, 45, 46, 45, 49, 50 });
-
-            _musicClips[BiomeMusicMood.VolcanoDrive] = BuildMelodyLoop("bgm_volcano", 148f,
-                new[] { 52, 55, 58, 57, 55, 52, 58, 60, 62, 60, 58, 55, 57, 55, 52, 50 },
-                new[] { 40, 40, 43, 43, 45, 43, 42, 40 });
-
-            _musicClips[BiomeMusicMood.SkySoar] = BuildMelodyLoop("bgm_sky", 128f,
-                new[] { 67, 71, 74, 79, 76, 74, 71, 74, 72, 76, 79, 81, 79, 76, 74, 71 },
-                new[] { 55, 55, 52, 52, 48, 48, 50, 55 });
-
-            _musicClips[BiomeMusicMood.CitadelBoss] = BuildMelodyLoop("bgm_boss", 162f,
-                new[] { 57, 60, 63, 64, 63, 60, 65, 64, 62, 60, 59, 62, 64, 67, 69, 64 },
-                new[] { 45, 45, 44, 44, 43, 43, 41, 40 });
-
-            _musicClips[BiomeMusicMood.VictoryFanfare] = BuildMelodyLoop("bgm_victory", 132f,
-                new[] { 60, 64, 67, 72, 76, 79, 76, 72, 74, 77, 81, 84, 79, 76, 72, 72 },
-                new[] { 48, 52, 55, 55, 53, 57, 55, 48 });
+        /// <summary>Synthesises every music loop now (quality checks / tests).</summary>
+        public void BuildAllMusic()
+        {
+            foreach (BiomeMusicMood m in MusicRecipes.Keys) GetMusicClip(m);
         }
 
         public bool VerifyAudioQuality(out string report)
         {
             float maxPeak = 0f;
+            BuildAllMusic();
             int totalClips = _sfxClips.Count + _musicClips.Count;
             foreach (KeyValuePair<SfxType, AudioClip> kv in _sfxClips)
             {

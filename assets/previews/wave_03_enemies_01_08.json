@@ -10,7 +10,7 @@
       "rowLabels": ["Idle", "Waddle", "Charge", "Defeat"]
     },
     {
-      "title": "#02 Koopa Radish (16f)",
+      "title": "#02 Shellback Radish (16f)",
       "desc": "World 1 · Watermelon-gourd shelled radish — Idle, Strut, Shell Spin, Peek/KO",
       "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/02_shell_radish.png",
       "kind": "sprite_4x4",
@@ -38,21 +38,21 @@
       "rowLabels": ["Idle", "March", "Bomb", "KO"]
     },
     {
-      "title": "#06 Puffitu Cloud (16f)",
+      "title": "#06 Puff Dandelion (16f)",
       "desc": "World 16 · Dandelion imp on smiling cloud — Float Idle, Swoop, Burr Drop, Gust/KO",
       "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/06_cloud_dandelion.png",
       "kind": "sprite_4x4",
       "rowLabels": ["Idle", "Swoop", "Drop", "KO"]
     },
     {
-      "title": "#07 Artichoke Spiny (16f)",
+      "title": "#07 Artichoke Prickler (16f)",
       "desc": "World 2 · Armored spiky artichoke — Idle, Crawl, Thornball Roll, Flipped/KO",
       "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/07_spiky_artichoke.png",
       "kind": "sprite_4x4",
       "rowLabels": ["Idle", "Crawl", "Roll", "KO"]
     },
     {
-      "title": "#08 Boo-nion (16f)",
+      "title": "#08 Peekaboo Onions (16f)",
       "desc": "World 12 · Shy translucent ghost-onion — Hover Idle, Stalk, Shy/Scare, Phase/Poof",
       "path": "/Users/nearby/.t3/projects/super-beet-boy/assets/enemies/08_ghost_onion.png",
       "kind": "sprite_4x4",

@@ -36,10 +36,10 @@ def main():
         {"id": "super_beet_boy_base_16f", "name": "Super Beet Boy", "tag": "Base Hero", "power": "Core Platforming, Coyote Jump, Wall-Jump & Stomp Combos", "gate": "Starting Form", "color": "#D91E5B", "rows": ["Idle", "Run", "Jump", "Action"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/super_beet_boy_base_16f.png"},
         {"id": "power_01_vine_whip", "name": "Briar Whip Beet", "tag": "Power 1 · World 3", "power": "Thorny Rose-Vine Lash & Overhead Vine-Hook Grapple Swing", "gate": "Unlocks Bramble Gates", "color": "#28A745", "rows": ["Idle", "Run", "Whip", "Grapple"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_01_vine_whip.png"},
         {"id": "power_02_crimson_dash", "name": "Comet Juice Dash", "tag": "Power 2 · World 13", "power": "Invincible Crimson Air-Dash & Downward Meteor Ground Slam", "gate": "Shatters Crystal Gates", "color": "#E62266", "rows": ["Idle", "Sprint", "Dash", "Slam"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_02_crimson_dash.png"},
-        {"id": "power_03_chili_flame", "name": "Chili Flame Beet", "tag": "Power 3 · World 10", "power": "Bouncing SMW Super Fireballs & Warm Lantern Heat Aura", "gate": "Melts Frozen Ice Gates", "color": "#F25C19", "rows": ["Idle", "Run", "Fireball", "Aura"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_03_chili_flame.png"},
+        {"id": "power_03_chili_flame", "name": "Chili Flame Beet", "tag": "Power 3 · World 10", "power": "Bouncing 16-bit Super Fireballs & Warm Lantern Heat Aura", "gate": "Melts Frozen Ice Gates", "color": "#F25C19", "rows": ["Idle", "Run", "Fireball", "Aura"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_03_chili_flame.png"},
         {"id": "power_04_dewdrop_bubble", "name": "Dewdrop Aqua Beet", "tag": "Power 4 · World 7", "power": "360° Underwater Hydro-Jet Swim & Recharging Bubble Shield", "gate": "Opens Flooded Abyss Gates", "color": "#1CA8D6", "rows": ["Idle", "Swim", "Hydro", "Bubble"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_04_dewdrop_bubble.png"},
         {"id": "power_05_acorn_drill", "name": "Iron-Acorn Drill", "tag": "Power 5 · World 5", "power": "Corkscrew Rock-Drill Charge & Crouched Acorn Shell Armor", "gate": "Drills Iron-Root Gates", "color": "#B86E24", "rows": ["Idle", "March", "Drill", "Burrow"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_05_acorn_drill.png"},
-        {"id": "power_06_maple_cape", "name": "Golden Maple Cape", "tag": "Power 6 · World 15", "power": "Classic SMW Cape Glide, Dive-Swoop Pull-Up & Spin Deflect", "gate": "Clears Sky Chasm Gates", "color": "#E59819", "rows": ["Idle", "Sprint", "Flight", "Spin"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_06_maple_cape.png"},
+        {"id": "power_06_maple_cape", "name": "Golden Maple Cape", "tag": "Power 6 · World 15", "power": "Classic 16-bit Cape Glide, Dive-Swoop Pull-Up & Spin Deflect", "gate": "Clears Sky Chasm Gates", "color": "#E59819", "rows": ["Idle", "Sprint", "Flight", "Spin"], "src": "SuperBeetBoyUnity/Assets/Resources/GameArt/Hero/power_06_maple_cape.png"},
     ]
     for h in hero_meta:
         dst = ASSETS_OUT / "hero" / f"{h['id']}.webp"
@@ -64,13 +64,13 @@ def main():
     # 3. Export ALL 30 Unique Enemies
     enemy_details = [
         (1, "01_grumpy_turnip", "Turnip Stomper", 1, "Ground Bruiser", "Waddles & charges head-first when provoked"),
-        (2, "02_shell_radish", "Koopa Radish", 1, "Kickable Shell", "Retracts into a striped watermelon-gourd shell you can kick"),
+        (2, "02_shell_radish", "Shellback Radish", 1, "Kickable Shell", "Retracts into a striped watermelon-gourd shell you can kick"),
         (3, "03_snap_pea_hopper", "Snap-Pea Hopper", 1, "Spring Hopper", "Three peas in a spring-tailed pod leaping & spitting peas"),
         (4, "04_chomper_flytrap", "Chomper Flytrap", 3, "Ambush Plant", "Snaps spotted jaws and spits purple thorn-seeds"),
         (5, "05_acorn_bomber", "Acorn Bomber", 3, "Ranged Bomber", "Marches under an oak-cap helmet lobbing fuse-lit bombs"),
-        (6, "06_cloud_dandelion", "Puffitu Cloud", 16, "Sky Dropper", "Goggled dandelion imp riding a smiling cloud dropping burrs"),
-        (7, "07_spiky_artichoke", "Artichoke Spiny", 2, "Spiky Roller", "Spike-armored top that curls into a rolling thornball"),
-        (8, "08_ghost_onion", "Boo-nion", 12, "Shy Ghost", "Freezes & covers its blushing face when you look at it!"),
+        (6, "06_cloud_dandelion", "Puff Dandelion", 16, "Sky Dropper", "Goggled dandelion imp riding a smiling cloud dropping burrs"),
+        (7, "07_spiky_artichoke", "Artichoke Prickler", 2, "Spiky Roller", "Spike-armored top that curls into a rolling thornball"),
+        (8, "08_ghost_onion", "Peekaboo Onions", 12, "Shy Ghost", "Freezes & covers its blushing face when you look at it!"),
         (9, "09_lava_pepper", "Magma Jalapeño", 10, "Volcanic Hopper", "Leaping lava pepper breathing molten salsa sparks"),
         (10, "10_frost_broccoli", "Glacier Broccoling", 9, "Frost Golem", "Snow-capped ice golem breathing frost & slamming glaciers"),
         (11, "11_mushroom_bouncer", "Toadstool Thumper", 4, "Boxer Brute", "Heavyweight spotted mushroom throwing golden haymakers"),
@@ -82,8 +82,8 @@ def main():
         (17, "17_crystal_bat", "Amethyst Fruit-Bat", 14, "Cave Swooper", "Crystalline purple cave bat unleashing sonic rings"),
         (18, "18_slime_squash", "Ooze Pumpkin", 11, "Slime Splitter", "Translucent swamp jelly squash that splits when defeated"),
         (19, "19_bone_carrot", "Dry-Root Skeleton", 19, "Crumble Undead", "Crumbles to bones when stomped, then magically reassembles"),
-        (20, "20_stone_thwomp_gourd", "Grimstone Gourd", 19, "Thwomp Monolith", "Rumbles angrily before slamming violently onto the floor"),
-        (21, "21_magi_eggplant", "Magi-Aubergine", 20, "Arcane Boss", "Teleporting eggplant sorcerer casting geometric SMW spells"),
+        (20, "20_grimstone_gourd", "Grimstone Gourd", 19, "Crusher Monolith", "Rumbles angrily before slamming violently onto the floor"),
+        (21, "21_magi_eggplant", "Magi-Aubergine", 20, "Arcane Boss", "Teleporting eggplant sorcerer casting geometric 16-bit spells"),
         (22, "22_charger_corn", "Chargin' Cob", 15, "Linebacker", "Football-helmeted corn brute popping into popcorn on KO"),
         (23, "23_thunder_lemon", "Volt Citron", 17, "Storm Sprite", "Hyperactive electric lemon zapping neon lightning bolts"),
         (24, "24_shadow_truffle", "Umbra Truffle", 12, "Shadow Ninja", "Vanishes in smoke leaving a wooden mushroom-log decoy"),
@@ -118,7 +118,7 @@ def main():
         (9, "world_09_frostmint_peaks", "Frostmint Glacier Peaks", 3, "#2A589E", "#99D2FA", "Medallion #9", "Frozen Ice Gate", "Sparkling icy glacier slopes, frosty snowmen & crystal-fisted Glacier Broccolings."),
         (10, "world_10_chili_caldera", "Chili Caldera Volcano", 3, "#360A09", "#DF5B19", "Chili Flame Relic", "Open", "Scorched obsidian basalt, molten magma bridges & blazing Chili Flame Relic atop the caldera."),
         (11, "world_11_ooze_marsh", "Bogberry Ooze Marsh", 3, "#1D142B", "#526940", "Medallion #11", "Frozen Ice Gate", "Twilight swamp boardwalks, bouncy frog lily-pads, witch cauldrons & splitting Ooze Pumpkins."),
-        (12, "world_12_pumpkin_manor", "Haunted Pumpkin Manor", 3, "#150D26", "#4F2B6B", "Medallion #12", "Open", "Classic SMW Ghost House floorboards, sneaking-eye portraits, Boo-nions & Umbra Truffles."),
+        (12, "world_12_pumpkin_manor", "Haunted Pumpkin Manor", 3, "#150D26", "#4F2B6B", "Medallion #12", "Open", "Classic 16-bit Ghost House floorboards, sneaking-eye portraits, Peekaboo Onions & Umbra Truffles."),
         (13, "world_13_clockwork_conservatory", "Clockwork Conservatory", 4, "#302217", "#B8894B", "Comet Juice Dash", "Open", "Steampunk brass gears, ticking pendulum ledges & steam pipes hiding the Comet Juice Dash."),
         (14, "world_14_amethyst_mines", "Amethyst Crystal Mines", 4, "#1C0E33", "#7F3FA8", "Medallion #14", "Cracked Crystal Gate", "Faceted violet geode caverns, gem-filled minecarts, prism trampolines & Amethyst Fruit-Bats."),
         (15, "world_15_autumn_canopy", "Golden Maple Canopy", 4, "#6B351D", "#F7B354", "Golden Maple Cape", "Crystal Gate", "Crisp golden-crimson treetop rope bridges & updrafts crowning the legendary Golden Maple Cape!"),
@@ -142,10 +142,10 @@ def main():
 
     # 5. Export 6 Real Unity 6 Live Metal Screenshots
     shot_details = [
-        ("shot_01_sunlit_garden", "World 1 · Sunlit Garden Plains", "Act I — Base Super Beet Boy facing Turnip Stomper & Koopa Radish"),
+        ("shot_01_sunlit_garden", "World 1 · Sunlit Garden Plains", "Act I — Base Super Beet Boy facing Turnip Stomper & Shellback Radish"),
         ("shot_02_fungal_grotto", "World 4 · Bioluminescent Fungal Grotto", "Act I — Briar Whip Beet battling Toadstool Thumper beneath glowing spores"),
         ("shot_03_chili_caldera", "World 10 · Chili Caldera Volcano", "Act III — Chili Flame Beet blasting fireballs over molten basalt"),
-        ("shot_04_pumpkin_manor", "World 12 · Haunted Pumpkin Manor", "Act III — Comet Juice Dash streaking past Boo-nion & Umbra Truffle"),
+        ("shot_04_pumpkin_manor", "World 12 · Haunted Pumpkin Manor", "Act III — Comet Juice Dash streaking past Peekaboo Onions & Umbra Truffle"),
         ("shot_05_cloudtop_orchard", "World 16 · Cloudtop Sky Orchard", "Act IV — Golden Maple Cape Beet soaring over rainbow bridges"),
         ("shot_06_starlight_citadel", "World 20 · Starlight Citadel Finale", "Act V — Iron-Acorn Drill Beet challenging the Iron Rutabaga Sentinel Boss"),
     ]
@@ -170,7 +170,7 @@ def main():
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Super Beet Boy — The Blight of the Starlight Citadel | Retro HD 2D Metroidvania</title>
-<meta name="description" content="Super Beet Boy: A vibrant retro Super Mario World meets Metroidvania HD 2D platformer built in Unity 6 featuring 7 Hero Forms, 30 Animated Enemies, 20 Worlds, Gamepad & Multi-Touch support." />
+<meta name="description" content="Super Beet Boy: A vibrant retro 16-bit platformer meets Metroidvania HD 2D platformer built in Unity 6 featuring 7 Hero Forms, 30 Animated Enemies, 20 Worlds, Gamepad & Multi-Touch support." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1065,7 +1065,7 @@ def main():
     <div class="section-head">
       <span class="section-badge">30 Unique Enemies · 480 Animation Frames</span>
       <h2>The Complete 30-Enemy Animated Bestiary</h2>
-      <p>Every enemy has 16 hand-crafted animation frames—including a dedicated 4-frame living environmental idle loop—and custom Super Mario World–inspired AI behaviors.</p>
+      <p>Every enemy has 16 hand-crafted animation frames—including a dedicated 4-frame living environmental idle loop—and custom classic 16-bit platformer inspired AI behaviors.</p>
     </div>
     <div class="filter-bar">
       <button class="pill-btn active" onclick="setEnemyRow(0, this)">Row 1: Living Idle</button>

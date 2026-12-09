@@ -19,3 +19,6 @@ SuperBeetBoyUnity/.vs/
 SuperBeetBoyUnity/.idea/
 .DS_Store
 *.log
+perf/logs/
+tools/*/bin/
+trace.csv

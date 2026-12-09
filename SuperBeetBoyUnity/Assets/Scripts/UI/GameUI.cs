@@ -70,6 +70,21 @@ namespace SuperBeetBoy
         // Victory text
         private Text _victoryStatsText;
 
+        // Sign bubble + world banner
+        private GameObject _signBox;
+        private Text _signText;
+        private float _signTimer;
+        private GameObject _bannerBox;
+        private Text _bannerTitle, _bannerName, _bannerAct;
+        private CanvasGroup _bannerGroup;
+        private float _bannerTimer;
+
+        // HUD change tracking (avoid per-frame string allocations)
+        private int _hudHearts = -1, _hudMax = -1, _hudCoins = -1, _hudMeds = -1, _hudMask = -1, _hudEquip = -1, _hudWorld = -1;
+        private bool _hudKey;
+        private int _bossHpShown = -1, _bossMaxShown = -1;
+        private string _bossTitleShown;
+
         public void Initialize(AssetRegistry assets, InputRouter inputRouter = null)
         {
             _assets = assets;
@@ -124,9 +139,9 @@ namespace SuperBeetBoy
             {
                 _controlsHintText.text = mode switch
                 {
-                    InputDeviceMode.Gamepad => "[Stick] Move · [A] Jump/Glide · [X/B] Power · [LB/RB] Switch · [Back] Map · [Start] Pause",
+                    InputDeviceMode.Gamepad => "[Stick] Move · [A] Jump/Glide · [X/B] Power · [Y] Walk · [LB/RB] Switch · [Back] Map · [Start] Pause",
                     InputDeviceMode.Touch => "Multi-Touch Active · Slide Left Stick · Hold JUMP · Tap POWER · Use ◀/▶ to Switch Relics",
-                    _ => "[A/D] Move · [Space] Jump · [J/X] Power · [1-6/Q/E] Switch · [M] Map · [Esc] Pause"
+                    _ => "[A/D] Move · [Space] Jump · [J/X] Power · [Shift] Walk · [Q/E] Switch · [M] Map · [Esc] Pause"
                 };
             }
             if (_dialoguePromptText != null)
@@ -140,14 +155,14 @@ namespace SuperBeetBoy
             }
         }
 
-        public void MoveMapCursor(int dx, int dy, SaveData save)
+        public void MoveMapCursor(int dx, int dy, GameProgress save, int current)
         {
             int col = _mapCursorIndex % 5;
             int row = _mapCursorIndex / 5;
             col = (col + dx + 5) % 5;
             row = (row - dy + 4) % 4;
             _mapCursorIndex = row * 5 + col;
-            RefreshWorldMap(save);
+            RefreshWorldMap(save, current);
         }
 
         public void ActivateSelectedMapNode()
@@ -182,10 +197,11 @@ namespace SuperBeetBoy
             _pausePanel.SetActive(show);
         }
 
-        public void ShowWorldMap(SaveData save)
+        public void ShowWorldMap(GameProgress save, int current)
         {
             _worldMapPanel.SetActive(true);
-            RefreshWorldMap(save);
+            _mapCursorIndex = current;
+            RefreshWorldMap(save, current);
         }
 
         public void HideWorldMap()
@@ -193,57 +209,74 @@ namespace SuperBeetBoy
             _worldMapPanel.SetActive(false);
         }
 
-        public void ShowVictory(SaveData save)
+        public void ShowVictory(GameProgress save)
         {
             SetAllPanels(false);
             _victoryPanel.SetActive(true);
             int mins = Mathf.FloorToInt(save.playTimeSeconds / 60f);
             int secs = Mathf.FloorToInt(save.playTimeSeconds % 60f);
             _victoryStatsText.text =
-                $"THE GREAT HARVEST CROWN IS RESTORED!\n\n" +
-                $"Final Score:  {save.score:N0}\n" +
-                $"Starlight Medallions:  {save.collectedMedallions.Count} / 20\n" +
-                $"Elemental Relics:  {save.UnlockedPowerCount()} / 6\n" +
-                $"Worlds Discovered:  {save.discoveredWorlds.Count} / 20\n" +
-                $"Golden Beet Coins:  {save.coins}   ·   Gems:  {save.gems}\n" +
+                "THE HARVEST CROWN SHINES AGAIN!\n\n" +
+                $"Starlight Medallions:  {save.MedallionCount} / 19\n" +
+                $"Relics:  {save.PowerCount} / 6\n" +
+                $"Max Hearts:  {save.maxHearts}\n" +
+                $"Tumbles:  {save.deaths}\n" +
                 $"Adventure Time:  {mins:00}:{secs:00}";
         }
 
-        public void RefreshHud(SaveData save, WorldDefinition world, PowerType activePower)
+        public void RefreshHud(GameProgress progress, WorldInfo world, PlayerState p)
         {
-            if (save == null || world == null) return;
-            _worldBannerText.text = $"World {world.worldNumber}: {world.name}";
-            _actSubText.text = StoryDatabase.GetActTitle(world.act);
-            _statsText.text = $"Coins: {save.coins}   ·   Gems: {save.gems}   ·   Medallions: {save.collectedMedallions.Count}/20   ·   Score: {save.score:N0}   ·   Lives: {save.lives}";
-
-            for (int i = 0; i < _heartIcons.Count; i++)
+            if (progress == null || world == null) return;
+            if (_hudWorld != world.index)
             {
-                bool withinMax = i < save.maxHealth;
-                _heartIcons[i].gameObject.SetActive(withinMax);
-                if (withinMax)
+                _hudWorld = world.index;
+                _worldBannerText.text = $"World {world.index + 1}: {world.name}";
+                _actSubText.text = StoryDatabase.GetActTitle(world.act);
+            }
+            int meds = progress.MedallionCount;
+            if (p.coins != _hudCoins || meds != _hudMeds || progress.hasRootKey != _hudKey)
+            {
+                _hudCoins = p.coins;
+                _hudMeds = meds;
+                _hudKey = progress.hasRootKey;
+                _statsText.text = $"Coins {p.coins}/100   ·   Medallions {meds}/19{(progress.hasRootKey ? "   ·   Root Key" : "")}";
+            }
+            if (p.hearts != _hudHearts || p.maxHearts != _hudMax)
+            {
+                _hudHearts = p.hearts;
+                _hudMax = p.maxHearts;
+                for (int i = 0; i < _heartIcons.Count; i++)
                 {
-                    _heartIcons[i].color = i < save.health ? Color.white : new Color(0.25f, 0.2f, 0.25f, 0.45f);
+                    bool withinMax = i < p.maxHearts;
+                    _heartIcons[i].gameObject.SetActive(withinMax);
+                    if (withinMax) _heartIcons[i].color = i < p.hearts ? Color.white : new Color(0.25f, 0.2f, 0.25f, 0.45f);
                 }
             }
-
-            for (int i = 0; i < 6; i++)
+            if (p.unlockedMask != _hudMask || (int)p.equipped != _hudEquip)
             {
-                PowerType p = (PowerType)(i + 1);
-                bool unlocked = save.HasPower(p);
-                bool equipped = activePower == p;
-                _powerSlotBg[i].color = equipped
-                    ? new Color(1f, 0.78f, 0.16f, 0.95f)
-                    : (unlocked ? new Color(0.18f, 0.22f, 0.34f, 0.88f) : new Color(0.1f, 0.1f, 0.14f, 0.55f));
-                _powerSlotIcon[i].color = unlocked ? Color.white : new Color(0.35f, 0.35f, 0.4f, 0.32f);
+                _hudMask = p.unlockedMask;
+                _hudEquip = (int)p.equipped;
+                for (int i = 0; i < 6; i++)
+                {
+                    PowerType pw = (PowerType)(i + 1);
+                    bool unlocked = p.HasPower(pw);
+                    bool equipped = p.equipped == pw;
+                    _powerSlotBg[i].color = equipped
+                        ? new Color(1f, 0.78f, 0.16f, 0.95f)
+                        : (unlocked ? new Color(0.18f, 0.22f, 0.34f, 0.88f) : new Color(0.1f, 0.1f, 0.14f, 0.55f));
+                    _powerSlotIcon[i].color = unlocked ? Color.white : new Color(0.35f, 0.35f, 0.4f, 0.32f);
+                }
+                _touchOverlay?.UpdateActivePowerIcon(p.equipped);
             }
-            _touchOverlay?.UpdateActivePowerIcon(activePower);
         }
 
         public void UpdateBossBar(bool show, string title, int hp, int maxHp)
         {
             if (_bossBarPanel == null) return;
-            _bossBarPanel.SetActive(show);
-            if (!show) return;
+            if (_bossBarPanel.activeSelf != show) _bossBarPanel.SetActive(show);
+            if (!show) { _bossHpShown = -1; return; }
+            if (hp == _bossHpShown && maxHp == _bossMaxShown && title == _bossTitleShown) return;
+            _bossHpShown = hp; _bossMaxShown = maxHp; _bossTitleShown = title;
             _bossTitleText.text = title;
             float ratio = maxHp > 0 ? Mathf.Clamp01(hp / (float)maxHp) : 0f;
             _bossFill.rectTransform.anchorMax = new Vector2(ratio, 1f);
@@ -330,6 +363,17 @@ namespace SuperBeetBoy
 
         private void Update()
         {
+            if (_signTimer > 0f)
+            {
+                _signTimer -= Time.unscaledDeltaTime;
+                if (_signTimer <= 0f) _signBox.SetActive(false);
+            }
+            if (_bannerTimer > 0f)
+            {
+                _bannerTimer -= Time.unscaledDeltaTime;
+                _bannerGroup.alpha = Mathf.Clamp01(_bannerTimer / 0.6f);
+                if (_bannerTimer <= 0f) _bannerBox.SetActive(false);
+            }
             if (_toastTimer > 0f)
             {
                 _toastTimer -= Time.unscaledDeltaTime;
@@ -371,14 +415,14 @@ namespace SuperBeetBoy
             GameObject topBar = MakePanel(_hudPanel.transform, "TopBar", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -108f), Vector2.zero, new Color(0.06f, 0.05f, 0.13f, 0.72f));
 
             // Hearts row (top-left)
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < GameSession.MaxHeartCap; i++)
             {
                 GameObject hGo = new GameObject($"Heart_{i}");
                 hGo.transform.SetParent(topBar.transform, false);
                 RectTransform rt = hGo.AddComponent<RectTransform>();
                 rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
-                rt.anchoredPosition = new Vector2(38f + i * 44f, 14f);
-                rt.sizeDelta = new Vector2(40f, 40f);
+                rt.anchoredPosition = new Vector2(38f + i * 40f, 14f);
+                rt.sizeDelta = new Vector2(38f, 38f);
                 Image img = hGo.AddComponent<Image>();
                 img.sprite = _assets.GetItemSprite(ItemIconIndex.HeartBerry);
                 img.preserveAspect = true;
@@ -416,7 +460,7 @@ namespace SuperBeetBoy
                 irt.anchorMax = new Vector2(0.9f, 0.9f);
                 irt.offsetMin = irt.offsetMax = Vector2.zero;
                 Image iImg = ico.AddComponent<Image>();
-                iImg.sprite = _assets.GetItemSprite((ItemIconIndex)i);
+                iImg.sprite = _assets.GetItemSprite(WorldCatalog.RelicIcon((PowerType)(i + 1)));
                 iImg.preserveAspect = true;
                 _powerSlotIcon[i] = iImg;
 
@@ -425,13 +469,47 @@ namespace SuperBeetBoy
             }
 
             // Dynamic controls hint (switches automatically between Keyboard, Gamepad, and Touch!)
-            _controlsHintText = MakeText(_hudPanel.transform, "Hint", "[A/D] Move · [Space] Jump · [J/X] Power · [1-6/Q/E] Switch · [M] Map · [Esc] Pause",
+            _controlsHintText = MakeText(_hudPanel.transform, "Hint", "[A/D] Move · [Space] Jump · [J/X] Power · [Shift] Walk · [Q/E] Switch · [M] Map · [Esc] Pause",
                 16, TextAnchor.LowerRight, new Vector2(0.42f, 0.015f), new Vector2(0.985f, 0.06f), new Color(1f, 1f, 1f, 0.85f), true);
 
             // Toast Notification Banner
             _toastBox = MakePanel(_hudPanel.transform, "Toast", new Vector2(0.22f, 0.78f), new Vector2(0.78f, 0.86f), Vector2.zero, Vector2.zero, new Color(0.09f, 0.07f, 0.2f, 0.90f));
             _toastText = MakeText(_toastBox.transform, "ToastText", "", 22, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, new Color(1f, 0.93f, 0.5f), true);
             _toastBox.SetActive(false);
+
+            // Signpost speech bubble (non-blocking)
+            _signBox = MakePanel(_hudPanel.transform, "Sign", new Vector2(0.2f, 0.12f), new Vector2(0.8f, 0.26f), Vector2.zero, Vector2.zero, new Color(0.30f, 0.19f, 0.10f, 0.94f));
+            GameObject inner = MakePanel(_signBox.transform, "SignInner", Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f), new Color(0.98f, 0.92f, 0.76f, 0.97f));
+            _signText = MakeText(inner.transform, "SignText", "", 24, TextAnchor.MiddleCenter, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f), new Color(0.25f, 0.14f, 0.06f), false);
+            _signBox.SetActive(false);
+
+            // World title card
+            _bannerBox = MakePanel(_hudPanel.transform, "Banner", new Vector2(0.25f, 0.56f), new Vector2(0.75f, 0.76f), Vector2.zero, Vector2.zero, new Color(0.06f, 0.05f, 0.13f, 0.78f));
+            _bannerGroup = _bannerBox.AddComponent<CanvasGroup>();
+            _bannerGroup.blocksRaycasts = false;
+            _bannerTitle = MakeText(_bannerBox.transform, "BTitle", "", 24, TextAnchor.MiddleCenter, new Vector2(0f, 0.68f), new Vector2(1f, 0.96f), new Color(1f, 0.85f, 0.35f), true);
+            _bannerName = MakeText(_bannerBox.transform, "BName", "", 46, TextAnchor.MiddleCenter, new Vector2(0f, 0.30f), new Vector2(1f, 0.72f), Color.white, true);
+            _bannerAct = MakeText(_bannerBox.transform, "BAct", "", 20, TextAnchor.MiddleCenter, new Vector2(0f, 0.04f), new Vector2(1f, 0.30f), new Color(0.8f, 0.85f, 1f), false);
+            _bannerBox.SetActive(false);
+        }
+
+        public void ShowSign(string text)
+        {
+            if (_signBox == null) return;
+            _signText.text = text;
+            _signBox.SetActive(true);
+            _signTimer = Mathf.Clamp(text.Length * 0.06f, 3.5f, 8f);
+        }
+
+        public void ShowWorldBanner(string title, string name, string act)
+        {
+            if (_bannerBox == null) return;
+            _bannerTitle.text = title;
+            _bannerName.text = name;
+            _bannerAct.text = act;
+            _bannerBox.SetActive(true);
+            _bannerTimer = 2.8f;
+            _bannerGroup.alpha = 1f;
         }
 
         private void BuildBossBar(Transform root)
@@ -502,24 +580,22 @@ namespace SuperBeetBoy
             _worldMapPanel.SetActive(false);
         }
 
-        private void RefreshWorldMap(SaveData save)
+        private void RefreshWorldMap(GameProgress save, int current)
         {
-            _mapSummaryText.text = $"Discovered: {save.discoveredWorlds.Count}/20 Worlds   ·   Relics: {save.UnlockedPowerCount()}/6   ·   Starlight Medallions: {save.collectedMedallions.Count}/20   ·   Root Key: {(save.hasRootKey ? "YES" : "No")}";
+            _mapSummaryText.text = $"Relics {save.PowerCount}/6   ·   Starlight Medallions {save.MedallionCount}/19   ·   Root Key: {(save.hasRootKey ? "Yes" : "No")}   ·   Select a discovered world to fast-travel to its first shrine";
             for (int i = 0; i < 20; i++)
             {
-                WorldDefinition w = WorldDatabase.Worlds[i];
-                bool discovered = save.discoveredWorlds.Contains(i);
-                bool current = save.currentWorldIndex == i;
-                bool hasMed = save.HasMedallion(i);
-
-                string relicTag = w.relicReward != PowerType.Base ? $"\nRelic: {w.relicReward}" : (w.grantsRootKey ? "\nAncient Root Key" : (w.hasBossArena ? "\nFINAL BOSS" : ""));
-                string star = hasMed ? " ★" : "";
-                _mapNodeLabel[i].text = discovered
-                    ? $"W{w.worldNumber}: {w.name}{star}{relicTag}"
-                    : $"W{w.worldNumber}: ??? (Undiscovered)\nGate: {w.entryGate}";
+                WorldInfo w = WorldCatalog.Worlds[i];
+                bool discovered = save.IsDiscovered(i);
+                bool isCurrent = current == i;
+                string star = i < 19 ? (save.HasMedallion(i) ? "  ★" : "  ☆") : "";
+                string tag = w.relic != PowerType.Base ? "\n" + WorldCatalog.PowerName(w.relic)
+                    : w.grantsRootKey ? "\nRoot Key"
+                    : w.bossId > 0 ? "\nBoss: " + WorldCatalog.Bosses[w.bossId].name : "";
+                _mapNodeLabel[i].text = discovered ? $"W{i + 1}: {w.name}{star}{tag}" : $"W{i + 1}: ???";
 
                 bool selected = _mapCursorIndex == i;
-                _mapNodeBg[i].color = current
+                _mapNodeBg[i].color = isCurrent
                     ? new Color(0.88f, 0.18f, 0.45f, 1f)
                     : (selected ? new Color(0.92f, 0.72f, 0.18f, 0.96f) : (discovered ? new Color(0.20f, 0.32f, 0.50f, 0.96f) : new Color(0.12f, 0.12f, 0.18f, 0.75f)));
                 _mapNodes[i].interactable = discovered;
@@ -533,7 +609,7 @@ namespace SuperBeetBoy
                 new Vector2(0.1f, 0.80f), new Vector2(0.9f, 0.94f), new Color(1f, 0.86f, 0.32f), true);
             MakeButton(_pausePanel.transform, "ResumeBtn", "Resume Adventure", new Vector2(0.16f, 0.68f), new Vector2(0.84f, 0.78f),
                 new Color(0.22f, 0.68f, 0.35f), () => GameManager.Instance.TogglePause());
-            MakeButton(_pausePanel.transform, "MapBtn", "20-World Map [M / Back]", new Vector2(0.16f, 0.55f), new Vector2(0.84f, 0.65f),
+            MakeButton(_pausePanel.transform, "MapBtn", "World Map & Fast Travel [M]", new Vector2(0.16f, 0.55f), new Vector2(0.84f, 0.65f),
                 new Color(0.22f, 0.46f, 0.78f), () => { GameManager.Instance.TogglePause(); GameManager.Instance.ToggleWorldMap(); });
             MakeButton(_pausePanel.transform, "TouchToggleBtn", "Toggle On-Screen Touch Controls", new Vector2(0.16f, 0.42f), new Vector2(0.84f, 0.52f),
                 new Color(0.18f, 0.56f, 0.64f), () => GameManager.Instance.ToggleTouchOverlay());
@@ -547,11 +623,11 @@ namespace SuperBeetBoy
         private void BuildVictoryPanel(Transform root)
         {
             _victoryPanel = MakePanel(root, "VictoryPanel", new Vector2(0.14f, 0.10f), new Vector2(0.86f, 0.90f), Vector2.zero, Vector2.zero, new Color(0.07f, 0.05f, 0.18f, 0.96f));
-            MakeText(_victoryPanel.transform, "VicTitle", "VICTORY! SUPER BEET BOY SAVED THE HARVEST KINGDOM!", 36, TextAnchor.MiddleCenter,
+            MakeText(_victoryPanel.transform, "VicTitle", "VICTORY! THE WITHER COURT IS DEFEATED!", 36, TextAnchor.MiddleCenter,
                 new Vector2(0.05f, 0.80f), new Vector2(0.95f, 0.94f), new Color(1f, 0.86f, 0.28f), true);
             _victoryStatsText = MakeText(_victoryPanel.transform, "VicStats", "", 24, TextAnchor.MiddleCenter,
                 new Vector2(0.08f, 0.26f), new Vector2(0.92f, 0.78f), Color.white, false);
-            MakeButton(_victoryPanel.transform, "KeepExploringBtn", "Keep Exploring (100% Medallion Hunt!)", new Vector2(0.10f, 0.08f), new Vector2(0.52f, 0.20f),
+            MakeButton(_victoryPanel.transform, "KeepExploringBtn", "Keep Exploring (find every Medallion)", new Vector2(0.10f, 0.08f), new Vector2(0.52f, 0.20f),
                 new Color(0.22f, 0.68f, 0.36f), () => GameManager.Instance.ContinueAfterVictory());
             MakeButton(_victoryPanel.transform, "NewGameBtn", "Return to Title", new Vector2(0.56f, 0.08f), new Vector2(0.90f, 0.20f),
                 new Color(0.82f, 0.18f, 0.42f), () => GameManager.Instance.ReturnToTitle());
@@ -576,7 +652,7 @@ namespace SuperBeetBoy
 
             MakeText(_titlePanel.transform, "GameTitle", "SUPER BEET BOY", 76, TextAnchor.MiddleCenter,
                 new Vector2(0.1f, 0.78f), new Vector2(0.9f, 0.94f), new Color(1f, 0.34f, 0.56f), true);
-            MakeText(_titlePanel.transform, "GameSub", "The Blight of the Starlight Citadel · 20 Worlds · 30 Enemies · 6 Elemental Powers", 24, TextAnchor.MiddleCenter,
+            MakeText(_titlePanel.transform, "GameSub", "The Wither Court  ·  20 Worlds  ·  30 Foes  ·  6 Relics  ·  5 Bosses", 24, TextAnchor.MiddleCenter,
                 new Vector2(0.1f, 0.72f), new Vector2(0.9f, 0.80f), new Color(1f, 0.9f, 0.42f), true);
 
             MakeButton(_titlePanel.transform, "StartBtn", "START NEW ADVENTURE", new Vector2(0.34f, 0.32f), new Vector2(0.66f, 0.42f),

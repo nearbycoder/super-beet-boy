@@ -2,7 +2,8 @@
   "name": "SuperBeetBoy.Editor",
   "rootNamespace": "SuperBeetBoy.Editor",
   "references": [
-    "SuperBeetBoy.Runtime"
+    "SuperBeetBoy.Runtime",
+    "SuperBeetBoy.Sim"
   ],
   "includePlatforms": [
     "Editor"
