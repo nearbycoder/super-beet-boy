@@ -17,12 +17,31 @@ namespace SuperBeetBoy
         private PlayerAnimator _heroAnim;
         private int _lastInvuln;
         private float _afterimageTimer;
+        private float _dustTimer;
+        private Vector2 _heroDrawPos;
+
+        // render interpolation: positions captured before each sim step, blended toward the current step
+        private WorldSim _prevWorld;
+        private float _alpha = 1f;
+        private Vector2 _prevHero;
+        private Vector2[] _prevEnemy = new Vector2[0];
+        private int _prevEnemyCount;
+        private Vector2 _prevBoss;
+        private Vector2[] _prevProj = new Vector2[0];
+        private bool[] _prevProjAlive = new bool[0];
+        private Vector2[] _prevPickup = new Vector2[0];
+        private int _prevPickupCount;
 
         // enemies
         private readonly List<SpriteRenderer> _enemySr = new List<SpriteRenderer>(64);
         private readonly List<float> _enemyAnimT = new List<float>(64);
+        private readonly List<SpriteRenderer> _enemyFlash = new List<SpriteRenderer>(64);
+        private readonly List<Vector3> _enemyDeath = new List<Vector3>(64); // x, y, launch dir (0 = not launched yet)
+        private readonly List<float> _enemyTrailT = new List<float>(64);
         // boss
-        private SpriteRenderer _bossSr, _bossGlow;
+        private SpriteRenderer _bossSr, _bossGlow, _bossFlash;
+        private int _bossLastInvuln;
+        private float _bossFlashT;
         // pickups / projectiles
         private readonly List<SpriteRenderer> _pickupSr = new List<SpriteRenderer>(256);
         private readonly List<SpriteRenderer> _projSr = new List<SpriteRenderer>(WorldSim.MaxProjectiles);
@@ -46,6 +65,7 @@ namespace SuperBeetBoy
             _heroSr = _heroVisual.gameObject.AddComponent<SpriteRenderer>();
             _heroAnim = _heroVisual.gameObject.AddComponent<PlayerAnimator>();
             _heroAnim.Initialize(assets, _heroSr, _heroVisual);
+            _heroAnim.SetFlashRenderer(NewFlash(_heroSr));
 
             _heroShadow = NewSr("HeroShadow", _heroRoot, assets.SoftCircleSprite, 19);
             _heroShadow.color = new Color(0f, 0f, 0f, 0.28f);
@@ -57,8 +77,28 @@ namespace SuperBeetBoy
 
             _bossGlow = NewSr("BossGlow", transform, assets.SoftCircleSprite, 14);
             _bossSr = NewSr("Boss", transform, null, 16);
+            _bossFlash = NewFlash(_bossSr);
             _bossSr.gameObject.SetActive(false);
             _bossGlow.gameObject.SetActive(false);
+        }
+
+        /// <summary>Child silhouette renderer that flashes a sprite solid white on impact.</summary>
+        private SpriteRenderer NewFlash(SpriteRenderer owner)
+        {
+            SpriteRenderer f = NewSr("Flash", owner.transform, null, owner.sortingOrder + 1);
+            f.sharedMaterial = _assets.FlashMaterial;
+            f.gameObject.SetActive(false);
+            return f;
+        }
+
+        private static void ApplyFlash(SpriteRenderer owner, SpriteRenderer flash, float amount)
+        {
+            if (amount <= 0.01f) { if (flash.gameObject.activeSelf) flash.gameObject.SetActive(false); return; }
+            if (!flash.gameObject.activeSelf) flash.gameObject.SetActive(true);
+            flash.sprite = owner.sprite;
+            flash.flipX = owner.flipX;
+            flash.sortingOrder = owner.sortingOrder + 1;
+            flash.color = new Color(1f, 1f, 1f, Mathf.Clamp01(amount));
         }
 
         private SpriteRenderer NewSr(string name, Transform parent, Sprite s, int order)
@@ -79,10 +119,38 @@ namespace SuperBeetBoy
             _bossSr.gameObject.SetActive(false);
             _bossGlow.gameObject.SetActive(false);
             _lastInvuln = 0;
+            _prevWorld = null;
+            for (int i = 0; i < _enemyDeath.Count; i++) _enemyDeath[i] = Vector3.zero;
         }
 
+        /// <summary>Snapshot positions before a sim step so rendering can blend between steps.</summary>
+        public void CapturePrev(WorldSim w)
+        {
+            _prevWorld = w;
+            _prevHero = new Vector2(w.p.x, w.p.y);
+            if (_prevEnemy.Length < w.enemyCount) _prevEnemy = new Vector2[Mathf.Max(16, w.enemyCount)];
+            for (int i = 0; i < w.enemyCount; i++) _prevEnemy[i] = new Vector2(w.enemies[i].x, w.enemies[i].y);
+            _prevEnemyCount = w.enemyCount;
+            if (w.hasBoss) _prevBoss = new Vector2(w.boss.x, w.boss.y);
+            if (_prevProj.Length < w.projs.Length) { _prevProj = new Vector2[w.projs.Length]; _prevProjAlive = new bool[w.projs.Length]; }
+            for (int i = 0; i < w.projs.Length; i++) { _prevProj[i] = new Vector2(w.projs[i].x, w.projs[i].y); _prevProjAlive[i] = w.projs[i].alive; }
+            if (_prevPickup.Length < w.pickupCount) _prevPickup = new Vector2[Mathf.Max(64, w.pickupCount)];
+            for (int i = 0; i < w.pickupCount; i++) _prevPickup[i] = new Vector2(w.pickups[i].x, w.pickups[i].y);
+            _prevPickupCount = w.pickupCount;
+        }
+
+        private Vector2 Blend(Vector2 prev, float cx, float cy)
+        {
+            if (_alpha >= 1f) return new Vector2(cx, cy);
+            float dx = cx - prev.x, dy = cy - prev.y;
+            if (dx * dx + dy * dy > 4f) return new Vector2(cx, cy); // teleports/respawns snap
+            return new Vector2(prev.x + dx * _alpha, prev.y + dy * _alpha);
+        }
+
+        /// <param name="alpha">Blend from the previous sim step (0) to the current one (1).</param>
         public void Sync(WorldSim w, float alpha, float dt, float time)
         {
+            _alpha = _prevWorld == w ? Mathf.Clamp01(alpha) : 1f;
             int count = 0;
             SyncHero(w, dt, time);
             count++;
@@ -98,7 +166,9 @@ namespace SuperBeetBoy
         private void SyncHero(WorldSim w, float dt, float time)
         {
             PlayerState p = w.p;
-            _heroRoot.localPosition = new Vector3(p.x, p.y, 0f);
+            Vector2 hp = Blend(_prevHero, p.x, p.y);
+            _heroDrawPos = hp;
+            _heroRoot.localPosition = new Vector3(hp.x, hp.y, 0f);
             _heroAnim.SetPower(p.equipped);
             _heroAnim.SetFacing(p.facing);
 
@@ -123,18 +193,27 @@ namespace SuperBeetBoy
             else if (speed > 0.4f) st = HeroAnimState.Run;
             else st = HeroAnimState.Idle;
 
-            _heroAnim.UpdateAnimation(st, speed / Phys.RunMax, p.vy, progress, dt, p.gliding, p.drillFrames > 0 && p.drillDirY < 0);
+            _heroAnim.UpdateAnimation(st, speed / Phys.RunMax, p.vy, progress, dt, p.gliding, p.drillFrames > 0 && p.drillDirY < 0, p.vx);
+
+            // footstep dust while sprinting, heavier puffs when skidding into a turn
+            _dustTimer -= dt;
+            if (p.grounded && !p.inWater && _vfx != null && _dustTimer <= 0f)
+            {
+                bool skid = speed > 2.5f && Mathf.Sign(p.vx) != Mathf.Sign(p.facing);
+                if (skid) { _vfx.SpawnSmoke(new Vector2(hp.x + Mathf.Sign(p.vx) * 0.3f, hp.y + 0.15f), 0.32f, 0.3f, new Vector2(-p.vx * 0.15f, 0.3f)); _dustTimer = 0.05f; }
+                else if (speed > Phys.RunMax * 0.72f) { _vfx.SpawnSmoke(new Vector2(hp.x - Mathf.Sign(p.vx) * 0.35f, hp.y + 0.1f), 0.24f, 0.3f, new Vector2(-p.vx * 0.08f, 0.2f)); _dustTimer = 0.11f; }
+            }
 
             // ground shadow
-            float gy = p.y;
-            int tx = Mathf.FloorToInt(p.x);
-            for (int y = Mathf.FloorToInt(p.y); y >= 0 && p.y - y < 10f; y--)
+            float gy = hp.y;
+            int tx = Mathf.FloorToInt(hp.x);
+            for (int y = Mathf.FloorToInt(hp.y); y >= 0 && hp.y - y < 10f; y--)
             {
                 Tile t = w.Get(tx, y - 1);
                 if (TileInfo.IsSolid(t) || TileInfo.IsOneWay(t)) { gy = y; break; }
             }
-            float dist = p.y - gy;
-            _heroShadow.transform.position = new Vector3(p.x, gy + 0.02f, 0f);
+            float dist = hp.y - gy;
+            _heroShadow.transform.position = new Vector3(hp.x, gy + 0.02f, 0f);
             float s = Mathf.Lerp(0.9f, 0.35f, Mathf.Clamp01(dist / 6f));
             _heroShadow.transform.localScale = new Vector3(s, s * 0.24f, 1f);
             _heroShadow.color = new Color(0f, 0f, 0f, 0.28f * (1f - Mathf.Clamp01(dist / 8f)));
@@ -143,22 +222,22 @@ namespace SuperBeetBoy
             if (p.hookIndex >= 0 && p.hookIndex < w.hooks.Length)
             {
                 V2 h = w.hooks[p.hookIndex];
-                DrawLine(_whipSr, new Vector2(p.x, p.y + 0.9f), new Vector2(h.x, h.y));
+                DrawLine(_whipSr, new Vector2(hp.x, hp.y + 0.9f), new Vector2(h.x, h.y));
             }
             else if (p.whipFrames > 0)
             {
                 float ext = Mathf.Sin(Mathf.Clamp01(1f - p.whipFrames / 14f) * Mathf.PI) * Phys.WhipReach;
-                DrawLine(_whipSr, new Vector2(p.x, p.y + 0.8f), new Vector2(p.x + p.facing * Mathf.Max(0.3f, ext), p.y + 0.85f));
+                DrawLine(_whipSr, new Vector2(hp.x, hp.y + 0.8f), new Vector2(hp.x + p.facing * Mathf.Max(0.3f, ext), hp.y + 0.85f));
             }
             else _whipSr.gameObject.SetActive(false);
 
-            // dash/drill afterimages
+            // dash/drill only: a short, faint streak so the power reads; normal running leaves no trail
             _afterimageTimer -= dt;
-            if ((p.dashFrames > 0 || p.drillFrames > 0 || Mathf.Abs(p.vx) > Phys.RunMax - 0.3f) && _afterimageTimer <= 0f && _vfx != null)
+            if ((p.dashFrames > 0 || p.drillFrames > 0) && _afterimageTimer <= 0f && _vfx != null)
             {
-                _afterimageTimer = 0.045f;
-                Color tint = p.dashFrames > 0 ? new Color(1f, 0.4f, 0.55f, 0.6f) : p.drillFrames > 0 ? new Color(0.9f, 0.7f, 0.4f, 0.6f) : new Color(1f, 1f, 1f, 0.28f);
-                _vfx.SpawnAfterimage(_heroVisual.position, _heroSr.sprite, _heroSr.flipX, tint);
+                _afterimageTimer = 0.07f;
+                Color tint = p.dashFrames > 0 ? new Color(1f, 0.55f, 0.65f, 1f) : new Color(0.95f, 0.8f, 0.55f, 1f);
+                _vfx.SpawnAfterimage(_heroVisual.position, _heroSr.sprite, _heroSr.flipX, tint, 0.12f);
             }
         }
 
@@ -179,14 +258,19 @@ namespace SuperBeetBoy
             int shown = 0;
             while (_enemySr.Count < w.enemyCount)
             {
-                _enemySr.Add(NewSr("Enemy", transform, null, 15));
+                SpriteRenderer esr = NewSr("Enemy", transform, null, 15);
+                _enemySr.Add(esr);
                 _enemyAnimT.Add(0f);
+                _enemyFlash.Add(NewFlash(esr));
+                _enemyDeath.Add(Vector3.zero);
+                _enemyTrailT.Add(0f);
             }
             for (int i = 0; i < _enemySr.Count; i++)
             {
                 SpriteRenderer sr = _enemySr[i];
                 if (i >= w.enemyCount) { if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false); continue; }
                 EnemyState e = w.enemies[i];
+                if (e.alive && _enemyDeath[i].z != 0f) _enemyDeath[i] = Vector3.zero;
                 bool vis = (e.alive || e.deadTimer > 0) && e.active;
                 EnemyDef d = WorldCatalog.Enemies[e.def];
                 if (e.hidden && e.deadTimer <= 0 && d.behavior != EnemyBehaviorType.BurrowMole) vis = false;
@@ -203,18 +287,43 @@ namespace SuperBeetBoy
                 float bob = (d.flying && e.deadTimer <= 0) ? Mathf.Sin(time * 5f + i) * 0.05f : 0f;
                 float scaleH = e.scaleH > 0f ? e.scaleH : 1f;
                 float baseScale = Mathf.Max(d.w, d.h) / 0.95f;
-                Vector3 pos = new Vector3(e.x, e.y + yOff + bob, 0f);
+                Vector2 ep = i < _prevEnemyCount ? Blend(_prevEnemy[i], e.x, e.y) : new Vector2(e.x, e.y);
+                Vector3 pos = new Vector3(ep.x, ep.y + yOff + bob, 0f);
+                float flash = 0f;
                 if (e.deadTimer > 0)
                 {
-                    float k = e.deadTimer / 30f;
-                    sr.transform.localRotation = Quaternion.Euler(0f, 0f, (1f - k) * 200f * (e.dir > 0 ? -1 : 1));
-                    sr.color = new Color(1f, 1f, 1f, Mathf.Clamp01(k * 1.5f));
+                    // defeated: launched away from the hit in a spinning arc, trailing smoke
+                    Vector3 death = _enemyDeath[i];
+                    if (death.z == 0f)
+                    {
+                        float dir = e.vx != 0f ? Mathf.Sign(e.vx) : (e.x >= _heroDrawPos.x ? 1f : -1f);
+                        death = new Vector3(pos.x, pos.y, dir);
+                        _enemyDeath[i] = death;
+                        _enemyTrailT[i] = 0f;
+                    }
+                    float el = Mathf.Max(0f, (45 - e.deadTimer + _alpha) / 60f);
+                    pos = new Vector3(death.x + death.z * 10f * el, death.y + 13f * el - 24f * el * el, 0f);
+                    sr.transform.localRotation = Quaternion.Euler(0f, 0f, -death.z * 760f * el);
+                    sr.color = new Color(1f, 1f, 1f, Mathf.Clamp01((0.75f - el) / 0.25f));
+                    flash = 1f - el / 0.1f;
+                    _enemyTrailT[i] -= dt;
+                    if (_enemyTrailT[i] <= 0f && _vfx != null && el < 0.62f)
+                    {
+                        _enemyTrailT[i] = 0.02f;
+                        _vfx.SpawnSmoke(new Vector2(pos.x, pos.y + d.h * 0.4f), 0.5f + 0.3f * Mathf.Max(d.w, d.h), 0.55f);
+                    }
                 }
                 else
                 {
                     sr.transform.localRotation = Quaternion.identity;
                     Color c = Color.white;
-                    if (e.hurt > 0 && (e.hurt / 3) % 2 == 0) c = new Color(1f, 0.45f, 0.45f, 1f);
+                    if (e.hurt > 0)
+                    {
+                        // brief white flash + recoil away from the hero, then a soft red tint while invulnerable
+                        flash = (e.hurt - 12) / 6f;
+                        if (flash > 0f) pos.x += (e.x >= _heroDrawPos.x ? 1f : -1f) * 0.14f * flash;
+                        else if ((e.hurt / 3) % 2 == 0) c = new Color(1f, 0.6f, 0.6f, 1f);
+                    }
                     if (d.behavior == EnemyBehaviorType.ShyGhost) c.a = e.state == 1 ? 0.55f : 0.9f;
                     if (e.intangible && d.behavior == EnemyBehaviorType.Teleporter) c.a = 0.35f;
                     if (d.behavior == EnemyBehaviorType.BurrowMole && e.hidden) { c = new Color(0.6f, 0.5f, 0.4f, 1f); pos.y -= 0.6f; }
@@ -223,7 +332,10 @@ namespace SuperBeetBoy
                 sr.transform.localPosition = pos;
                 sr.transform.localScale = new Vector3(baseScale * (2f - scaleH) * 0.5f + baseScale * 0.5f, baseScale * scaleH, 1f);
                 sr.sortingOrder = d.flying ? 17 : 15;
+                ApplyFlash(sr, _enemyFlash[i], flash);
             }
+            for (int i = 0; i < _enemyFlash.Count; i++)
+                if (!_enemySr[i].gameObject.activeSelf && _enemyFlash[i].gameObject.activeSelf) _enemyFlash[i].gameObject.SetActive(false);
             return shown;
         }
 
@@ -289,14 +401,20 @@ namespace SuperBeetBoy
             _bossSr.flipX = b.dir > 0;
             bool centered = _assets.IsEnemyFlying(b.sprite);
             float scale = b.scale * Mathf.Max(b.w, b.h) / 2.4f;
-            Vector3 pos = new Vector3(b.x, b.y + (centered ? b.h * 0.5f : 0f), 0f);
+            Vector2 bp = Blend(_prevBoss, b.x, b.y);
+            Vector3 pos = new Vector3(bp.x, bp.y + (centered ? b.h * 0.5f : 0f), 0f);
+            if (b.invuln > _bossLastInvuln + 4) _bossFlashT = 0.12f;
+            _bossLastInvuln = b.invuln;
+            _bossFlashT = Mathf.Max(0f, _bossFlashT - Time.deltaTime);
+            if (_bossFlashT > 0f) pos.x += (b.x >= _heroDrawPos.x ? 1f : -1f) * 0.25f * (_bossFlashT / 0.12f);
             _bossSr.transform.localPosition = pos;
             _bossSr.transform.localScale = new Vector3(scale, scale, 1f);
             Color c = Color.white;
-            if (b.invuln > 0 && (b.invuln / 3) % 2 == 0) c = new Color(1f, 0.5f, 0.5f, 1f);
+            if (b.invuln > 0 && _bossFlashT <= 0f && (b.invuln / 3) % 2 == 0) c = new Color(1f, 0.6f, 0.6f, 1f);
             if (b.intangible) c.a = 0.45f;
             if (!b.alive) c.a = b.invuln / 50f;
             _bossSr.color = c;
+            ApplyFlash(_bossSr, _bossFlash, b.alive ? _bossFlashT / 0.12f : 0f);
             _bossGlow.transform.localPosition = pos + new Vector3(0f, centered ? 0f : b.h * 0.5f, 0f);
             float gs = scale * 2.6f + Mathf.Sin(time * 3f) * 0.2f;
             _bossGlow.transform.localScale = new Vector3(gs, gs, 1f);
@@ -331,7 +449,8 @@ namespace SuperBeetBoy
                 }
                 sr.sprite = items[(int)icon];
                 float spin = pk.kind == PickupKind.Coin ? Mathf.Abs(Mathf.Cos(time * 4f + pk.x)) * 0.8f + 0.2f : 1f;
-                sr.transform.localPosition = new Vector3(pk.x, pk.y + 0.5f + (pk.popping ? 0f : bob), 0f);
+                Vector2 kp = i < _prevPickupCount ? Blend(_prevPickup[i], pk.x, pk.y) : new Vector2(pk.x, pk.y);
+                sr.transform.localPosition = new Vector3(kp.x, kp.y + 0.5f + (pk.popping ? 0f : bob), 0f);
                 sr.transform.localScale = new Vector3(scale * spin, scale, 1f);
                 sr.sortingOrder = pk.kind >= PickupKind.Medallion ? 18 : 12;
             }
@@ -377,7 +496,8 @@ namespace SuperBeetBoy
                 if (!pr.fromPlayer && pr.kind != ProjKind.Shell) c = Color.Lerp(c, new Color(1f, 0.25f, 0.4f, c.a), 0.15f);
                 sr.sprite = s;
                 sr.color = c;
-                sr.transform.localPosition = new Vector3(pr.x, pr.y, 0f);
+                Vector2 rp = i < _prevProjAlive.Length && _prevProjAlive[i] ? Blend(_prevProj[i], pr.x, pr.y) : new Vector2(pr.x, pr.y);
+                sr.transform.localPosition = new Vector3(rp.x, rp.y, 0f);
                 sr.transform.localRotation = Quaternion.Euler(0f, 0f, rot);
                 sr.transform.localScale = new Vector3(sx, sy, 1f);
             }

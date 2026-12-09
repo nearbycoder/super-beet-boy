@@ -51,7 +51,10 @@ namespace SuperBeetBoy.Tests
             GameManager gm = GameManager.Instance;
             Assert.IsTrue(gm.DemoMode);
             float x0 = gm.Session.world.p.x;
-            for (int i = 0; i < 360; i++) yield return null;
+            // wait on simulated time, not rendered frames: uncapped batchmode frames are far shorter than a sim step
+            int f0 = gm.Session.world.frame;
+            float t0 = Time.realtimeSinceStartup;
+            while (gm.Session.world.frame - f0 < 360 && Time.realtimeSinceStartup - t0 < 30f) yield return null;
             Assert.Greater(gm.Session.world.p.x, x0 + 2f, "attract-mode bot should be playing");
             yield return Capture("ui_title.png");
 

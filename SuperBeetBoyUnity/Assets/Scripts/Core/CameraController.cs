@@ -21,6 +21,11 @@ namespace SuperBeetBoy
 
         private float _lookAheadX;
         private Vector3 _smoothVel;
+        private float _velX, _velY;
+        private bool _grounded = true;
+        private float _heroVy;
+        private float _anchorY = float.NaN;
+        private float _fallLook;
         private float _shakeTrauma;
 
         /// <summary>Half the visible height in world tiles (about 10 tiles on screen). Smaller = more zoomed in.</summary>
@@ -67,6 +72,13 @@ namespace SuperBeetBoy
             _cam.farClipPlane = 50f;
         }
 
+        /// <summary>Feeds hero motion so the camera can hold its height during ordinary jumps.</summary>
+        public void SetHeroMotion(bool grounded, float vy)
+        {
+            _grounded = grounded;
+            _heroVy = vy;
+        }
+
         public void SetTarget(Transform target, System.Func<float> facing)
         {
             _target = target;
@@ -97,6 +109,9 @@ namespace SuperBeetBoy
             Vector3 desired = ComputeClampedTarget(_target.position + new Vector3(1.5f, 1.4f, -10f));
             transform.position = desired;
             _smoothVel = Vector3.zero;
+            _velX = _velY = 0f;
+            _anchorY = _target.position.y;
+            _fallLook = 0f;
         }
 
         public void AddShake(float amount)
@@ -113,7 +128,16 @@ namespace SuperBeetBoy
             float desiredLook = facing * 2.4f;
             _lookAheadX = Mathf.MoveTowards(_lookAheadX, desiredLook, dt * 6.5f);
 
-            Vector3 targetPos = new Vector3(_target.position.x + _lookAheadX, _target.position.y + 1.1f, -10f);
+            // Platform-snapped vertical framing: follow the hero's height when grounded, but hold steady
+            // through normal jumps; only chase upward once they climb well above, and immediately when falling below.
+            float hy = _target.position.y;
+            if (float.IsNaN(_anchorY) || _grounded) _anchorY = hy;
+            else if (hy < _anchorY) _anchorY = hy;
+            else if (hy > _anchorY + 3.4f) _anchorY = hy - 3.4f;
+            float wantFall = (!_grounded && _heroVy < -10f) ? Mathf.Clamp((-_heroVy - 10f) * 0.18f, 0f, 2.4f) : 0f;
+            _fallLook = Mathf.MoveTowards(_fallLook, wantFall, dt * 5f);
+
+            Vector3 targetPos = new Vector3(_target.position.x + _lookAheadX, _anchorY + 1.1f - _fallLook, -10f);
             if (_arena)
             {
                 float halfW = _cam.orthographicSize * _cam.aspect;
@@ -123,7 +147,11 @@ namespace SuperBeetBoy
             }
             Vector3 clamped = ComputeClampedTarget(targetPos);
 
-            Vector3 pos = Vector3.SmoothDamp(transform.position, clamped, ref _smoothVel, 0.14f, 45f, dt);
+            Vector3 cur = transform.position;
+            Vector3 pos = new Vector3(
+                Mathf.SmoothDamp(cur.x, clamped.x, ref _velX, 0.12f, 60f, dt),
+                Mathf.SmoothDamp(cur.y, clamped.y, ref _velY, _grounded ? 0.16f : 0.22f, 60f, dt),
+                -10f);
 
             if (_shakeTrauma > 0.001f)
             {

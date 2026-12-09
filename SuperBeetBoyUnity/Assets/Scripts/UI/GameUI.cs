@@ -286,6 +286,7 @@ namespace SuperBeetBoy
         {
             if (_toastBox == null || _toastText == null) return;
             _toastText.text = msg;
+            if (!_toastBox.activeSelf) _toastGroup.alpha = 1f;
             _toastBox.SetActive(true);
             _toastTimer = duration;
         }
@@ -361,8 +362,55 @@ namespace SuperBeetBoy
             cb?.Invoke();
         }
 
+        private CanvasGroup _signGroup, _toastGroup, _bossGroup;
+        private float _heroViewY = 0.4f;
+        private const float LaneTop = 0.885f, LaneGap = 0.008f;
+
+        /// <summary>Hero feet position in viewport space (0 = bottom, 1 = top), used to fade messages the hero is behind.</summary>
+        public void SetHeroViewportY(float y) => _heroViewY = y;
+
+        /// <summary>Stacks the active messages top-down under the HUD bar: boss bar, world card, toast, sign.</summary>
+        private void LayoutMessageLane()
+        {
+            float top = LaneTop;
+            top = StackMessage(_bossBarPanel, _bossGroup, 0.075f, top, 1f);
+            top = StackMessage(_bannerBox, _bannerGroup, 0.15f, top, Mathf.Clamp01(_bannerTimer / 0.6f));
+            top = StackMessage(_toastBox, _toastGroup, 0.065f, top, 1f);
+            StackMessage(_signBox, _signGroup, 0.12f, top, 1f);
+        }
+
+        private float StackMessage(GameObject go, CanvasGroup group, float height, float top, float baseAlpha)
+        {
+            if (go == null || !go.activeSelf) return top;
+            RectTransform rt = (RectTransform)go.transform;
+            float bottom = top - height;
+            rt.anchorMin = new Vector2(rt.anchorMin.x, bottom);
+            rt.anchorMax = new Vector2(rt.anchorMax.x, top);
+            if (group != null)
+            {
+                // if the hero jumps up behind a message, fade it right down so it never hides the action
+                bool heroBehind = _heroViewY > bottom - 0.17f;
+                float target = baseAlpha * (heroBehind ? 0.22f : 1f);
+                group.alpha = heroBehind || baseAlpha < 1f ? Mathf.MoveTowards(group.alpha, target, Time.unscaledDeltaTime * 6f) : Mathf.MoveTowards(group.alpha, target, Time.unscaledDeltaTime * 3f);
+            }
+            return bottom - LaneGap;
+        }
+
+        private float _coinPulse;
+        private static readonly Color StatsColor = new Color(0.96f, 0.96f, 1f);
+
+        /// <summary>Kick the HUD coin counter when a collected coin lands in it.</summary>
+        public void PulseCoins() => _coinPulse = 1f;
+
         private void Update()
         {
+            if (_coinPulse > 0f && _statsText != null)
+            {
+                _coinPulse = Mathf.Max(0f, _coinPulse - Time.unscaledDeltaTime * 5f);
+                float k = Mathf.Sin(_coinPulse * Mathf.PI * 0.5f);
+                _statsText.transform.localScale = Vector3.one * (1f + 0.07f * k);
+                _statsText.color = Color.Lerp(StatsColor, new Color(1f, 0.85f, 0.25f), k);
+            }
             if (_signTimer > 0f)
             {
                 _signTimer -= Time.unscaledDeltaTime;
@@ -371,7 +419,6 @@ namespace SuperBeetBoy
             if (_bannerTimer > 0f)
             {
                 _bannerTimer -= Time.unscaledDeltaTime;
-                _bannerGroup.alpha = Mathf.Clamp01(_bannerTimer / 0.6f);
                 if (_bannerTimer <= 0f) _bannerBox.SetActive(false);
             }
             if (_toastTimer > 0f)
@@ -379,6 +426,7 @@ namespace SuperBeetBoy
                 _toastTimer -= Time.unscaledDeltaTime;
                 if (_toastTimer <= 0f && _toastBox != null) _toastBox.SetActive(false);
             }
+            LayoutMessageLane();
 
             if (_dialoguePanel != null && _dialoguePanel.activeSelf && _dlgLines != null && _dlgIndex < _dlgLines.Length)
             {
@@ -473,23 +521,29 @@ namespace SuperBeetBoy
                 16, TextAnchor.LowerRight, new Vector2(0.42f, 0.015f), new Vector2(0.985f, 0.06f), new Color(1f, 1f, 1f, 0.85f), true);
 
             // Toast Notification Banner
-            _toastBox = MakePanel(_hudPanel.transform, "Toast", new Vector2(0.22f, 0.78f), new Vector2(0.78f, 0.86f), Vector2.zero, Vector2.zero, new Color(0.09f, 0.07f, 0.2f, 0.90f));
-            _toastText = MakeText(_toastBox.transform, "ToastText", "", 22, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, new Color(1f, 0.93f, 0.5f), true);
+            // Messages (toast, sign, world card, boss bar) live in one lane under the top HUD bar, over the sky,
+            // so they never cover the ground the hero is about to land on. See LayoutMessageLane.
+            _toastBox = MakePanel(_hudPanel.transform, "Toast", new Vector2(0.22f, 0.82f), new Vector2(0.78f, 0.885f), Vector2.zero, Vector2.zero, new Color(0.09f, 0.07f, 0.2f, 0.88f));
+            _toastText = MakeText(_toastBox.transform, "ToastText", "", 21, TextAnchor.MiddleCenter, new Vector2(0.02f, 0f), new Vector2(0.98f, 1f), new Color(1f, 0.93f, 0.5f), true);
+            _toastGroup = _toastBox.AddComponent<CanvasGroup>();
+            _toastGroup.blocksRaycasts = false;
             _toastBox.SetActive(false);
 
             // Signpost speech bubble (non-blocking)
-            _signBox = MakePanel(_hudPanel.transform, "Sign", new Vector2(0.2f, 0.12f), new Vector2(0.8f, 0.26f), Vector2.zero, Vector2.zero, new Color(0.30f, 0.19f, 0.10f, 0.94f));
-            GameObject inner = MakePanel(_signBox.transform, "SignInner", Vector2.zero, Vector2.one, new Vector2(6f, 6f), new Vector2(-6f, -6f), new Color(0.98f, 0.92f, 0.76f, 0.97f));
-            _signText = MakeText(inner.transform, "SignText", "", 24, TextAnchor.MiddleCenter, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f), new Color(0.25f, 0.14f, 0.06f), false);
+            _signBox = MakePanel(_hudPanel.transform, "Sign", new Vector2(0.18f, 0.765f), new Vector2(0.82f, 0.885f), Vector2.zero, Vector2.zero, new Color(0.30f, 0.19f, 0.10f, 0.94f));
+            GameObject inner = MakePanel(_signBox.transform, "SignInner", Vector2.zero, Vector2.one, new Vector2(5f, 5f), new Vector2(-5f, -5f), new Color(0.98f, 0.92f, 0.76f, 0.97f));
+            _signText = MakeText(inner.transform, "SignText", "", 22, TextAnchor.MiddleCenter, new Vector2(0.03f, 0.05f), new Vector2(0.97f, 0.95f), new Color(0.25f, 0.14f, 0.06f), false);
+            _signGroup = _signBox.AddComponent<CanvasGroup>();
+            _signGroup.blocksRaycasts = false;
             _signBox.SetActive(false);
 
             // World title card
-            _bannerBox = MakePanel(_hudPanel.transform, "Banner", new Vector2(0.25f, 0.56f), new Vector2(0.75f, 0.76f), Vector2.zero, Vector2.zero, new Color(0.06f, 0.05f, 0.13f, 0.78f));
+            _bannerBox = MakePanel(_hudPanel.transform, "Banner", new Vector2(0.27f, 0.735f), new Vector2(0.73f, 0.885f), Vector2.zero, Vector2.zero, new Color(0.06f, 0.05f, 0.13f, 0.78f));
             _bannerGroup = _bannerBox.AddComponent<CanvasGroup>();
             _bannerGroup.blocksRaycasts = false;
-            _bannerTitle = MakeText(_bannerBox.transform, "BTitle", "", 24, TextAnchor.MiddleCenter, new Vector2(0f, 0.68f), new Vector2(1f, 0.96f), new Color(1f, 0.85f, 0.35f), true);
-            _bannerName = MakeText(_bannerBox.transform, "BName", "", 46, TextAnchor.MiddleCenter, new Vector2(0f, 0.30f), new Vector2(1f, 0.72f), Color.white, true);
-            _bannerAct = MakeText(_bannerBox.transform, "BAct", "", 20, TextAnchor.MiddleCenter, new Vector2(0f, 0.04f), new Vector2(1f, 0.30f), new Color(0.8f, 0.85f, 1f), false);
+            _bannerTitle = MakeText(_bannerBox.transform, "BTitle", "", 20, TextAnchor.MiddleCenter, new Vector2(0f, 0.68f), new Vector2(1f, 0.96f), new Color(1f, 0.85f, 0.35f), true);
+            _bannerName = MakeText(_bannerBox.transform, "BName", "", 38, TextAnchor.MiddleCenter, new Vector2(0f, 0.30f), new Vector2(1f, 0.72f), Color.white, true);
+            _bannerAct = MakeText(_bannerBox.transform, "BAct", "", 17, TextAnchor.MiddleCenter, new Vector2(0f, 0.04f), new Vector2(1f, 0.30f), new Color(0.8f, 0.85f, 1f), false);
             _bannerBox.SetActive(false);
         }
 
@@ -497,6 +551,7 @@ namespace SuperBeetBoy
         {
             if (_signBox == null) return;
             _signText.text = text;
+            if (!_signBox.activeSelf) _signGroup.alpha = 1f;
             _signBox.SetActive(true);
             _signTimer = Mathf.Clamp(text.Length * 0.06f, 3.5f, 8f);
         }
@@ -514,7 +569,9 @@ namespace SuperBeetBoy
 
         private void BuildBossBar(Transform root)
         {
-            _bossBarPanel = MakePanel(root, "BossBar", new Vector2(0.24f, 0.10f), new Vector2(0.76f, 0.18f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.04f, 0.15f, 0.9f));
+            _bossBarPanel = MakePanel(root, "BossBar", new Vector2(0.24f, 0.81f), new Vector2(0.76f, 0.885f), Vector2.zero, Vector2.zero, new Color(0.08f, 0.04f, 0.15f, 0.9f));
+            _bossGroup = _bossBarPanel.AddComponent<CanvasGroup>();
+            _bossGroup.blocksRaycasts = false;
             _bossTitleText = MakeText(_bossBarPanel.transform, "BossName", "STARLIGHT CITADEL BOSS", 22, TextAnchor.MiddleCenter,
                 new Vector2(0.02f, 0.50f), new Vector2(0.98f, 0.98f), new Color(1f, 0.84f, 0.28f), true);
             GameObject track = MakePanel(_bossBarPanel.transform, "Track", new Vector2(0.03f, 0.14f), new Vector2(0.97f, 0.46f), Vector2.zero, Vector2.zero, new Color(0.2f, 0.1f, 0.22f, 1f));

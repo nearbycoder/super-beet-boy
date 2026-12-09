@@ -160,7 +160,18 @@ namespace SuperBeetBoy
 
         // ------------------------------------------------------------------ per frame
 
-        public void Sync(WorldSim sim, float time)
+        private Vector2[] _prevMover = new Vector2[0];
+        private WorldSim _prevSim;
+
+        /// <summary>Snapshot moving-platform positions before a sim step (render interpolation).</summary>
+        public void CapturePrev(WorldSim sim)
+        {
+            _prevSim = sim;
+            if (_prevMover.Length < sim.moverCount) _prevMover = new Vector2[Mathf.Max(8, sim.moverCount)];
+            for (int i = 0; i < sim.moverCount; i++) _prevMover[i] = new Vector2(sim.movers[i].x, sim.movers[i].y);
+        }
+
+        public void Sync(WorldSim sim, float time, float alpha = 1f)
         {
             if (sim != _sim) { Build(sim); }
             if (sim.tileVersion != _lastTileVersion)
@@ -186,7 +197,7 @@ namespace SuperBeetBoy
                     if (dirty[i]) { RebuildChunk(i % _cw, i / _cw); rebuilt++; }
                 LastRebuildChunks = rebuilt;
             }
-            SyncProps(sim, time);
+            SyncProps(sim, time, alpha);
         }
 
         private void MarkDirty(bool[] dirty, int x, int y)
@@ -500,7 +511,7 @@ namespace SuperBeetBoy
             }
         }
 
-        private void SyncProps(WorldSim sim, float time)
+        private void SyncProps(WorldSim sim, float time, float alpha)
         {
             for (int i = 0; i < _springSr.Length && i < sim.springCount; i++)
             {
@@ -540,9 +551,19 @@ namespace SuperBeetBoy
             {
                 MoverState m = sim.movers[i];
                 SpriteRenderer[] parts = _moverSr[i];
-                float left = m.x - m.w * 0.5f;
+                float mx = m.x, my = m.y;
+                if (_prevSim == sim && alpha < 1f && i < _prevMover.Length)
+                {
+                    Vector2 pv = _prevMover[i];
+                    if ((pv.x - mx) * (pv.x - mx) + (pv.y - my) * (pv.y - my) < 4f)
+                    {
+                        mx = Mathf.Lerp(pv.x, mx, alpha);
+                        my = Mathf.Lerp(pv.y, my, alpha);
+                    }
+                }
+                float left = mx - m.w * 0.5f;
                 for (int k = 0; k < parts.Length; k++)
-                    parts[k].transform.localPosition = new Vector3(left + k + 0.5f, m.y - 0.5f, 0f);
+                    parts[k].transform.localPosition = new Vector3(left + k + 0.5f, my - 0.5f, 0f);
             }
             for (int i = 0; i < _updraftMotes.Count && _updraftCols.Count > 0; i++)
             {

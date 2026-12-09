@@ -94,8 +94,10 @@ namespace SuperBeetBoy
             Inputs = Child<InputRouter>("InputRouter");
             Audio = Child<AudioSynthEngine>("Audio");
             Audio.Initialize();
+            // Headless runs (tests, benchmarks, builds) stay silent so they never play music on the dev machine.
+            if (Application.isBatchMode) AudioListener.volume = 0f;
             Vfx = Child<VfxPool>("Vfx");
-            Vfx.Initialize(Assets, 96);
+            Vfx.Initialize(Assets, 128);
 
             Camera cam = Camera.main;
             if (cam == null)
@@ -122,6 +124,7 @@ namespace SuperBeetBoy
 
             UI = Child<GameUI>("UI");
             UI.Initialize(Assets, Inputs);
+            Vfx.CoinArrived = UI.PulseCoins;
 
             if (_testHarness) return;
             EnterTitle();
@@ -278,6 +281,9 @@ namespace SuperBeetBoy
                 {
                     _accum -= Phys.Dt;
                     steps++;
+                    // snapshot positions so rendering can blend smoothly between 60 Hz sim steps
+                    Entities.CapturePrev(Session.world);
+                    Level.CapturePrev(Session.world);
                     if (_hitStop > 0) { _hitStop--; continue; }
                     StepOnce();
                     if (State != GameState.Playing && State != GameState.Title) break;
@@ -291,8 +297,12 @@ namespace SuperBeetBoy
             _sw.Restart();
             if (_shownWorld != Session.world) ShowWorld(false);
             float t = Time.time;
-            Level.Sync(Session.world, t);
-            Entities.Sync(Session.world, 0f, dt, t);
+            // blend factor between the previous and current sim step (1 = current); frozen during hit-stop
+            float alpha = simulate && FixedFrameDt <= 0f ? Mathf.Clamp01(_accum / Phys.Dt) : 1f;
+            Level.Sync(Session.world, t, alpha);
+            Entities.Sync(Session.world, alpha, dt, t);
+            CameraCtrl.SetHeroMotion(Session.world.p.grounded || Session.world.p.inWater, Session.world.p.vy);
+            if (CameraCtrl.UnityCamera != null) UI.SetHeroViewportY(CameraCtrl.UnityCamera.WorldToViewportPoint(Entities.Hero.position).y);
             Fx.Sync(new Vector2(Session.world.p.x, Session.world.p.y), DemoMode ? 3 : Session.world.p.hearts, dt, t);
             CameraCtrl.SetArena(Session.world.arenaLocked, Session.world.level.arenaMinX, Session.world.level.arenaMaxX + 1);
 
@@ -395,7 +405,7 @@ namespace SuperBeetBoy
                 Audio.PlayMusic(w.hasBoss && w.boss.awake ? BiomeMusicMood.CitadelBoss : w.info.music);
                 Vfx.ClearAll();
             }
-            Entities.Sync(w, 0f, 0f, Time.time);
+            Entities.Sync(w, 1f, 0f, Time.time);
             CameraCtrl.SnapToTarget();
         }
 
@@ -411,16 +421,25 @@ namespace SuperBeetBoy
                 Vector2 pos = new Vector2(e.x, e.y);
                 switch (e.type)
                 {
-                    case SimEventType.Jump: Audio.PlaySfx(SfxType.Jump, Random.Range(-0.04f, 0.04f), 0.7f); break;
-                    case SimEventType.Land: Vfx.SpawnDustPuff(pos, 4); break;
+                    case SimEventType.Jump:
+                        Audio.PlaySfx(SfxType.Jump, Random.Range(-0.04f, 0.04f), 0.7f);
+                        Entities.HeroAnimator.TriggerJumpStretch();
+                        if (w.p.vy > 0f) Vfx.SpawnDustPuff(new Vector2(w.p.x, w.p.y), 3);
+                        break;
+                    case SimEventType.Land: Vfx.SpawnDustPuff(pos, 6); break;
                     case SimEventType.Stomp:
                         Audio.PlaySfx(SfxType.Stomp, Mathf.Min(0.4f, e.b * 0.06f));
                         Vfx.SpawnBurst(pos, new Color(1f, 0.95f, 0.6f), 8, 4f);
+                        Vfx.SpawnImpact(pos, new Color(1f, 0.95f, 0.6f), 0.8f);
                         if (e.b >= 2) Vfx.SpawnPopupText(pos + Vector2.up, "x" + e.b, new Color(1f, 0.85f, 0.3f));
                         _hitStop = 2;
                         CameraCtrl.AddShake(0.12f);
                         break;
-                    case SimEventType.Coin: Audio.PlaySfx(SfxType.Coin, 0f, 0.6f); Vfx.SpawnBurst(pos, new Color(1f, 0.85f, 0.2f), 4, 2.5f, 0.18f, 0.25f); break;
+                    case SimEventType.Coin:
+                        Audio.PlaySfx(SfxType.Coin, 0f, 0.6f);
+                        Vfx.SpawnBurst(pos, new Color(1f, 0.85f, 0.2f), 4, 2.5f, 0.18f, 0.25f);
+                        if (!DemoMode) Vfx.SpawnCoinFly(pos, Assets.GetItemSprites()[(int)ItemIconIndex.BeetCoin]);
+                        break;
                     case SimEventType.Gem: Audio.PlaySfx(SfxType.Gem); Vfx.SpawnBurst(pos, new Color(0.5f, 1f, 0.7f), 8, 3.5f); Vfx.SpawnPopupText(pos + Vector2.up, "+5", new Color(0.5f, 1f, 0.7f)); break;
                     case SimEventType.Heart: Audio.PlaySfx(SfxType.PowerUp, 0.2f); Vfx.SpawnBurst(pos, new Color(1f, 0.4f, 0.5f), 10, 3.5f); break;
                     case SimEventType.Hurt:
@@ -452,10 +471,17 @@ namespace SuperBeetBoy
                         break;
                     case SimEventType.PowerUse: PlayPowerSfx((PowerType)e.a); break;
                     case SimEventType.EnemyDefeated:
-                        Vfx.SpawnBurst(pos, new Color(1f, 0.8f, 0.4f), 10, 5f);
+                        Vfx.SpawnImpact(pos, new Color(1f, 0.85f, 0.45f), 1.15f);
+                        Vfx.SpawnBurst(pos, new Color(1f, 0.8f, 0.4f), 10, 6f);
                         Audio.PlaySfx(SfxType.Stomp, 0.2f, 0.7f);
+                        CameraCtrl.AddShake(0.14f);
+                        _hitStop = Mathf.Max(_hitStop, 3);
                         break;
-                    case SimEventType.EnemyHit: Vfx.SpawnBurst(pos, Color.white, 5, 3f, 0.2f, 0.2f); break;
+                    case SimEventType.EnemyHit:
+                        Vfx.SpawnImpact(pos, e.a >= 0 ? new Color(0.7f, 0.95f, 1f) : Color.white, e.a >= 0 ? 0.9f : 0.55f);
+                        Vfx.SpawnBurst(pos, Color.white, 5, 3f, 0.2f, 0.2f);
+                        if (e.a >= 0) { _hitStop = Mathf.Max(_hitStop, 2); CameraCtrl.AddShake(0.08f); }
+                        break;
                     case SimEventType.RelicGet:
                     {
                         Audio.PlaySfx(SfxType.PowerUp);
@@ -512,6 +538,7 @@ namespace SuperBeetBoy
                             CameraCtrl.AddShake(0.4f);
                             _hitStop = 6;
                             Vfx.SpawnBurst(pos, new Color(1f, 0.5f, 0.3f), 16, 6f);
+                            Vfx.SpawnImpact(pos, new Color(1f, 0.6f, 0.35f), 1.6f);
                         }
                         else CameraCtrl.AddShake(0.25f);
                         break;
@@ -631,7 +658,7 @@ namespace SuperBeetBoy
             }
             if (_shownWorld != Session.world) ShowWorld(false);
             Level.Sync(Session.world, Time.time);
-            Entities.Sync(Session.world, 0f, Phys.Dt, Time.time);
+            Entities.Sync(Session.world, 1f, Phys.Dt, Time.time);
         }
     }
 }

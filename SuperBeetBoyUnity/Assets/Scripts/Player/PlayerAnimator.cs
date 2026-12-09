@@ -33,6 +33,7 @@ namespace SuperBeetBoy
         private Vector3 _currentScale = Vector3.one;
         private float _flashTimer;
         private float _invulnTimer;
+        private float _lean;
 
         public Sprite CurrentSprite => _sr != null ? _sr.sprite : null;
         public bool FlipX => _sr != null && _sr.flipX;
@@ -58,9 +59,19 @@ namespace SuperBeetBoy
         public void SetFacing(float dirX)
         {
             if (_sr == null) return;
-            if (dirX > 0.01f) _sr.flipX = false;
-            else if (dirX < -0.01f) _sr.flipX = true;
+            bool flip = _sr.flipX;
+            if (dirX > 0.01f) flip = false;
+            else if (dirX < -0.01f) flip = true;
+            if (flip != _sr.flipX)
+            {
+                _sr.flipX = flip;
+                // quick pinch on turnaround so direction changes read instantly
+                _currentScale = new Vector3(_currentScale.x * 0.82f, _currentScale.y * 1.06f, 1f);
+            }
         }
+
+        /// <summary>Take-off stretch: tall and thin for a few frames.</summary>
+        public void TriggerJumpStretch() => TriggerSquash(0.74f, 1.3f);
 
         public void TriggerSquash(float sx, float sy)
         {
@@ -74,7 +85,7 @@ namespace SuperBeetBoy
             TriggerSquash(1.28f, 0.74f);
         }
 
-        public void UpdateAnimation(HeroAnimState state, float speedRatio, float verticalVel, float powerActionProgress, float dt, bool capeGliding = false, bool capeDiving = false)
+        public void UpdateAnimation(HeroAnimState state, float speedRatio, float verticalVel, float powerActionProgress, float dt, bool capeGliding = false, bool capeDiving = false, float velX = 0f)
         {
             if (_sr == null || _assets == null) return;
 
@@ -100,7 +111,9 @@ namespace SuperBeetBoy
                 {
                     float fps = Mathf.Lerp(8.5f, 14f, Mathf.Clamp01(speedRatio));
                     frame = 4 + (Mathf.FloorToInt(_animTimer * fps) % 4);
-                    _targetScale = Vector3.one;
+                    // subtle stride bounce synced to the run cycle
+                    float stride = Mathf.Abs(Mathf.Sin(_animTimer * fps * Mathf.PI * 0.5f));
+                    _targetScale = new Vector3(1f + stride * 0.03f, 1f - stride * 0.04f, 1f);
                     break;
                 }
                 case HeroAnimState.Jump:
@@ -122,7 +135,9 @@ namespace SuperBeetBoy
                     {
                         frame = verticalVel >= 0f ? 7 : 12;
                     }
-                    _targetScale = Vector3.one;
+                    // stretch along the direction of travel: tall when rising/falling fast, round at the apex
+                    float k = Mathf.Clamp01(Mathf.Abs(verticalVel) / 16f);
+                    _targetScale = capeGliding ? Vector3.one : new Vector3(1f - k * 0.1f, 1f + k * 0.14f, 1f);
                     break;
                 }
                 case HeroAnimState.PowerAction:
@@ -158,11 +173,20 @@ namespace SuperBeetBoy
             if (_visualTransform != null)
                 _visualTransform.localScale = _currentScale;
 
+            // lean into horizontal motion (more when sprinting, a touch in the air)
+            float targetLean = 0f;
+            if (_state == HeroAnimState.Run) targetLean = -Mathf.Clamp(velX / Phys.RunMax, -1f, 1f) * 7f;
+            else if (_state == HeroAnimState.Jump && !capeGliding) targetLean = -Mathf.Clamp(velX / Phys.RunMax, -1f, 1f) * 4f;
+            _lean = Mathf.Lerp(_lean, targetLean, 1f - Mathf.Exp(-14f * dt));
+            if (_visualTransform != null)
+                _visualTransform.localRotation = Quaternion.Euler(0f, 0f, _lean);
+
             // Flash & invulnerability blink
             if (_flashTimer > 0f)
             {
                 _flashTimer -= dt;
                 _sr.color = new Color(1f, 0.45f, 0.45f, 1f);
+                if (_flash != null) { _flash.gameObject.SetActive(true); _flash.sprite = _sr.sprite; _flash.flipX = _sr.flipX; _flash.color = new Color(1f, 1f, 1f, Mathf.Clamp01(_flashTimer / 0.16f)); }
             }
             else if (_invulnTimer > 0f)
             {
@@ -174,7 +198,13 @@ namespace SuperBeetBoy
             {
                 _sr.color = Color.white;
             }
+            if (_flashTimer <= 0f && _flash != null && _flash.gameObject.activeSelf) _flash.gameObject.SetActive(false);
         }
+
+        private SpriteRenderer _flash;
+
+        /// <summary>Optional white silhouette overlay used for the damage flash.</summary>
+        public void SetFlashRenderer(SpriteRenderer flash) => _flash = flash;
 
         private void ApplyFrame(int frame)
         {

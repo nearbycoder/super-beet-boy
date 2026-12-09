@@ -37,9 +37,11 @@ namespace SuperBeetBoy.Tests
             Assert.Greater(gm.Session.world.p.x, x0 + 3f, "hero should run right");
             Assert.IsFalse(gm.Session.world.p.grounded, "hero should be airborne after jumping");
             yield return null;
+            // the view is interpolated between the previous and current sim step, so it may trail by at most one step
             Vector3 view = gm.Entities.Hero.position;
-            Assert.AreEqual(gm.Session.world.p.x, view.x, 0.01f);
-            Assert.AreEqual(gm.Session.world.p.y, view.y, 0.01f);
+            PlayerState hp = gm.Session.world.p;
+            Assert.AreEqual(hp.x, view.x, Mathf.Abs(hp.vx) * Phys.Dt + 0.01f);
+            Assert.AreEqual(hp.y, view.y, Mathf.Abs(hp.vy) * Phys.Dt + 0.01f);
         }
 
         [UnityTest]

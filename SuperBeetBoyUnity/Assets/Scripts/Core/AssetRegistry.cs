@@ -112,6 +112,23 @@ namespace SuperBeetBoy
             }
         }
 
+        private Material _flashMaterial;
+
+        /// <summary>Material that draws a sprite as a solid silhouette in its vertex colour (hit flashes).</summary>
+        public Material FlashMaterial
+        {
+            get
+            {
+                if (_flashMaterial == null)
+                {
+                    Shader shader = Resources.Load<Shader>("Shaders/SpriteFlash");
+                    if (shader == null) shader = Shader.Find("GUI/Text Shader");
+                    _flashMaterial = shader != null ? new Material(shader) : SharedSpriteMaterial;
+                }
+                return _flashMaterial;
+            }
+        }
+
         public bool IsEnemyFlying(int enemyIndex) => FlyingEnemyIndices.Contains(enemyIndex);
 
         public void PreloadCore()
@@ -121,6 +138,7 @@ namespace SuperBeetBoy
             GetItemSprites();
             _ = WhiteSquareSprite;
             _ = SoftCircleSprite;
+            _ = FlashMaterial;
         }
 
         public Sprite[] GetHeroSprites(PowerType power)
