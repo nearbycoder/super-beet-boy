@@ -72,7 +72,7 @@ namespace SuperBeetBoy.Editor
             camGo.tag = "MainCamera";
             Camera cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = 7.2f;
+            cam.orthographicSize = CameraController.ViewHalfHeight;
             cam.backgroundColor = new Color(0.08f, 0.06f, 0.16f, 1f);
             camGo.transform.position = new Vector3(0f, 3f, -10f);
             camGo.AddComponent<AudioListener>();
@@ -176,7 +176,7 @@ namespace SuperBeetBoy.Editor
             GameObject camGo = new GameObject("CaptureCam");
             Camera cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = 7.2f;
+            cam.orthographicSize = CameraController.ViewHalfHeight;
             cam.nearClipPlane = -20f;
             cam.farClipPlane = 50f;
             cam.clearFlags = CameraClearFlags.SolidColor;

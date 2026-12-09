@@ -23,13 +23,46 @@ namespace SuperBeetBoy
         private Vector3 _smoothVel;
         private float _shakeTrauma;
 
+        /// <summary>Half the visible height in world tiles (about 10 tiles on screen). Smaller = more zoomed in.</summary>
+        public const float ViewHalfHeight = 5.0f;
+        /// <summary>Minimum half-width kept visible on narrow/portrait screens so the path ahead stays readable.</summary>
+        public const float MinHalfWidth = 6.5f;
+        /// <summary>Upper bound on zoom-out for very tall screens.</summary>
+        public const float MaxHalfHeight = 9f;
+
         public Camera UnityCamera => _cam;
+
+        /// <summary>Widest zoom used to frame a locked boss arena.</summary>
+        public const float ArenaMaxHalfHeight = 7.2f;
+
+        private bool _snapZoom = true;
+
+        private float TargetZoom()
+        {
+            float aspect = Mathf.Max(0.1f, _cam.aspect);
+            float size = Mathf.Clamp(MinHalfWidth / aspect, ViewHalfHeight, MaxHalfHeight);
+            if (_arena)
+            {
+                float arenaHalf = (_arenaMax - _arenaMin) * 0.5f;
+                size = Mathf.Max(size, Mathf.Min(arenaHalf / aspect, ArenaMaxHalfHeight));
+            }
+            return size;
+        }
+
+        /// <summary>Eases the ortho size toward the target: fixed height on landscape, widened on portrait, framed for boss arenas.</summary>
+        private void FitZoom(float dt)
+        {
+            float target = TargetZoom();
+            if (_snapZoom || dt <= 0f) { _cam.orthographicSize = target; _snapZoom = false; return; }
+            _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, target, 1f - Mathf.Exp(-dt * 4f));
+        }
 
         public void Initialize(Camera cam)
         {
             _cam = cam;
             _cam.orthographic = true;
-            _cam.orthographicSize = 7.2f;
+            _snapZoom = true;
+            FitZoom(0f);
             _cam.nearClipPlane = -20f;
             _cam.farClipPlane = 50f;
         }
@@ -59,6 +92,8 @@ namespace SuperBeetBoy
         public void SnapToTarget()
         {
             if (_target == null || _cam == null) return;
+            _snapZoom = true;
+            FitZoom(0f);
             Vector3 desired = ComputeClampedTarget(_target.position + new Vector3(1.5f, 1.4f, -10f));
             transform.position = desired;
             _smoothVel = Vector3.zero;
@@ -72,16 +107,16 @@ namespace SuperBeetBoy
         private void LateUpdate()
         {
             if (_target == null || _cam == null) return;
-
             float dt = Time.deltaTime;
+            FitZoom(dt);
             float facing = _facing != null ? _facing() : 1f;
-            float desiredLook = facing * 2.1f;
+            float desiredLook = facing * 2.4f;
             _lookAheadX = Mathf.MoveTowards(_lookAheadX, desiredLook, dt * 6.5f);
 
-            Vector3 targetPos = new Vector3(_target.position.x + _lookAheadX, _target.position.y + 1.35f, -10f);
+            Vector3 targetPos = new Vector3(_target.position.x + _lookAheadX, _target.position.y + 1.1f, -10f);
             if (_arena)
             {
-                float halfW = _cam.orthographicSize * Mathf.Max(1f, _cam.aspect);
+                float halfW = _cam.orthographicSize * _cam.aspect;
                 float mid = (_arenaMin + _arenaMax) * 0.5f;
                 float span = (_arenaMax - _arenaMin) * 0.5f - halfW;
                 targetPos.x = span > 0f ? Mathf.Clamp(_target.position.x, mid - span, mid + span) : mid;
@@ -105,7 +140,7 @@ namespace SuperBeetBoy
         private Vector3 ComputeClampedTarget(Vector3 raw)
         {
             float halfH = _cam.orthographicSize;
-            float halfW = halfH * Mathf.Max(1.0f, _cam.aspect);
+            float halfW = halfH * _cam.aspect;
 
             float loX = _minX + halfW;
             float hiX = _maxX - halfW;
