@@ -59,7 +59,11 @@ namespace SuperBeetBoy
         {
             if (Assets != null) return;
             _isTestHarness = testMode;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            Application.targetFrameRate = -1; // Sync smoothly with browser requestAnimationFrame
+#else
             Application.targetFrameRate = 60;
+#endif
             Physics2D.gravity = new Vector2(0f, -30f);
 
             Assets = new AssetRegistry();

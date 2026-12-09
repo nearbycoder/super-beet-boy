@@ -7,7 +7,8 @@
 A retro **Super Mario World × Metroidvania** HD 2D platformer built in **Unity 6 (`6000.3.29f1`)** using all **58 native-RGBA HD sprite sheets** (7 Hero 16-frame forms, 16 Items/Relics/Blocks, 30 Unique 16-frame Enemies, and 20 Unique Worlds), with full **Keyboard**, **Gamepad (Xbox / PlayStation / Switch Pro)**, and **Multi-Touch** virtual controls.
 
 ## How to Play
-- **Play Immediately (macOS Standalone Build):** Double-click or run `open Builds/SuperBeetBoy.app`.
+- **Play Immediately in Your Browser (WebGL):** Visit [https://nearbycoder.github.io/super-beet-boy/#play-now](https://nearbycoder.github.io/super-beet-boy/#play-now) (or full-tab at [https://nearbycoder.github.io/super-beet-boy/play/](https://nearbycoder.github.io/super-beet-boy/play/)).
+- **Play Locally (macOS Standalone Build):** Double-click or run `open Builds/SuperBeetBoy.app`.
 - **Open in Unity Editor:** Open `SuperBeetBoyUnity/` in Unity Hub (`6000.3.29f1`), open `Assets/Scenes/MainGame.unity`, and press **Play**.
 
 ## Controls

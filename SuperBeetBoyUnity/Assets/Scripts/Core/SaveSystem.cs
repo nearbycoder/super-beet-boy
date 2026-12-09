@@ -78,17 +78,30 @@ namespace SuperBeetBoy
     public static class SaveSystem
     {
         private const string FileName = "super_beet_boy_save.json";
+        private const string WebPrefsKey = "SuperBeetBoy_SaveJson_v1";
 
         public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
 
-        public static bool HasSaveFile() => File.Exists(SavePath);
+        public static bool HasSaveFile()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return PlayerPrefs.HasKey(WebPrefsKey);
+#else
+            return File.Exists(SavePath);
+#endif
+        }
 
         public static void Save(SaveData data)
         {
             try
             {
                 string json = JsonUtility.ToJson(data, true);
+#if UNITY_WEBGL && !UNITY_EDITOR
+                PlayerPrefs.SetString(WebPrefsKey, json);
+                PlayerPrefs.Save();
+#else
                 File.WriteAllText(SavePath, json);
+#endif
             }
             catch (Exception ex)
             {
@@ -100,9 +113,16 @@ namespace SuperBeetBoy
         {
             try
             {
+                string json = null;
+#if UNITY_WEBGL && !UNITY_EDITOR
+                if (PlayerPrefs.HasKey(WebPrefsKey))
+                    json = PlayerPrefs.GetString(WebPrefsKey);
+#else
                 if (File.Exists(SavePath))
+                    json = File.ReadAllText(SavePath);
+#endif
+                if (!string.IsNullOrEmpty(json))
                 {
-                    string json = File.ReadAllText(SavePath);
                     SaveData loaded = JsonUtility.FromJson<SaveData>(json);
                     if (loaded != null)
                     {
@@ -126,7 +146,12 @@ namespace SuperBeetBoy
         {
             try
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                PlayerPrefs.DeleteKey(WebPrefsKey);
+                PlayerPrefs.Save();
+#else
                 if (File.Exists(SavePath)) File.Delete(SavePath);
+#endif
             }
             catch (Exception ex)
             {

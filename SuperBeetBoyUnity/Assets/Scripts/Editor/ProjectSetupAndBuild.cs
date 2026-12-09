@@ -27,6 +27,16 @@ namespace SuperBeetBoy.Editor
             ti.maxTextureSize = 2048;
             ti.textureCompression = TextureImporterCompression.Uncompressed;
             ti.isReadable = false;
+
+            // Lean, crisp HD WebGL platform override so browser download stays tiny (~15-25 MB) and <100MB GitHub limit!
+            TextureImporterPlatformSettings webSettings = ti.GetPlatformTextureSettings("WebGL");
+            webSettings.overridden = true;
+            webSettings.maxTextureSize = assetPath.Contains("/Enemies/") ? 512 : 1024;
+            webSettings.textureCompression = TextureImporterCompression.Compressed;
+            webSettings.crunchedCompression = true;
+            webSettings.compressionQuality = 82;
+            webSettings.format = TextureImporterFormat.Automatic;
+            ti.SetPlatformTextureSettings(webSettings);
         }
     }
 
@@ -105,6 +115,43 @@ namespace SuperBeetBoy.Editor
                 return;
             }
             Debug.Log($"[SuperBeetBoy] macOS build SUCCEEDED! Path={appPath}, Size={sum.totalSize / (1024f * 1024f):F1} MB, Time={sum.totalTime.TotalSeconds:F1}s");
+        }
+
+        [MenuItem("Super Beet Boy/2b. Build WebGL for GitHub Pages (docs/play)")]
+        public static void BuildWebGL()
+        {
+            SetupProjectAndScene();
+
+            // Reimport GameArt textures so the WebGL compressed override is guaranteed applied
+            AssetDatabase.ImportAsset("Assets/Resources/GameArt", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
+
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true; // Required for GitHub Pages static hosting!
+            PlayerSettings.WebGL.dataCaching = true;
+            PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+            PlayerSettings.WebGL.nameFilesAsHashes = false;
+
+            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../docs/play"));
+            if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+            Directory.CreateDirectory(outDir);
+
+            BuildPlayerOptions opts = new BuildPlayerOptions
+            {
+                scenes = new[] { MainScenePath },
+                locationPathName = outDir,
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(opts);
+            BuildSummary sum = report.summary;
+            if (sum.result != BuildResult.Succeeded)
+            {
+                Debug.LogError($"[SuperBeetBoy] WebGL build FAILED: {sum.result} (errors: {sum.totalErrors})");
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+                return;
+            }
+            Debug.Log($"[SuperBeetBoy] WebGL build SUCCEEDED! Path={outDir}, Size={sum.totalSize / (1024f * 1024f):F1} MB, Time={sum.totalTime.TotalSeconds:F1}s");
         }
 
         [MenuItem("Super Beet Boy/3. Capture Rendered In-Game Showcase Screenshots")]
