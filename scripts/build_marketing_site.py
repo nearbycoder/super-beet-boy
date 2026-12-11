@@ -1152,7 +1152,7 @@ def main():
 </section>
 
 <footer>
-  Super Beet Boy · Built with Unity 6 &amp; HD Native-RGBA 2D Art · <a href="https://github.com/nearbycoder/super-beet-boy" target="_blank" rel="noopener">github.com/nearbycoder/super-beet-boy</a>
+  Super Beet Boy · Built with Unity 6 &amp; HD Native-RGBA 2D Art · <a href="https://github.com/nearbycoder/super-beet-boy" target="_blank" rel="noopener">github.com/nearbycoder/super-beet-boy</a> · <a href="https://buymeacoffee.com/nearbycoder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;width:1em;height:1em;vertical-align:-.125em;margin-right:.35em"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h1a3 3 0 0 1 0 6h-1M8 3v2M13 3v2"/></svg>Buy me a coffee</a>
 </footer>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
