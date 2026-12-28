@@ -100,3 +100,7 @@ $U -batchmode -quit -projectPath SuperBeetBoyUnity -executeMethod SuperBeetBoy.E
 $U -batchmode -quit -projectPath SuperBeetBoyUnity -executeMethod SuperBeetBoy.Editor.ProjectSetupAndBuild.BuildMacOS   # -> Builds/
 python3 scripts/build_site.py   # refresh the showcase site (docs/) from the catalog, levels, screenshots and fun report
 ```
+`BuildWebGL` empties `docs/play` first. Afterwards, bring back the hand-written play page and its app manifest and icons:
+```bash
+git checkout -- docs/play/index.html docs/play/manifest.webmanifest docs/play/'*.png'
+```
